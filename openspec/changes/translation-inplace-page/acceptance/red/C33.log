@@ -1,0 +1,445 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/dsh-r40-c33.3tHFcd/repo[39m
+
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mkeeps the extracted projection complete before any page rasterizes[32m 38[2mms[22m[39m
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mtakes the document's page size from the first rasterized page and keeps it for the cards[32m 11[2mms[22m[39m
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mrasterizes a visible page and upgrades its text layer without changing the projection[32m 10[2mms[22m[39m
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mdrops a mounted text layer when page 1 switches to another document[32m 13[2mms[22m[39m
+ [31m×[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mdrops a mounted text layer when page 1 changes text within the same document[32m 10[2mms[22m[39m
+[31m   → expected true to be false // Object.is equality[39m
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mremounts the page card and upgrades the new page when only the page number changes[32m 11[2mms[22m[39m
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mevicts a page image and overlay when the page leaves the active margin, keeping the projection[32m 11[2mms[22m[39m
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mdefers the text-layer upgrade while a fragment selection is held[32m 8[2mms[22m[39m
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mturns the overlay off and on through the toolbar without touching the projection[32m 13[2mms[22m[39m
+ [32m✓[39m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mreleases text-layer caches when the view unmounts, and the document once a newer load supersedes it[32m 66[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/reading-pdf-live.client.spec.tsx[2m > [22mreading view over a live PDF[2m > [22mdrops a mounted text layer when page 1 changes text within the same document
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m tests/reading-pdf-live.client.spec.tsx:[2m275:33[22m[39m
+    [90m273|[39m
+    [90m274|[39m     [34mexpect[39m([34mcardOf[39m(ui[33m.[39mcontainer[33m,[39m [34m1[39m))[33m.[39m[34mtoBe[39m(card)
+    [90m275|[39m     [34mexpect[39m(oldHost[33m.[39misConnected)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   |[39m                                 [31m^[39m
+    [90m276|[39m     [34mexpect[39m(card[33m.[39m[34mquerySelector[39m([32m'.bq-pdf-text-host'[39m))[33m.[39m[34mtoBeNull[39m()
+    [90m277|[39m     expect(card.querySelector('.bq-pdf-text-plain')?.textContent).toBe…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m9 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 08:58:57
+[2m   Duration [22m 711ms[2m (transform 97ms, setup 0ms, import 194ms, tests 192ms, environment 249ms)[22m
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/dsh-r40-c33.3tHFcd/repo[39m
+
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mdraws the translation inside the page card at the block rectangle
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mprojection: translated and original units stay in source order
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mreads one page's text once, even when a translation revision re-renders the cards
+ [31m×[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: changing text in the same document re-reads and moves the patch[33m 1061[2mms[22m[39m
+[31m   → expected 13.093333333333332 to be greater than 63.093333333333334
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div>[31m
+      [36m<div[31m
+        [33mdata-bq-reading-body[31m=[32m""[31m
+      [36m>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"bq-pdf-pages"[31m
+          [33mdata-bq-pdf-mode[31m=[32m"live"[31m
+          [33mdata-bq-pdf-pages[31m=[32m""[31m
+        [36m>[31m
+          [36m<div[31m
+            [33maria-label[31m=[32m"第 1 页"[31m
+            [33mclass[31m=[32m"bq-pdf-card"[31m
+            [33mdata-bq-pdf-ink[31m=[32m"paper"[31m
+            [33mdata-bq-pdf-page[31m=[32m"1"[31m
+            [33mdata-bq-pdf-status[31m=[32m"ready"[31m
+            [33mrole[31m=[32m"group"[31m
+            [33mstyle[31m=[32m"width: 160px; height: 207.05882352941177px;"[31m
+          [36m>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"bq-pdf-surface"[31m
+              [33mstyle[31m=[32m"width: 816px; height: 1056px; transform: scale(0.19607843137254902); --scale-factor: 1.3333333333333333;"[31m
+            [36m>[31m
+              [36m<img[31m
+                [33malt[31m=[32m""[31m
+                [33mclass[31m=[32m"bq-pdf-image"[31m
+                [33mheight[31m=[32m"1056"[31m
+                [33msrc[31m=[32m"data:image/png;base64,paper"[31m
+                [33mwidth[31m=[32m"816"[31m
+              [36m/>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"bq-pdf-text"[31m
+                [33mdata-bq-pdf-text[31m=[32m"plain"[31m
+                [33mstyle[31m=[32m"--bq-pdf-base-width: 816px;"[31m
+              [36m>[31m
+                [36m<div[31m
+                  [33mclass[31m=[32m"bq-inplace-layer"[31m
+                  [33mdata-bq-inplace[31m=[32m""[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"bq-inplace-block"[31m
+                    [33mdata-bq-inplace-block[31m=[32m"page-1-block-1"[31m
+                    [33mdata-bq-rect[31m=[32m"13.093333333333332,788.0266666666666,27.14666666666667,1.8133333333333894"[31m
+                    [33mdata-bq-unit[31m=[32m"page-1-block-1"[31m
+                    [33mstyle[31m=[32m"left: 13.093333333333332px; top: 788.0266666666666px; width: 27.14666666666667px; height: 1.8133333333333894px;"[31m
+                  [36m>[31m
+                    [36m<p[31m
+                      [33mclass[31m=[32m"bq-inplace-text"[31m
+                    [36m>[31m
+                      [36m<span[31m
+                        [33mclass[31m=[32m"bq-inplace-line"[31m
+                        [33mstyle[31m=[32m"left: 0px; top: 0px; width: 27.14666666666667px; height: 1.8133333333333894px; font-size: 1.3333333333333333px; line-height: 1.8133333333333894px; font-family: Body;"[31m
+                      [36m>[31m
+                        [0m第一段[0m
+                      [36m</span>[31m
+                    [36m</p>[31m
+                    [36m<span[31m
+                      [33maria-hidden[31m=[32m"true"[31m
+                      [33mclass[31m=[32m"bq-inplace-patch"[31m
+                      [33mdata-bq-inplace-patch[31m=[32m""[31m
+                      [33mstyle[31m=[32m"left: 0px; top: 0px; width: 27.14666666666667px; height: 1.8133333333333894px; background: rgb(255, 255, 255); box-shadow: inset 0 0 0 1px rgb(255, 255, 255);"[31m
+                    [36m/>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+        [36m</div>[31m
+      [36m</div>[31m
+    [36m</div>[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+ [31m×[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: a new page object with the same text re-reads moved runs[33m 1022[2mms[22m[39m
+[31m   → expected 13.093333333333332 to be greater than 63.093333333333334
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div>[31m
+      [36m<div[31m
+        [33mdata-bq-reading-body[31m=[32m""[31m
+      [36m>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"bq-pdf-pages"[31m
+          [33mdata-bq-pdf-mode[31m=[32m"live"[31m
+          [33mdata-bq-pdf-pages[31m=[32m""[31m
+        [36m>[31m
+          [36m<div[31m
+            [33maria-label[31m=[32m"第 1 页"[31m
+            [33mclass[31m=[32m"bq-pdf-card"[31m
+            [33mdata-bq-pdf-ink[31m=[32m"paper"[31m
+            [33mdata-bq-pdf-page[31m=[32m"1"[31m
+            [33mdata-bq-pdf-status[31m=[32m"ready"[31m
+            [33mrole[31m=[32m"group"[31m
+            [33mstyle[31m=[32m"width: 160px; height: 207.05882352941177px;"[31m
+          [36m>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"bq-pdf-surface"[31m
+              [33mstyle[31m=[32m"width: 816px; height: 1056px; transform: scale(0.19607843137254902); --scale-factor: 1.3333333333333333;"[31m
+            [36m>[31m
+              [36m<img[31m
+                [33malt[31m=[32m""[31m
+                [33mclass[31m=[32m"bq-pdf-image"[31m
+                [33mheight[31m=[32m"1056"[31m
+                [33msrc[31m=[32m"data:image/png;base64,paper"[31m
+                [33mwidth[31m=[32m"816"[31m
+              [36m/>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"bq-pdf-text"[31m
+                [33mdata-bq-pdf-text[31m=[32m"plain"[31m
+                [33mstyle[31m=[32m"--bq-pdf-base-width: 816px;"[31m
+              [36m>[31m
+                [36m<div[31m
+                  [33mclass[31m=[32m"bq-inplace-layer"[31m
+                  [33mdata-bq-inplace[31m=[32m""[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"bq-inplace-block"[31m
+                    [33mdata-bq-inplace-block[31m=[32m"page-1-block-1"[31m
+                    [33mdata-bq-rect[31m=[32m"13.093333333333332,788.0266666666666,53.81333333333332,1.8133333333333894"[31m
+                    [33mdata-bq-unit[31m=[32m"page-1-block-1"[31m
+                    [33mstyle[31m=[32m"left: 13.093333333333332px; top: 788.0266666666666px; width: 53.81333333333332px; height: 1.8133333333333894px;"[31m
+                  [36m>[31m
+                    [36m<p[31m
+                      [33mclass[31m=[32m"bq-inplace-text"[31m
+                    [36m>[31m
+                      [36m<span[31m
+                        [33mclass[31m=[32m"bq-inplace-line"[31m
+                        [33mstyle[31m=[32m"left: 0px; top: 0px; width: 53.813333333333325px; height: 1.8133333333333894px; font-size: 1.3333333333333333px; line-height: 1.8133333333333894px; font-family: Body;"[31m
+                      [36m>[31m
+                        [0m第一段[0m
+                      [36m</span>[31m
+                    [36m</p>[31m
+                    [36m<span[31m
+                      [33maria-hidden[31m=[32m"true"[31m
+                      [33mclass[31m=[32m"bq-inplace-patch"[31m
+                      [33mdata-bq-inplace-patch[31m=[32m""[31m
+                      [33mstyle[31m=[32m"left: 0px; top: 0px; width: 53.813333333333325px; height: 1.8133333333333894px; background: rgb(255, 255, 255); box-shadow: inset 0 0 0 1px rgb(255, 255, 255);"[31m
+                    [36m/>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+        [36m</div>[31m
+      [36m</div>[31m
+    [36m</div>[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks every paragraph on a rotated page, where no upright box exists
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks every paragraph when the runs do not reproduce the extraction
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mplan-change geometry: a new range set re-derives the page blocks
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a whitespace-only slot keeps the whole unit original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a zero-width whitespace-only slot keeps the whole unit original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a zero-width whitespace-only slot made of variation selectors keeps the original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: explicit line ends stay separate at small type sizes
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: only the drawn line ranges leave the source text
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a unit holding a line too narrow for a slot keeps the whole page text
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place safety: a rejected narrow unit keeps its overlapping neighbour original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a truncated unit keeps the untranslated tail of its line
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks a page whose body is one row of two cells
+ [31m×[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a new page object with the same text re-reads moved runs[32m 7[2mms[22m[39m
+[31m   → expected { text: 'Same', …(2) } not to be { text: 'Same', …(2) } // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a run keeps the font family its style reports
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a rotated run keeps the whole page original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph standing on one color is drawn with that color
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph standing on painted white keeps the sampled white
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a filled graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a chromatic slender vertical bar inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a one-pixel chromatic vertical graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a multicolor graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: source text color is sampled and applied
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a small solid graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: one-dimensional stripes inside the source words cover nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a near-ground graphic outside the words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: near-ground source text color is sampled and applied
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a translucent raster ground covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster getContext keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster drawImage keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster getImageData keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a raster that cannot be decoded covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a failed page raster keeps the original text and covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph on a ruled ground keeps its original words
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a card whose page image has not been read covers nothing
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: changing text in the same document re-reads and moves the patch
+[31m[1mAssertionError[22m: expected 13.093333333333332 to be greater than 63.093333333333334
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div>[31m
+      [36m<div[31m
+        [33mdata-bq-reading-body[31m=[32m""[31m
+      [36m>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"bq-pdf-pages"[31m
+          [33mdata-bq-pdf-mode[31m=[32m"live"[31m
+          [33mdata-bq-pdf-pages[31m=[32m""[31m
+        [36m>[31m
+          [36m<div[31m
+            [33maria-label[31m=[32m"第 1 页"[31m
+            [33mclass[31m=[32m"bq-pdf-card"[31m
+            [33mdata-bq-pdf-ink[31m=[32m"paper"[31m
+            [33mdata-bq-pdf-page[31m=[32m"1"[31m
+            [33mdata-bq-pdf-status[31m=[32m"ready"[31m
+            [33mrole[31m=[32m"group"[31m
+            [33mstyle[31m=[32m"width: 160px; height: 207.05882352941177px;"[31m
+          [36m>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"bq-pdf-surface"[31m
+              [33mstyle[31m=[32m"width: 816px; height: 1056px; transform: scale(0.19607843137254902); --scale-factor: 1.3333333333333333;"[31m
+            [36m>[31m
+              [36m<img[31m
+                [33malt[31m=[32m""[31m
+                [33mclass[31m=[32m"bq-pdf-image"[31m
+                [33mheight[31m=[32m"1056"[31m
+                [33msrc[31m=[32m"data:image/png;base64,paper"[31m
+                [33mwidth[31m=[32m"816"[31m
+              [36m/>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"bq-pdf-text"[31m
+                [33mdata-bq-pdf-text[31m=[32m"plain"[31m
+                [33mstyle[31m=[32m"--bq-pdf-base-width: 816px;"[31m
+              [36m>[31m
+                [36m<div[31m
+                  [33mclass[31m=[32m"bq-inplace-layer"[31m
+                  [33mdata-bq-inplace[31m=[32m""[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"bq-inplace-block"[31m
+                    [33mdata-bq-inplace-block[31m=[32m"page-1-block-1"[31m
+                    [33mdata-bq-rect[31m=[32m"13.093333333333332,788.0266666666666,27.14666666666667,1.8133333333333894"[31m
+                    [33mdata-bq-unit[31m=[32m"page-1-block-1"[31m
+                    [33mstyle[31m=[32m"left: 13.093333333333332px; top: 788.0266666666666px; width: 27.14666666666667px; height: 1.8133333333333894px;"[31m
+                  [36m>[31m
+                    [36m<p[31m
+                      [33mclass[31m=[32m"bq-inplace-text"[31m
+                    [36m>[31m
+                      [36m<span[31m
+                        [33mclass[31m=[32m"bq-inplace-line"[31m
+                        [33mstyle[31m=[32m"left: 0px; top: 0px; width: 27.14666666666667px; height: 1.8133333333333894px; font-size: 1.3333333333333333px; line-height: 1.8133333333333894px; font-family: Body;"[31m
+                      [36m>[31m
+                        [0m第一段[0m
+                      [36m</span>[31m
+                    [36m</p>[31m
+                    [36m<span[31m
+                      [33maria-hidden[31m=[32m"true"[31m
+                      [33mclass[31m=[32m"bq-inplace-patch"[31m
+                      [33mdata-bq-inplace-patch[31m=[32m""[31m
+                      [33mstyle[31m=[32m"left: 0px; top: 0px; width: 27.14666666666667px; height: 1.8133333333333894px; background: rgb(255, 255, 255); box-shadow: inset 0 0 0 1px rgb(255, 255, 255);"[31m
+                    [36m/>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+        [36m</div>[31m
+      [36m</div>[31m
+    [36m</div>[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+[36m [2m❯[22m tests/inplace-pages.client.spec.tsx:[2m440:31[22m[39m
+    [90m438|[39m       const found = ui.container.querySelector('[data-bq-inplace-block…
+    [90m439|[39m       [34mexpect[39m(found)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()
+    [90m440|[39m       [34mexpect[39m([34mrectOf[39m(found)[33m.[39mx)[33m.[39m[34mtoBeGreaterThan[39m(oldRect[33m.[39mx [33m+[39m [34m50[39m)
+    [90m   |[39m                               [31m^[39m
+    [90m441|[39m     })
+    [90m442|[39m     [34mexpect[39m(document[33m.[39mreads)[33m.[39m[34mtoBe[39m([34m2[39m)
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled ../../../../Users/pengweiye/Documents/codes/dsh-better-quotes/node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback ../../../../Users/pengweiye/Documents/codes/dsh-better-quotes/node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback ../../../../Users/pengweiye/Documents/codes/dsh-better-quotes/node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: a new page object with the same text re-reads moved runs
+[31m[1mAssertionError[22m: expected 13.093333333333332 to be greater than 63.093333333333334
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div>[31m
+      [36m<div[31m
+        [33mdata-bq-reading-body[31m=[32m""[31m
+      [36m>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"bq-pdf-pages"[31m
+          [33mdata-bq-pdf-mode[31m=[32m"live"[31m
+          [33mdata-bq-pdf-pages[31m=[32m""[31m
+        [36m>[31m
+          [36m<div[31m
+            [33maria-label[31m=[32m"第 1 页"[31m
+            [33mclass[31m=[32m"bq-pdf-card"[31m
+            [33mdata-bq-pdf-ink[31m=[32m"paper"[31m
+            [33mdata-bq-pdf-page[31m=[32m"1"[31m
+            [33mdata-bq-pdf-status[31m=[32m"ready"[31m
+            [33mrole[31m=[32m"group"[31m
+            [33mstyle[31m=[32m"width: 160px; height: 207.05882352941177px;"[31m
+          [36m>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"bq-pdf-surface"[31m
+              [33mstyle[31m=[32m"width: 816px; height: 1056px; transform: scale(0.19607843137254902); --scale-factor: 1.3333333333333333;"[31m
+            [36m>[31m
+              [36m<img[31m
+                [33malt[31m=[32m""[31m
+                [33mclass[31m=[32m"bq-pdf-image"[31m
+                [33mheight[31m=[32m"1056"[31m
+                [33msrc[31m=[32m"data:image/png;base64,paper"[31m
+                [33mwidth[31m=[32m"816"[31m
+              [36m/>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"bq-pdf-text"[31m
+                [33mdata-bq-pdf-text[31m=[32m"plain"[31m
+                [33mstyle[31m=[32m"--bq-pdf-base-width: 816px;"[31m
+              [36m>[31m
+                [36m<div[31m
+                  [33mclass[31m=[32m"bq-inplace-layer"[31m
+                  [33mdata-bq-inplace[31m=[32m""[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"bq-inplace-block"[31m
+                    [33mdata-bq-inplace-block[31m=[32m"page-1-block-1"[31m
+                    [33mdata-bq-rect[31m=[32m"13.093333333333332,788.0266666666666,53.81333333333332,1.8133333333333894"[31m
+                    [33mdata-bq-unit[31m=[32m"page-1-block-1"[31m
+                    [33mstyle[31m=[32m"left: 13.093333333333332px; top: 788.0266666666666px; width: 53.81333333333332px; height: 1.8133333333333894px;"[31m
+                  [36m>[31m
+                    [36m<p[31m
+                      [33mclass[31m=[32m"bq-inplace-text"[31m
+                    [36m>[31m
+                      [36m<span[31m
+                        [33mclass[31m=[32m"bq-inplace-line"[31m
+                        [33mstyle[31m=[32m"left: 0px; top: 0px; width: 53.813333333333325px; height: 1.8133333333333894px; font-size: 1.3333333333333333px; line-height: 1.8133333333333894px; font-family: Body;"[31m
+                      [36m>[31m
+                        [0m第一段[0m
+                      [36m</span>[31m
+                    [36m</p>[31m
+                    [36m<span[31m
+                      [33maria-hidden[31m=[32m"true"[31m
+                      [33mclass[31m=[32m"bq-inplace-patch"[31m
+                      [33mdata-bq-inplace-patch[31m=[32m""[31m
+                      [33mstyle[31m=[32m"left: 0px; top: 0px; width: 53.813333333333325px; height: 1.8133333333333894px; background: rgb(255, 255, 255); box-shadow: inset 0 0 0 1px rgb(255, 255, 255);"[31m
+                    [36m/>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+        [36m</div>[31m
+      [36m</div>[31m
+    [36m</div>[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+[36m [2m❯[22m tests/inplace-pages.client.spec.tsx:[2m468:31[22m[39m
+    [90m466|[39m       const found = ui.container.querySelector('[data-bq-inplace-block…
+    [90m467|[39m       [34mexpect[39m(found)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()
+    [90m468|[39m       [34mexpect[39m([34mrectOf[39m(found)[33m.[39mx)[33m.[39m[34mtoBeGreaterThan[39m(oldRect[33m.[39mx [33m+[39m [34m50[39m)
+    [90m   |[39m                               [31m^[39m
+    [90m469|[39m     })
+    [90m470|[39m     [34mexpect[39m(document[33m.[39mreads)[33m.[39m[34mtoBe[39m([34m2[39m)
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled ../../../../Users/pengweiye/Documents/codes/dsh-better-quotes/node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback ../../../../Users/pengweiye/Documents/codes/dsh-better-quotes/node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback ../../../../Users/pengweiye/Documents/codes/dsh-better-quotes/node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a new page object with the same text re-reads moved runs
+[31m[1mAssertionError[22m: expected { text: 'Same', …(2) } not to be { text: 'Same', …(2) } // Object.is equality[39m
+
+[2mCompared values have no visual difference.[22m
+
+[36m [2m❯[22m tests/inplace-pages.client.spec.tsx:[2m752:24[22m[39m
+    [90m750|[39m     runs[[34m0[39m] [33m=[39m { str[33m:[39m [32m'Same'[39m[33m,[39m x[33m:[39m [34m100[39m[33m,[39m y[33m:[39m [34m200[39m[33m,[39m width[33m:[39m [34m40[39m }
+    [90m751|[39m     [35mconst[39m second [33m=[39m [35mawait[39m [34mreadPageItems[39m(document[33m,[39m { [33m...[39mpage })
+    [90m752|[39m     [34mexpect[39m(second)[33m.[39mnot[33m.[39m[34mtoBe[39m(first)
+    [90m   |[39m                        [31m^[39m
+    [90m753|[39m     expect(second?.items[0]?.transform?.[4]).toBeCloseTo(100 * PDF_PAG…
+    [90m754|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[33m36 skipped[39m[90m (39)[39m
+[2m   Start at [22m 08:58:58
+[2m   Duration [22m 2.49s[2m (transform 113ms, setup 0ms, import 183ms, tests 2.09s, environment 144ms)[22m
+

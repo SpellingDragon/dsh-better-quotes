@@ -1,0 +1,164 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/pengweiye/Documents/codes/dsh-better-quotes[39m
+
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a line keeps a solid page color and refuses a ruled area
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: three readable corners agree when one corner is unreadable
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a short antialiased rim fragment keeps the source ink
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a rule between the corner probes keeps the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: an ordinary horizontal glyph stroke keeps the source ink
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: short dashes, curves, icons and gradients outside the words keep the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a filled graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a multicolor graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a small solid graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: one-dimensional multicolor stripes inside a word range keep the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a near-ground graphic outside the words keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a two-dimensional grayscale checkerboard keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a small solid triangle inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a detached short horizontal bar inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a small near-square solid rectangle inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a twelve-by-twelve solid graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a large irregular connected graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a chromatic slender vertical bar inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a thin achromatic vertical rule inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a single Han line does not exempt an added solid block
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a single Han line does not exempt an added non-full chromatic bar
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a non-full chromatic slender graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a one-pixel chromatic vertical graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a broad single Han glyph remains source text
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: detached strokes of a single Han glyph remain source text
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a narrow Latin glyph remains source text
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a same-color block touching a glyph keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a larger detached solid component keeps a multi-glyph line original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a touching extension of a single horizontal stroke keeps the original
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: source ink color favors the glyph core over pale antialiasing[32m 6[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask distinguishes a small attached graphic from glyph ink[32m 2[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask rejects a different-colored pixel inside the glyph[32m 8[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask rejects an attached hollow frame outside the glyph[32m 2[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask rejects a foreign-colored pixel beside black text[32m 1[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a translucent text mask preserves source alpha[32m 1[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask refuses a near-ground graphic outside the text[32m 0[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask preserves near-ground source fill[32m 1[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask refuses text hidden by a later ground-colored shape[32m 2[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask refuses multiple visible source colors[32m 1[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask refuses a meaningful minority source color[32m 1[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a stronger-alpha minority source color still makes the line ambiguous
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: one source color across antialiased alpha layers keeps its transparency
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask refuses extracted text with no visible ink[32m 0[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a single stronger-alpha outlier does not choose the line color
+ [31m×[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: one source pixel per alpha layer keeps the highest source alpha[32m 6[2mms[22m[39m
+[31m   → expected { kind: 'refuse' } to deeply equal { kind: 'color', …(2) }[39m
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a lone foreign pixel on the strongest alpha layer does not choose the line color
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a text mask supplies the source fill color instead of pale raster edges[32m 1[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a one-pixel source color in a glyph box of its own keeps the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a one-pixel source color outside every glyph box keeps the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: one outlier pixel sharing the glyph box with the main color does not refuse the line
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a one-pixel source color under overlapping glyph boxes keeps the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: one antialiased source color under overlapping glyph boxes keeps the source ink
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a single glyph does not exempt an added striped component
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a single Han stroke does not exempt an added short bar
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a single Han glyph does not exempt an added thin achromatic rule
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: surrounding whitespace does not change a single vertical Han stroke
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a small grayscale hollow rectangle inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a two-by-two colored graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a three-by-three hollow frame inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a five-pixel colored bar inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a nine-by-nine solid graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a three-by-three solid graphic inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a small hollow square inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a small solid right triangle inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a ten-by-four solid rectangle inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a sparse diagonal dot pattern inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a small sparse two-dimensional dot grid inside a word range keeps the original
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: repeated punctuation and braille dots remain source text
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a thick CJK vertical stroke inside the word range remains source text
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: one isolated antialiased pixel outside a word rim keeps the source ink
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: grayscale antialiasing is not multicolor striping
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: near-ground source text color is sampled and applied[32m 3[2mms[22m[39m
+ [32m✓[39m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: source text color is sampled and applied[32m 2[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: only an opaque page color can be repainted
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: canvas bytes are read as pixels rather than channels
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a tinted ground is repainted with the page's own color
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a translucent ground keeps the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: corners that disagree keep the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: one ink nook leaves the sampled ground
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a corner probe split between a rule and the page keeps the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a raster that cannot answer keeps the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a box too small to hold a probe keeps the original words
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: the probes sit inside the line box's four corners
+ [2m[90m↓[39m[22m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: a page read at a higher quality probes the same nooks at its own scale
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mdraws the translation inside the page card at the block rectangle
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mprojection: translated and original units stay in source order
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mreads one page's text once, even when a translation revision re-renders the cards
+ [32m✓[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mrenders one text mask per page quality and reuses it across range revisions[32m 63[2mms[22m[39m
+ [32m✓[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mdoes not render a text mask without a translation layer[32m 22[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: changing text in the same document re-reads and moves the patch
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: a new page object with the same text re-reads moved runs
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks every paragraph on a rotated page, where no upright box exists
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks every paragraph when the runs do not reproduce the extraction
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mplan-change geometry: a new range set re-derives the page blocks
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a whitespace-only slot keeps the whole unit original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a zero-width whitespace-only slot keeps the whole unit original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a zero-width whitespace-only slot made of variation selectors keeps the original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: explicit line ends stay separate at small type sizes
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: only the drawn line ranges leave the source text
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a unit holding a line too narrow for a slot keeps the whole page text
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place safety: a rejected narrow unit keeps its overlapping neighbour original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a truncated unit keeps the untranslated tail of its line
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks a page whose body is one row of two cells
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a new page object with the same text re-reads moved runs
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a run keeps the font family its style reports
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a rotated run keeps the whole page original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph standing on one color is drawn with that color
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph standing on painted white keeps the sampled white
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a filled graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a chromatic slender vertical bar inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a one-pixel chromatic vertical graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a single Han source line does not exempt an added solid graphic
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a single glyph source line does not exempt an added striped component
+ [32m✓[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a production text mask keeps an attached graphic visible[32m 17[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a multicolor graphic inside the source words covers nothing
+ [32m✓[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: source text color is sampled and applied[32m 12[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a small solid graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: one-dimensional stripes inside the source words cover nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a near-ground graphic outside the words covers nothing
+ [32m✓[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: near-ground source text color is sampled and applied[32m 9[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a translucent raster ground covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster getContext keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster drawImage keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster getImageData keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a raster that cannot be decoded covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a failed page raster keeps the original text and covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph on a ruled ground keeps its original words
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a card whose page image has not been read covers nothing
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-background.spec.ts[2m > [22mline background from the page raster[2m > [22mbackground: one source pixel per alpha layer keeps the highest source alpha
+[31m[1mAssertionError[22m: expected { kind: 'refuse' } to deeply equal { kind: 'color', …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "css": "rgb(255, 255, 255)",[39m
+[32m-   "ink": "rgba(0, 0, 0, 0.047058823529411764)",[39m
+[32m-   "kind": "color",[39m
+[31m+   "kind": "refuse",[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/inplace-background.spec.ts:[2m470:65[22m[39m
+    [90m468|[39m     ))
+    [90m469|[39m     const mask = pageOf((x, y) => (glyph(x, y) ? ground(0, 0, 0, level…
+    [90m470|[39m     expect(classifyLineBackground(line, QUALITY, actual, mask)).toEqua…
+    [90m   |[39m                                                                 [31m^[39m
+    [90m471|[39m       kind: 'color', css: 'rgb(255, 255, 255)', ink: 'rgba(0, 0, 0, 0.…
+    [90m472|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m20 passed[39m[22m[2m | [22m[33m107 skipped[39m[90m (128)[39m
+[2m   Start at [22m 04:05:33
+[2m   Duration [22m 672ms[2m (transform 256ms, setup 0ms, import 367ms, tests 162ms, environment 184ms)[22m
+

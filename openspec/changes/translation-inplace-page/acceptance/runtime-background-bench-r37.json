@@ -1,0 +1,10 @@
+{
+  "mode": "Node v26.3.1 synthetic raw Uint8ClampedArray sampler, 24 lines, quality 3",
+  "pixels": 3628800,
+  "rounds": 20,
+  "medianMs": 19.862583,
+  "p95Ms": 33.55199999999999,
+  "maxMs": 33.81412499999999,
+  "includesPngDecode": false,
+  "includesGetImageData": false
+}

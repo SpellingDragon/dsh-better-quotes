@@ -1,0 +1,4440 @@
+{
+  "runId": "r61-counterexamples",
+  "generatedAt": "2026-11-29T10:41:21.280Z",
+  "artifactSha256": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+  "installedSha256": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+  "sourceSha256": {
+    "PdfPages.tsx": "c733f164e8f446898373f947e4fa161e693197ca35907f0eb4fa5c2e2f037306",
+    "pdf-runtime.ts": "557a566f6177c710590bda1f439cdf00d2154745775e1038e46584da38f129f9",
+    "page-blocks.ts": "122c184e7e3c099c6430b8cc74754cc6ff4d83895ca8808a17dd14562cd36e9b",
+    "use-pdf-reader.ts": "e8817c2e17f19acc0f39736e635f7b2fbbb1c3eae6793dcf7981d830b111d5c5",
+    "InPlaceLayer.tsx": "7e8326f3d8f64d2f6e9a6197c7c4f2c0fbf606c9cc6a9424ae4cfb096982a2a0",
+    "inplace-background.ts": "fe5df973d11fcfe0a20a9eb5655b55df77e15adcd3aca79e64f18dc19a6ce00c",
+    "inplace-fit.ts": "60d087e613a1e647518d01a363980f414a0e1acd5a442b2e63ab13bb82205912",
+    "inplace-projection.ts": "b89b48fc82c382fc3aee0d1e66b6f80f41ac4d38e68418c308dae14a6c82006b",
+    "translation.ts": "579c7f4c313235aae9d958817e01d87733a280b6a90d64523ba14dcc048d4fc2",
+    "ReadingView.tsx": "d3a656f74e262fcd729d14ae1acec35d269b25df6324c8dc2a43a359980b4ba9",
+    "styles.interaction.ts": "63f61c18a91ac764d22d45af2daf32abc18ba995aaf88f207024fbbb9896b42e",
+    "locales.interaction.ts": "68a05249b4c3e969f21606e3af46dabcee8d1c9ec7d618d1c5fcccb3f546248a"
+  },
+  "fontMatrix": {
+    "cohorts": {
+      "driver": {
+        "command": "BQ_ONLY=matrix /opt/homebrew/opt/node@26/bin/node /tmp/bq-r49-fix/run.mjs matrix-before-r61 background-before-r61.js (before) and run.mjs final-mount-r61 background-r52.js (after)",
+        "han": 3280,
+        "hanColor": 3280,
+        "hanRefused": 0,
+        "latin": 2000,
+        "latinColor": 2000,
+        "latinRefused": 0,
+        "colorCohort": {
+          "total": 6,
+          "color": 6,
+          "refused": 0,
+          "refusedSample": [],
+          "inkMismatch": 0,
+          "inkMismatchSample": []
+        }
+      },
+      "before": {
+        "role": "pre-sparse-alpha-fix baseline",
+        "sourceSha256": "5e3eede52447548af213fc1d269e5121b69a484225cd3ab7b561f0d26ef750bb",
+        "sourceSnapshot": {
+          "path": "/tmp/bq-r60-audit/src/client/reading/inplace-background.ts",
+          "bytes": 52276,
+          "sha256": "5e3eede52447548af213fc1d269e5121b69a484225cd3ab7b561f0d26ef750bb",
+          "mtime": "2026-11-27T19:10:28Z"
+        },
+        "bundle": {
+          "path": "/tmp/bq-r49-fix/background-before-r61.js",
+          "bytes": 2694578,
+          "sha256": "3f072a00ccfefab4a95a51675a71e863c2c5744b5973f2f0717e3edc6d817592",
+          "mtime": "2026-11-27T20:26:18Z"
+        },
+        "command": "BQ_ONLY=matrix /opt/homebrew/opt/node@26/bin/node /tmp/bq-r49-fix/run.mjs matrix-before-r61 background-before-r61.js",
+        "han": 3280,
+        "hanRefused": 8,
+        "hanRefusedSample": [
+          "丶8@1.5/serif",
+          "丶8@1.5/sans-serif",
+          "丶10@1/serif",
+          "丶10@1/sans-serif",
+          "丶12@1/serif",
+          "丶12@1/sans-serif",
+          "冫8@1/serif",
+          "冫8@1/sans-serif"
+        ],
+        "latin": 2000,
+        "latinRefused": 1,
+        "latinRefusedSample": [
+          "Y8@1/serif"
+        ]
+      },
+      "htmlProbe": {
+        "command": "python3 -m http.server 8769 --directory /tmp/bq-r52-probe then /opt/homebrew/opt/node@26/bin/node /tmp/bq-r56-probe/font-matrix-r56.mjs",
+        "han": 3200,
+        "hanRefused": 0,
+        "latin": 2000,
+        "latinRefused": 0,
+        "note": "a different population (fonts x glyphs x sizes) from the driver cohort; both are the current build, and the old 3200/0-versus-3280/8 split came from mixing this cohort with a stale build"
+      }
+    },
+    "thinRules": [
+      {
+        "name": "achromatic 2x26 rule",
+        "verdict": "refuse"
+      },
+      {
+        "name": "chromatic 1x26 rule",
+        "verdict": "refuse"
+      },
+      {
+        "name": "chromatic 2x26 with one missing pixel",
+        "verdict": "refuse"
+      },
+      {
+        "name": "chromatic full 2x26 control",
+        "verdict": "refuse"
+      }
+    ],
+    "coloredText": [
+      {
+        "family": "sans-serif",
+        "text": "国",
+        "verdict": "color",
+        "css": "rgb(255, 255, 255)"
+      },
+      {
+        "family": "sans-serif",
+        "text": "国",
+        "verdict": "color",
+        "css": "rgb(255, 255, 255)"
+      },
+      {
+        "family": "sans-serif",
+        "text": "@",
+        "verdict": "color",
+        "css": "rgb(255, 255, 255)"
+      },
+      {
+        "family": "sans-serif",
+        "text": "@",
+        "verdict": "color",
+        "css": "rgb(255, 255, 255)"
+      },
+      {
+        "family": "Arial",
+        "text": "H",
+        "verdict": "color",
+        "css": "rgb(255, 255, 255)"
+      },
+      {
+        "family": "Arial",
+        "text": "H",
+        "verdict": "color",
+        "css": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  "unboxedColorAttribution": {
+    "command": "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r61-probe/classifier-ab-r61.mjs",
+    "dumpsCommand": "BQ_ONLY=dump /opt/homebrew/opt/node@26/bin/node /tmp/bq-r49-fix/run.mjs dump-r61 background-r52.js",
+    "note": "the same captured pixels are classified by the pre-fix module (source 5e3eede) and the current module; refuse means the unit keeps its original words",
+    "rows": [
+      {
+        "fixture": "gap-space-149",
+        "rasterSha256": "be39f146065e59f6139be90c9dea5130a4515a8726a5c3fced76a88e03ee5b44",
+        "maskSha256": "980fc6c89d8c0bed91785414e702f9964a2a9030dbd79aed03383e76233d092b",
+        "redPixels": 1,
+        "redSample": [
+          {
+            "x": 199,
+            "y": 66,
+            "alpha": 49,
+            "covering": 0
+          }
+        ],
+        "coveredByGlyphBox": 0,
+        "before": "refuse",
+        "after": "refuse",
+        "dumpPath": "/tmp/bq-r49-fix/dump-gap-space-149-q1.json"
+      },
+      {
+        "fixture": "gap-space-147",
+        "rasterSha256": "7b5d6abc448f98ee80599a98e96d0a5dff9ec0df93ec900021247abd9789ea0b",
+        "maskSha256": "1f4c2548a6e494ad41eea4031cc18349392f8f120eaf6c9612ef87521194da15",
+        "redPixels": 1,
+        "redSample": [
+          {
+            "x": 196,
+            "y": 66,
+            "alpha": 49,
+            "covering": 1
+          }
+        ],
+        "coveredByGlyphBox": 1,
+        "before": "color:rgb(0, 0, 0)",
+        "after": "color:rgb(0, 0, 0)",
+        "dumpPath": "/tmp/bq-r49-fix/dump-gap-space-147-q1.json"
+      },
+      {
+        "fixture": "gap-control",
+        "rasterSha256": "360215e79b866e1c9141601615b1251a0305ae99c21ba9e1d95d36c505daa6bf",
+        "maskSha256": "18bd72784847401bca9179b1b37bb2efc4c299ea6ddd80d1ab064f90c71f3daa",
+        "redPixels": 0,
+        "redSample": [],
+        "coveredByGlyphBox": 0,
+        "before": "color:rgb(0, 0, 0)",
+        "after": "color:rgb(0, 0, 0)",
+        "dumpPath": "/tmp/bq-r49-fix/dump-gap-control-q1.json"
+      }
+    ]
+  },
+  "sparseAlphaAttribution": {
+    "command": "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r61-probe/sparse-alpha-r61.mjs",
+    "note": "round-50 F5: one ordinary black source across twelve alpha levels, one pixel each, all inside the glyph box; the earlier probe placed the pixels at y=10 while the line starts at y=100, so it sampled nothing",
+    "insideGlyphBox": true,
+    "sourceColors": 1,
+    "alphaLevels": 12,
+    "before": {
+      "kind": "refuse"
+    },
+    "after": {
+      "kind": "color",
+      "css": "rgb(255, 255, 255)",
+      "ink": "rgba(0, 0, 0, 0.047058823529411764)"
+    }
+  },
+  "repeatStability": {
+    "command": "BQ_ONLY=repeat /opt/homebrew/opt/node@26/bin/node /tmp/bq-r49-fix/run.mjs repeat-r61 background-r52.js",
+    "dumpPath": "/tmp/bq-r49-fix/dump-gap-space-149-q1.json",
+    "iterations": 8,
+    "rasterSha": [
+      "be39f146065e59f6139be90c9dea5130a4515a8726a5c3fced76a88e03ee5b44"
+    ],
+    "maskSha": [
+      "980fc6c89d8c0bed91785414e702f9964a2a9030dbd79aed03383e76233d092b"
+    ],
+    "verdicts": [
+      [
+        "refuse"
+      ]
+    ],
+    "offlineModuleVerdicts": [
+      "color"
+    ]
+  },
+  "runtimePdfFixtures": {
+    "command": "node /tmp/bq-r45-audit/build-probes-r56.mjs && node /tmp/bq-r45-audit/cdp-all.mjs (Chrome 158 headless on 9446, static server on 8768)",
+    "fixtures": {
+      "form-valid": {
+        "path": "/tmp/bq-r45-audit/form-valid.pdf",
+        "bytes": 824,
+        "sha256": "ff71d32320093f2975dc3759043664d8b0ec38e6e8c3d8849bf74cf6b98c15af",
+        "mtime": "2026-11-27T11:01:40Z"
+      },
+      "group": {
+        "path": "/tmp/bq-r45-audit/group.pdf",
+        "bytes": 864,
+        "sha256": "5a772f6969bd9c2ad635961584e6852b3b362e382bf21d53ef47c81d92f55c66",
+        "mtime": "2026-11-27T09:26:38Z"
+      },
+      "type3-valid": {
+        "path": "/tmp/bq-r45-audit/type3-valid.pdf",
+        "bytes": 1262,
+        "sha256": "d9404d39a383b6b7e1330f2c2cd281cf69ce85b9986a91388432be9e97f38bbb",
+        "mtime": "2026-11-27T11:01:40Z"
+      },
+      "alpha": {
+        "path": "/tmp/bq-r45-audit/alpha.pdf",
+        "bytes": 705,
+        "sha256": "901dc38cd7170d0847f263937e0079605b8e434c29407a747ac4e9e956aab4bf",
+        "mtime": "2026-11-27T09:28:55Z"
+      },
+      "redtext-valid": {
+        "path": "/tmp/bq-r45-audit/redtext-valid.pdf",
+        "bytes": 595,
+        "sha256": "bafc6947926a497f6a5f4f827e8c0a2c831d2107a396c7d8f107edfa13aeb1ac",
+        "mtime": "2026-11-27T11:01:40Z"
+      },
+      "graphic-valid": {
+        "path": "/tmp/bq-r45-audit/graphic-valid.pdf",
+        "bytes": 617,
+        "sha256": "6a1ad3bfd411d3cfc883371009001c90d2566a65f22f55aef94f63d3bdfb5176",
+        "mtime": "2026-11-27T11:01:40Z"
+      },
+      "pattern": {
+        "path": "/tmp/bq-r45-audit/pattern.pdf",
+        "bytes": 860,
+        "sha256": "b188aa20dc936a816403890033adb42a0df297bebefef3ba7b28afe617ac6bc7",
+        "mtime": "2026-11-27T09:26:38Z"
+      },
+      "softmask": {
+        "path": "/tmp/bq-r45-audit/softmask.pdf",
+        "bytes": 985,
+        "sha256": "f01aa745e88bf64eb8db605fe979d8a9f4507eadb19b88567ad65647e17fffb1",
+        "mtime": "2026-11-27T09:26:38Z"
+      },
+      "occluded": {
+        "path": "/tmp/bq-r45-audit/occluded.pdf",
+        "bytes": 666,
+        "sha256": "3f59853f45aee968293d18487db3863bfacb9c5fd1ebd7bb646e8b770bf01ef0",
+        "mtime": "2026-11-27T09:28:55Z"
+      },
+      "clipped": {
+        "path": "/tmp/bq-r45-audit/clipped.pdf",
+        "bytes": 660,
+        "sha256": "ff374f3ff5ce5382f8d40d9d9a9097a3fc49d6f54bc0a6accc1b802d516bed95",
+        "mtime": "2026-11-27T09:28:55Z"
+      },
+      "clipped-separate": {
+        "path": "/tmp/bq-r45-audit/clipped-separate.pdf",
+        "bytes": 661,
+        "sha256": "794a379306d98ad27ccf6f53b18604aaf78845d67fb9743fc371c4f08fb7d9b3",
+        "mtime": "2026-11-27T09:43:53Z"
+      },
+      "hidden-separate": {
+        "path": "/tmp/bq-r45-audit/hidden-separate.pdf",
+        "bytes": 667,
+        "sha256": "d93560faa70905fa80f11e85a3462d330f836192e0e6997c1e066b67c5c277f7",
+        "mtime": "2026-11-27T09:43:53Z"
+      },
+      "invisible": {
+        "path": "/tmp/bq-r45-audit/invisible.pdf",
+        "bytes": 593,
+        "sha256": "87dc7259d42327384325412fea71ffe1557d66c0b4c781180bf1dd89e9aaca3a",
+        "mtime": "2026-11-27T09:43:53Z"
+      },
+      "neargraphic": {
+        "path": "/tmp/bq-r45-audit/neargraphic.pdf",
+        "bytes": 617,
+        "sha256": "33e33942727bbb4c310ddc83950ed048cefa2dc0df545dc84d3d877c30fc699b",
+        "mtime": "2026-11-27T09:28:55Z"
+      },
+      "neargraphic2": {
+        "path": "/tmp/bq-r45-audit/neargraphic2.pdf",
+        "bytes": 618,
+        "sha256": "39c83afb516617df3f09c0b61d8cfade26c275312f0d42d28722bd13c8a25870",
+        "mtime": "2026-11-27T09:43:53Z"
+      },
+      "nearwhite": {
+        "path": "/tmp/bq-r45-audit/nearwhite.pdf",
+        "bytes": 599,
+        "sha256": "1535bf89b2b463634933511568f486d7f723ac598662ed200cb3694a3ad34ba6",
+        "mtime": "2026-11-27T09:28:55Z"
+      },
+      "alphamulti": {
+        "path": "/tmp/bq-r45-audit/alphamulti.pdf",
+        "bytes": 735,
+        "sha256": "db82e50f8d9112a3d422c97c203228bcc58a6cb31588f70f96dc26298143f62b",
+        "mtime": "2026-11-27T09:28:55Z"
+      },
+      "alphamulti2": {
+        "path": "/tmp/bq-r45-audit/alphamulti2.pdf",
+        "bytes": 729,
+        "sha256": "80ded2a65f8a92dba147a95c1d22b6bd42f8b6b074f7e125422cbc36ca152530",
+        "mtime": "2026-11-27T09:43:53Z"
+      },
+      "alphared": {
+        "path": "/tmp/bq-r45-audit/alphared.pdf",
+        "bytes": 743,
+        "sha256": "06e5698596f817ba088e1519ffdeb413d03aca6930c614e164a249ab6602ef97",
+        "mtime": "2026-11-27T09:28:55Z"
+      },
+      "alphared2": {
+        "path": "/tmp/bq-r45-audit/alphared2.pdf",
+        "bytes": 743,
+        "sha256": "86bcc33b45c091a43b535c3727573a815c8bbf2f8ad63c2cfeda7e7b141f23d2",
+        "mtime": "2026-11-27T09:43:53Z"
+      },
+      "multicolor": {
+        "path": "/tmp/bq-r45-audit/multicolor.pdf",
+        "bytes": 622,
+        "sha256": "7f04eb443f330c21c041972bf6d6480a665fa44a14bee45e6a4aaf3be190a9e2",
+        "mtime": "2026-11-27T09:28:55Z"
+      },
+      "multicolor2": {
+        "path": "/tmp/bq-r45-audit/multicolor2.pdf",
+        "bytes": 617,
+        "sha256": "685451863c5ccbc0e43e81bb23648ed518251d3e3a1ce665eb69e2844369e920",
+        "mtime": "2026-11-27T09:43:53Z"
+      },
+      "oc-on": {
+        "path": "/tmp/bq-r45-audit/oc-on.pdf",
+        "bytes": 780,
+        "sha256": "c4e92a1e0ac62814636d0d5f538511a27cabad927fa3d52e36c527ed08802630",
+        "mtime": "2026-11-27T10:22:25Z"
+      },
+      "oc-off": {
+        "path": "/tmp/bq-r45-audit/oc-off.pdf",
+        "bytes": 781,
+        "sha256": "7b62f90c96b8bd3c7cd074ab48da81e614ae2646b30af8c66fded725e7dd9cda",
+        "mtime": "2026-11-27T10:22:25Z"
+      },
+      "sample": {
+        "path": "/tmp/bq-r45-audit/sample.pdf",
+        "bytes": 26143,
+        "sha256": "4e669c75e4ed29b6b9154e9c5aa259e26dfdd4df084334b3fc86ae7bd4a5fe30",
+        "mtime": "2026-11-27T09:34:17Z"
+      },
+      "rotated-valid": {
+        "path": "/tmp/bq-r45-audit/rotated-valid.pdf",
+        "bytes": 596,
+        "sha256": "dc3a0b78c49f4eb53fa2fc6e83e15dc48c91257771e3aadea99f8acd77e8182d",
+        "mtime": "2026-11-27T11:01:40Z"
+      }
+    },
+    "results": {
+      "form-valid": {
+        "name": "form-valid",
+        "firstMs": 13.599999964237213,
+        "secondMs": 13.800000011920929,
+        "maskMs": 16.80000001192093,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 6238,
+        "maskBytes": 5482,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68067
+            ],
+            [
+              "255,0,0,255",
+              1716
+            ],
+            [
+              "0,0,0,255",
+              436
+            ],
+            [
+              "255,64,64,255",
+              66
+            ],
+            [
+              "154,154,154,255",
+              28
+            ],
+            [
+              "255,86,86,255",
+              26
+            ],
+            [
+              "227,227,227,255",
+              20
+            ],
+            [
+              "149,149,149,255",
+              20
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 880,
+          "opaque": 436,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              436
+            ],
+            [
+              "0,0,0,101",
+              28
+            ],
+            [
+              "0,0,0,28",
+              20
+            ],
+            [
+              "0,0,0,106",
+              20
+            ],
+            [
+              "0,0,0,13",
+              19
+            ],
+            [
+              "0,0,0,43",
+              19
+            ],
+            [
+              "0,0,0,209",
+              16
+            ],
+            [
+              "0,0,0,191",
+              15
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 21.866666666666664,
+              "y": 42.71999999999997,
+              "width": 88.10666666666665,
+              "height": 35.333333333333314
+            },
+            "fontSize": 26.666666666666664,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "FORM",
+            "glyphBoxes": [
+              {
+                "x": 18.666666666666664,
+                "y": 39.51999999999997,
+                "width": 94.50666666666666,
+                "height": 40.66666666666666
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(255, 255, 255)",
+            "ink": "rgb(0, 0, 0)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "FORM",
+            "transform": [
+              20,
+              0,
+              0,
+              20,
+              20,
+              150
+            ],
+            "width": 58.879999999999995,
+            "hasEOL": false
+          }
+        ]
+      },
+      "group": {
+        "name": "group",
+        "firstMs": 14.099999964237213,
+        "secondMs": 15.600000023841858,
+        "maskMs": 16.80000001192093,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 8082,
+        "maskBytes": 7158,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              66022
+            ],
+            [
+              "0,0,0,255",
+              2068
+            ],
+            [
+              "255,0,0,255",
+              1716
+            ],
+            [
+              "255,64,64,255",
+              66
+            ],
+            [
+              "42,42,42,255",
+              64
+            ],
+            [
+              "229,229,229,255",
+              43
+            ],
+            [
+              "22,22,22,255",
+              41
+            ],
+            [
+              "38,38,38,255",
+              40
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2925,
+          "opaque": 2068,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              2068
+            ],
+            [
+              "0,0,0,213",
+              64
+            ],
+            [
+              "0,0,0,26",
+              43
+            ],
+            [
+              "0,0,0,233",
+              41
+            ],
+            [
+              "0,0,0,217",
+              40
+            ],
+            [
+              "0,0,0,31",
+              40
+            ],
+            [
+              "0,0,0,196",
+              33
+            ],
+            [
+              "0,0,0,242",
+              33
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 176.2133333333333,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "FORM",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 189.01333333333332,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "FORM",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 117.75999999999999,
+            "hasEOL": false
+          }
+        ]
+      },
+      "type3-valid": {
+        "name": "type3-valid",
+        "firstMs": 12.300000011920929,
+        "secondMs": 16.399999976158142,
+        "maskMs": 16.80000001192093,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3446,
+        "maskBytes": 3426,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              70624
+            ],
+            [
+              "0,0,0,255",
+              100
+            ],
+            [
+              "171,171,171,255",
+              10
+            ],
+            [
+              "170,170,170,255",
+              10
+            ],
+            [
+              "86,86,86,255",
+              10
+            ],
+            [
+              "199,199,199,255",
+              2
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 132,
+          "opaque": 100,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              100
+            ],
+            [
+              "0,0,0,84",
+              10
+            ],
+            [
+              "0,0,0,85",
+              10
+            ],
+            [
+              "0,0,0,169",
+              10
+            ],
+            [
+              "0,0,0,56",
+              2
+            ]
+          ]
+        },
+        "classification": {
+          "layout": "prose",
+          "unplaceable": [
+            "u"
+          ],
+          "blockCount": 0,
+          "items": [
+            {
+              "str": "A",
+              "transform": [
+                0,
+                0,
+                0,
+                0,
+                26.666666666666664,
+                200
+              ],
+              "width": 10.666666666666666,
+              "height": 26.666666666666664,
+              "em": 26.666666666666664,
+              "ascent": null,
+              "descent": null,
+              "fontFamily": "monospace",
+              "hasEOL": false
+            }
+          ]
+        },
+        "textItems": [
+          {
+            "str": "A",
+            "transform": [
+              20,
+              0,
+              0,
+              20,
+              20,
+              150
+            ],
+            "width": 8,
+            "hasEOL": false
+          }
+        ]
+      },
+      "alpha": {
+        "name": "alpha",
+        "firstMs": 19.5,
+        "secondMs": 16.400000035762787,
+        "maskMs": 17.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 6858,
+        "maskBytes": 6542,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68331
+            ],
+            [
+              "127,127,127,255",
+              1724
+            ],
+            [
+              "190,190,190,255",
+              64
+            ],
+            [
+              "224,224,224,255",
+              45
+            ],
+            [
+              "148,148,148,255",
+              30
+            ],
+            [
+              "253,253,253,255",
+              26
+            ],
+            [
+              "138,138,138,255",
+              22
+            ],
+            [
+              "254,254,254,255",
+              18
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2425,
+          "opaque": 0,
+          "maxAlpha": 128,
+          "colors": [
+            [
+              "0,0,0,128",
+              1724
+            ],
+            [
+              "0,0,0,65",
+              64
+            ],
+            [
+              "0,0,0,31",
+              45
+            ],
+            [
+              "0,0,0,107",
+              30
+            ],
+            [
+              "0,0,0,2",
+              26
+            ],
+            [
+              "0,0,0,117",
+              22
+            ],
+            [
+              "0,0,0,1",
+              18
+            ],
+            [
+              "0,0,0,114",
+              16
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 161.4933333333333,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "AAAA",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 174.29333333333332,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(255, 255, 255)",
+            "ink": "rgba(0, 0, 0, 0.5019607843137255)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "AAAA",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 106.72,
+            "hasEOL": false
+          }
+        ]
+      },
+      "redtext-valid": {
+        "name": "redtext-valid",
+        "firstMs": 12.5,
+        "secondMs": 17.5,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3890,
+        "maskBytes": 3886,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68132
+            ],
+            [
+              "255,0,0,255",
+              1918
+            ],
+            [
+              "255,172,172,255",
+              76
+            ],
+            [
+              "255,112,112,255",
+              74
+            ],
+            [
+              "255,38,38,255",
+              74
+            ],
+            [
+              "255,233,233,255",
+              74
+            ],
+            [
+              "255,246,246,255",
+              74
+            ],
+            [
+              "255,229,229,255",
+              74
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 1918,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,0,0,255",
+              1918
+            ],
+            [
+              "255,0,0,83",
+              76
+            ],
+            [
+              "255,0,0,143",
+              74
+            ],
+            [
+              "255,0,0,217",
+              74
+            ],
+            [
+              "255,0,0,22",
+              74
+            ],
+            [
+              "255,0,0,9",
+              74
+            ],
+            [
+              "255,0,0,26",
+              74
+            ],
+            [
+              "255,0,0,112",
+              60
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 0, 0)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "graphic-valid": {
+        "name": "graphic-valid",
+        "firstMs": 18.399999976158142,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.599999964237213,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 4066,
+        "maskBytes": 3846,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              67942
+            ],
+            [
+              "0,0,0,255",
+              1914
+            ],
+            [
+              "255,0,0,255",
+              169
+            ],
+            [
+              "172,172,172,255",
+              76
+            ],
+            [
+              "112,112,112,255",
+              74
+            ],
+            [
+              "38,38,38,255",
+              74
+            ],
+            [
+              "233,233,233,255",
+              74
+            ],
+            [
+              "246,246,246,255",
+              74
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 1918,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              1918
+            ],
+            [
+              "0,0,0,83",
+              76
+            ],
+            [
+              "0,0,0,143",
+              74
+            ],
+            [
+              "0,0,0,217",
+              74
+            ],
+            [
+              "0,0,0,22",
+              74
+            ],
+            [
+              "0,0,0,9",
+              74
+            ],
+            [
+              "0,0,0,26",
+              74
+            ],
+            [
+              "0,0,0,112",
+              60
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "pattern": {
+        "name": "pattern",
+        "firstMs": 13.599999964237213,
+        "secondMs": 15.400000035762787,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 4450,
+        "maskBytes": 4382,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68132
+            ],
+            [
+              "255,0,0,255",
+              1317
+            ],
+            [
+              "0,0,255,255",
+              409
+            ],
+            [
+              "95,0,159,255",
+              86
+            ],
+            [
+              "159,0,95,255",
+              86
+            ],
+            [
+              "255,139,139,255",
+              74
+            ],
+            [
+              "242,242,255,255",
+              41
+            ],
+            [
+              "218,218,255,255",
+              41
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 1918,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,0,0,255",
+              1317
+            ],
+            [
+              "0,0,255,255",
+              409
+            ],
+            [
+              "95,0,159,255",
+              86
+            ],
+            [
+              "159,0,95,255",
+              86
+            ],
+            [
+              "255,0,0,116",
+              74
+            ],
+            [
+              "0,0,255,13",
+              41
+            ],
+            [
+              "0,0,255,37",
+              41
+            ],
+            [
+              "0,0,255,189",
+              37
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "softmask": {
+        "name": "softmask",
+        "firstMs": 20.69999998807907,
+        "secondMs": 10.800000011920929,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3946,
+        "maskBytes": 3358,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68967
+            ],
+            [
+              "0,0,0,255",
+              1249
+            ],
+            [
+              "172,172,172,255",
+              76
+            ],
+            [
+              "143,143,143,255",
+              60
+            ],
+            [
+              "202,202,202,255",
+              60
+            ],
+            [
+              "246,246,246,255",
+              55
+            ],
+            [
+              "229,229,229,255",
+              55
+            ],
+            [
+              "227,227,227,255",
+              38
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 0,
+          "opaque": 0,
+          "maxAlpha": 0,
+          "colors": []
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "occluded": {
+        "name": "occluded",
+        "firstMs": 14.199999988079071,
+        "secondMs": 16.5,
+        "maskMs": 16.900000035762787,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3646,
+        "maskBytes": 4202,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              70084
+            ],
+            [
+              "0,0,0,255",
+              480
+            ],
+            [
+              "172,172,172,255",
+              38
+            ],
+            [
+              "112,112,112,255",
+              37
+            ],
+            [
+              "143,143,143,255",
+              30
+            ],
+            [
+              "202,202,202,255",
+              30
+            ],
+            [
+              "246,246,246,255",
+              18
+            ],
+            [
+              "229,229,229,255",
+              18
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 1918,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,0,0,255",
+              1438
+            ],
+            [
+              "0,0,0,255",
+              480
+            ],
+            [
+              "255,0,0,217",
+              74
+            ],
+            [
+              "255,0,0,22",
+              74
+            ],
+            [
+              "255,0,0,180",
+              60
+            ],
+            [
+              "255,0,0,9",
+              56
+            ],
+            [
+              "255,0,0,26",
+              56
+            ],
+            [
+              "103,0,0,139",
+              38
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 5,
+            "text": "HHHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              },
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 70.50666666666665,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          },
+          {
+            "str": "H",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 28.88,
+            "hasEOL": false
+          }
+        ]
+      },
+      "clipped": {
+        "name": "clipped",
+        "firstMs": 6.600000023841858,
+        "secondMs": 17.5,
+        "maskMs": 16.799999952316284,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3646,
+        "maskBytes": 4202,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              70084
+            ],
+            [
+              "0,0,0,255",
+              480
+            ],
+            [
+              "172,172,172,255",
+              38
+            ],
+            [
+              "112,112,112,255",
+              37
+            ],
+            [
+              "143,143,143,255",
+              30
+            ],
+            [
+              "202,202,202,255",
+              30
+            ],
+            [
+              "246,246,246,255",
+              18
+            ],
+            [
+              "229,229,229,255",
+              18
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 1918,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,0,0,255",
+              1438
+            ],
+            [
+              "0,0,0,255",
+              480
+            ],
+            [
+              "255,0,0,217",
+              74
+            ],
+            [
+              "255,0,0,22",
+              74
+            ],
+            [
+              "255,0,0,180",
+              60
+            ],
+            [
+              "255,0,0,9",
+              56
+            ],
+            [
+              "255,0,0,26",
+              56
+            ],
+            [
+              "103,0,0,139",
+              38
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 5,
+            "text": "HHHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              },
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 70.50666666666665,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          },
+          {
+            "str": "H",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 28.88,
+            "hasEOL": false
+          }
+        ]
+      },
+      "clipped-separate": {
+        "name": "clipped-separate",
+        "firstMs": 19,
+        "secondMs": 16.400000035762787,
+        "maskMs": 16.799999952316284,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3618,
+        "maskBytes": 4122,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              70387
+            ],
+            [
+              "0,0,0,255",
+              248
+            ],
+            [
+              "46,46,46,255",
+              28
+            ],
+            [
+              "163,163,163,255",
+              28
+            ],
+            [
+              "125,125,125,255",
+              22
+            ],
+            [
+              "187,187,187,255",
+              14
+            ],
+            [
+              "115,115,115,255",
+              14
+            ],
+            [
+              "222,222,222,255",
+              7
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 1872,
+          "opaque": 1188,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,0,0,255",
+              940
+            ],
+            [
+              "0,0,0,255",
+              248
+            ],
+            [
+              "255,0,0,141",
+              56
+            ],
+            [
+              "255,0,0,156",
+              56
+            ],
+            [
+              "255,0,0,68",
+              55
+            ],
+            [
+              "255,0,0,140",
+              55
+            ],
+            [
+              "255,0,0,182",
+              46
+            ],
+            [
+              "255,0,0,199",
+              44
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 189.94666666666666,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 6,
+            "text": "HHHH H",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 139.52,
+                "height": 61
+              },
+              {
+                "x": 161.33333333333331,
+                "y": 25.94666666666663,
+                "width": 52.879999999999995,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          },
+          {
+            "str": " ",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              106.63999999999999,
+              150
+            ],
+            "width": 23.360000000000014,
+            "hasEOL": false
+          },
+          {
+            "str": "H",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              130,
+              150
+            ],
+            "width": 21.66,
+            "hasEOL": false
+          }
+        ]
+      },
+      "hidden-separate": {
+        "name": "hidden-separate",
+        "firstMs": 19.5,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3618,
+        "maskBytes": 4122,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              70387
+            ],
+            [
+              "0,0,0,255",
+              248
+            ],
+            [
+              "46,46,46,255",
+              28
+            ],
+            [
+              "163,163,163,255",
+              28
+            ],
+            [
+              "125,125,125,255",
+              22
+            ],
+            [
+              "187,187,187,255",
+              14
+            ],
+            [
+              "115,115,115,255",
+              14
+            ],
+            [
+              "222,222,222,255",
+              7
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 1872,
+          "opaque": 1188,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,0,0,255",
+              940
+            ],
+            [
+              "0,0,0,255",
+              248
+            ],
+            [
+              "255,0,0,141",
+              56
+            ],
+            [
+              "255,0,0,156",
+              56
+            ],
+            [
+              "255,0,0,68",
+              55
+            ],
+            [
+              "255,0,0,140",
+              55
+            ],
+            [
+              "255,0,0,182",
+              46
+            ],
+            [
+              "255,0,0,199",
+              44
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 189.94666666666666,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 6,
+            "text": "HHHH H",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 139.52,
+                "height": 61
+              },
+              {
+                "x": 161.33333333333331,
+                "y": 25.94666666666663,
+                "width": 52.879999999999995,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          },
+          {
+            "str": " ",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              106.63999999999999,
+              150
+            ],
+            "width": 23.360000000000014,
+            "hasEOL": false
+          },
+          {
+            "str": "H",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              130,
+              150
+            ],
+            "width": 21.66,
+            "hasEOL": false
+          }
+        ]
+      },
+      "invisible": {
+        "name": "invisible",
+        "firstMs": 18.69999998807907,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.399999976158142,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3358,
+        "maskBytes": 3358,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              70756
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 0,
+          "opaque": 0,
+          "maxAlpha": 0,
+          "colors": []
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 129.92000000000002,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 139.52,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          }
+        ]
+      },
+      "neargraphic": {
+        "name": "neargraphic",
+        "firstMs": 20,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 4054,
+        "maskBytes": 3846,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              67943
+            ],
+            [
+              "0,0,0,255",
+              1914
+            ],
+            [
+              "252,252,252,255",
+              169
+            ],
+            [
+              "172,172,172,255",
+              76
+            ],
+            [
+              "112,112,112,255",
+              74
+            ],
+            [
+              "38,38,38,255",
+              74
+            ],
+            [
+              "233,233,233,255",
+              74
+            ],
+            [
+              "246,246,246,255",
+              74
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 1918,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              1918
+            ],
+            [
+              "0,0,0,83",
+              76
+            ],
+            [
+              "0,0,0,143",
+              74
+            ],
+            [
+              "0,0,0,217",
+              74
+            ],
+            [
+              "0,0,0,22",
+              74
+            ],
+            [
+              "0,0,0,9",
+              74
+            ],
+            [
+              "0,0,0,26",
+              74
+            ],
+            [
+              "0,0,0,112",
+              60
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "neargraphic2": {
+        "name": "neargraphic2",
+        "firstMs": 19.299999952316284,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.80000001192093,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 4114,
+        "maskBytes": 3978,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              69059
+            ],
+            [
+              "0,0,0,255",
+              940
+            ],
+            [
+              "252,252,252,255",
+              156
+            ],
+            [
+              "114,114,114,255",
+              56
+            ],
+            [
+              "99,99,99,255",
+              56
+            ],
+            [
+              "187,187,187,255",
+              55
+            ],
+            [
+              "115,115,115,255",
+              55
+            ],
+            [
+              "73,73,73,255",
+              46
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 1503,
+          "opaque": 940,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              940
+            ],
+            [
+              "0,0,0,141",
+              56
+            ],
+            [
+              "0,0,0,156",
+              56
+            ],
+            [
+              "0,0,0,68",
+              55
+            ],
+            [
+              "0,0,0,140",
+              55
+            ],
+            [
+              "0,0,0,182",
+              46
+            ],
+            [
+              "0,0,0,199",
+              44
+            ],
+            [
+              "0,0,0,227",
+              30
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 129.92000000000002,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 139.52,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(255, 255, 255)",
+            "ink": "rgb(0, 0, 0)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          }
+        ]
+      },
+      "nearwhite": {
+        "name": "nearwhite",
+        "firstMs": 14.5,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3638,
+        "maskBytes": 3950,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68360
+            ],
+            [
+              "252,252,252,255",
+              2184
+            ],
+            [
+              "253,253,253,255",
+              144
+            ],
+            [
+              "254,254,254,255",
+              68
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 1918,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "252,252,252,255",
+              1918
+            ],
+            [
+              "251,251,251,138",
+              76
+            ],
+            [
+              "251,251,251,207",
+              74
+            ],
+            [
+              "252,252,252,249",
+              74
+            ],
+            [
+              "255,255,255,42",
+              74
+            ],
+            [
+              "255,255,255,17",
+              74
+            ],
+            [
+              "255,255,255,48",
+              74
+            ],
+            [
+              "252,252,252,175",
+              60
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(255, 255, 255)",
+            "ink": "rgb(252, 252, 252)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "alphamulti": {
+        "name": "alphamulti",
+        "firstMs": 16.299999952316284,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3966,
+        "maskBytes": 3890,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68132
+            ],
+            [
+              "255,127,127,255",
+              1918
+            ],
+            [
+              "255,213,213,255",
+              76
+            ],
+            [
+              "255,183,183,255",
+              74
+            ],
+            [
+              "255,146,146,255",
+              74
+            ],
+            [
+              "255,244,244,255",
+              74
+            ],
+            [
+              "255,250,250,255",
+              74
+            ],
+            [
+              "255,242,242,255",
+              74
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 0,
+          "maxAlpha": 128,
+          "colors": [
+            [
+              "255,0,0,128",
+              1918
+            ],
+            [
+              "255,0,0,42",
+              76
+            ],
+            [
+              "255,0,0,72",
+              74
+            ],
+            [
+              "255,0,0,109",
+              74
+            ],
+            [
+              "255,0,0,11",
+              74
+            ],
+            [
+              "255,0,0,5",
+              74
+            ],
+            [
+              "255,0,0,13",
+              74
+            ],
+            [
+              "255,0,0,56",
+              60
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(255, 255, 255)",
+            "ink": "rgba(255, 0, 0, 0.5019607843137255)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "alphamulti2": {
+        "name": "alphamulti2",
+        "firstMs": 11.599999964237213,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.80000001192093,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 4182,
+        "maskBytes": 4030,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68726
+            ],
+            [
+              "127,127,127,255",
+              1050
+            ],
+            [
+              "255,127,127,255",
+              248
+            ],
+            [
+              "221,221,221,255",
+              98
+            ],
+            [
+              "239,239,239,255",
+              58
+            ],
+            [
+              "245,245,245,255",
+              56
+            ],
+            [
+              "216,216,216,255",
+              56
+            ],
+            [
+              "141,141,141,255",
+              56
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2030,
+          "opaque": 0,
+          "maxAlpha": 128,
+          "colors": [
+            [
+              "0,0,0,128",
+              1050
+            ],
+            [
+              "255,0,0,128",
+              248
+            ],
+            [
+              "0,0,0,34",
+              98
+            ],
+            [
+              "0,0,0,16",
+              58
+            ],
+            [
+              "0,0,0,10",
+              56
+            ],
+            [
+              "0,0,0,39",
+              56
+            ],
+            [
+              "0,0,0,114",
+              56
+            ],
+            [
+              "0,0,0,70",
+              52
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 183.25333333333333,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 6,
+            "text": "H HHHH",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 52.88,
+                "height": 61
+              },
+              {
+                "x": 68,
+                "y": 25.94666666666663,
+                "width": 139.51999999999998,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "H",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 21.66,
+            "hasEOL": false
+          },
+          {
+            "str": " ",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              41.66,
+              150
+            ],
+            "width": 18.340000000000003,
+            "hasEOL": false
+          },
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              60,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          }
+        ]
+      },
+      "alphared": {
+        "name": "alphared",
+        "firstMs": 17.80000001192093,
+        "secondMs": 17,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3978,
+        "maskBytes": 3902,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              42028
+            ],
+            [
+              "51,102,153,255",
+              25572
+            ],
+            [
+              "91,81,122,255",
+              1918
+            ],
+            [
+              "203,216,229,255",
+              532
+            ],
+            [
+              "63,95,143,255",
+              78
+            ],
+            [
+              "73,90,136,255",
+              74
+            ],
+            [
+              "85,84,127,255",
+              74
+            ],
+            [
+              "54,100,150,255",
+              74
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 0,
+          "maxAlpha": 51,
+          "colors": [
+            [
+              "255,0,0,51",
+              1918
+            ],
+            [
+              "255,0,0,16",
+              78
+            ],
+            [
+              "255,0,0,28",
+              74
+            ],
+            [
+              "255,0,0,43",
+              74
+            ],
+            [
+              "255,0,0,4",
+              74
+            ],
+            [
+              "255,0,0,1",
+              74
+            ],
+            [
+              "255,0,0,5",
+              74
+            ],
+            [
+              "255,0,0,22",
+              60
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "alphared2": {
+        "name": "alphared2",
+        "firstMs": 15.199999988079071,
+        "secondMs": 17.30000001192093,
+        "maskMs": 16.299999952316284,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 4074,
+        "maskBytes": 3974,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "51,102,153,255",
+              44515
+            ],
+            [
+              "255,255,255,255",
+              24472
+            ],
+            [
+              "91,81,122,255",
+              940
+            ],
+            [
+              "203,216,229,255",
+              266
+            ],
+            [
+              "73,90,136,255",
+              113
+            ],
+            [
+              "75,89,134,255",
+              56
+            ],
+            [
+              "61,96,145,255",
+              55
+            ],
+            [
+              "82,86,129,255",
+              46
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 1503,
+          "opaque": 0,
+          "maxAlpha": 51,
+          "colors": [
+            [
+              "255,0,0,51",
+              940
+            ],
+            [
+              "255,0,0,28",
+              113
+            ],
+            [
+              "255,0,0,31",
+              56
+            ],
+            [
+              "255,0,0,13",
+              55
+            ],
+            [
+              "255,0,0,39",
+              46
+            ],
+            [
+              "255,0,0,36",
+              46
+            ],
+            [
+              "255,0,0,15",
+              30
+            ],
+            [
+              "255,0,0,45",
+              30
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 129.92000000000002,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 139.52,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(51, 102, 153)",
+            "ink": "rgba(255, 0, 0, 0.2)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          }
+        ]
+      },
+      "multicolor": {
+        "name": "multicolor",
+        "firstMs": 16.80000001192093,
+        "secondMs": 15.800000011920929,
+        "maskMs": 17.200000047683716,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3890,
+        "maskBytes": 3886,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68132
+            ],
+            [
+              "255,0,0,255",
+              1918
+            ],
+            [
+              "255,172,172,255",
+              76
+            ],
+            [
+              "255,112,112,255",
+              74
+            ],
+            [
+              "255,38,38,255",
+              74
+            ],
+            [
+              "255,233,233,255",
+              74
+            ],
+            [
+              "255,246,246,255",
+              74
+            ],
+            [
+              "255,229,229,255",
+              74
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 2624,
+          "opaque": 1918,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,0,0,255",
+              1918
+            ],
+            [
+              "255,0,0,83",
+              76
+            ],
+            [
+              "255,0,0,143",
+              74
+            ],
+            [
+              "255,0,0,217",
+              74
+            ],
+            [
+              "255,0,0,22",
+              74
+            ],
+            [
+              "255,0,0,9",
+              74
+            ],
+            [
+              "255,0,0,26",
+              74
+            ],
+            [
+              "255,0,0,112",
+              60
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 17.066666666666663,
+              "y": 18.773333333333298,
+              "width": 173.22666666666663,
+              "height": 70.66666666666666
+            },
+            "fontSize": 53.33333333333333,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 10.666666666666666,
+                "y": 12.373333333333301,
+                "width": 186.02666666666664,
+                "height": 81.33333333333331
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(255, 255, 255)",
+            "ink": "rgb(255, 0, 0)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              40,
+              0,
+              0,
+              40,
+              20,
+              150
+            ],
+            "width": 115.52,
+            "hasEOL": false
+          }
+        ]
+      },
+      "multicolor2": {
+        "name": "multicolor2",
+        "firstMs": 6.300000011920929,
+        "secondMs": 16.69999998807907,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 4190,
+        "maskBytes": 4122,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              68884
+            ],
+            [
+              "255,0,0,255",
+              940
+            ],
+            [
+              "0,0,0,255",
+              248
+            ],
+            [
+              "255,114,114,255",
+              56
+            ],
+            [
+              "255,99,99,255",
+              56
+            ],
+            [
+              "255,187,187,255",
+              55
+            ],
+            [
+              "255,115,115,255",
+              55
+            ],
+            [
+              "255,73,73,255",
+              46
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 1872,
+          "opaque": 1188,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,0,0,255",
+              940
+            ],
+            [
+              "0,0,0,255",
+              248
+            ],
+            [
+              "255,0,0,141",
+              56
+            ],
+            [
+              "255,0,0,156",
+              56
+            ],
+            [
+              "255,0,0,68",
+              55
+            ],
+            [
+              "255,0,0,140",
+              55
+            ],
+            [
+              "255,0,0,182",
+              46
+            ],
+            [
+              "255,0,0,199",
+              44
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 189.94666666666666,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 6,
+            "text": "HHHH H",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 139.52,
+                "height": 61
+              },
+              {
+                "x": 161.33333333333331,
+                "y": 25.94666666666663,
+                "width": 52.879999999999995,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          },
+          {
+            "str": " ",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              106.63999999999999,
+              150
+            ],
+            "width": 23.360000000000014,
+            "hasEOL": false
+          },
+          {
+            "str": "H",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              130,
+              150
+            ],
+            "width": 21.66,
+            "hasEOL": false
+          }
+        ]
+      },
+      "oc-on": {
+        "name": "oc-on",
+        "firstMs": 18.5,
+        "secondMs": 16.19999998807907,
+        "maskMs": 17.099999964237213,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 4082,
+        "maskBytes": 3978,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              69253
+            ],
+            [
+              "0,0,0,255",
+              940
+            ],
+            [
+              "114,114,114,255",
+              56
+            ],
+            [
+              "99,99,99,255",
+              56
+            ],
+            [
+              "187,187,187,255",
+              55
+            ],
+            [
+              "115,115,115,255",
+              55
+            ],
+            [
+              "73,73,73,255",
+              46
+            ],
+            [
+              "56,56,56,255",
+              44
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 1503,
+          "opaque": 940,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              940
+            ],
+            [
+              "0,0,0,141",
+              56
+            ],
+            [
+              "0,0,0,156",
+              56
+            ],
+            [
+              "0,0,0,68",
+              55
+            ],
+            [
+              "0,0,0,140",
+              55
+            ],
+            [
+              "0,0,0,182",
+              46
+            ],
+            [
+              "0,0,0,199",
+              44
+            ],
+            [
+              "0,0,0,227",
+              30
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 129.92000000000002,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 139.52,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "color",
+            "css": "rgb(255, 255, 255)",
+            "ink": "rgb(0, 0, 0)"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          }
+        ]
+      },
+      "oc-off": {
+        "name": "oc-off",
+        "firstMs": 14.800000011920929,
+        "secondMs": 16.69999998807907,
+        "maskMs": 16.80000001192093,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 3358,
+        "maskBytes": 3358,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              70756
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 0,
+          "opaque": 0,
+          "maxAlpha": 0,
+          "colors": []
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 19.466666666666665,
+              "y": 30.74666666666663,
+              "width": 129.92000000000002,
+              "height": 53
+            },
+            "fontSize": 40,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 4,
+            "text": "HHHH",
+            "glyphBoxes": [
+              {
+                "x": 14.666666666666664,
+                "y": 25.94666666666663,
+                "width": 139.52,
+                "height": 61
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "HHHH",
+            "transform": [
+              30,
+              0,
+              0,
+              30,
+              20,
+              150
+            ],
+            "width": 86.64,
+            "hasEOL": false
+          }
+        ]
+      },
+      "sample": {
+        "name": "sample",
+        "firstMs": 27.899999976158142,
+        "secondMs": 14,
+        "maskMs": 17.80000001192093,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 62650,
+        "maskBytes": 59334,
+        "image": {
+          "width": 794,
+          "height": 1123,
+          "nonTransparent": 891662,
+          "opaque": 891662,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              880563
+            ],
+            [
+              "0,0,0,255",
+              3265
+            ],
+            [
+              "13,13,13,255",
+              308
+            ],
+            [
+              "22,22,22,255",
+              196
+            ],
+            [
+              "251,251,251,255",
+              177
+            ],
+            [
+              "38,38,38,255",
+              164
+            ],
+            [
+              "254,254,254,255",
+              134
+            ],
+            [
+              "34,34,34,255",
+              134
+            ]
+          ]
+        },
+        "mask": {
+          "width": 794,
+          "height": 1123,
+          "nonTransparent": 11099,
+          "opaque": 3265,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              3265
+            ],
+            [
+              "0,0,0,242",
+              308
+            ],
+            [
+              "0,0,0,233",
+              196
+            ],
+            [
+              "0,0,0,4",
+              175
+            ],
+            [
+              "0,0,0,217",
+              164
+            ],
+            [
+              "0,0,0,1",
+              134
+            ],
+            [
+              "0,0,0,221",
+              134
+            ],
+            [
+              "0,0,0,205",
+              125
+            ]
+          ]
+        },
+        "classification": {
+          "layout": "unaligned",
+          "unplaceable": [],
+          "blockCount": 0,
+          "items": [
+            {
+              "str": "Field Notes on Reading",
+              "transform": [
+                0,
+                0,
+                0,
+                0,
+                55.99999766666666,
+                1035.8400036666667
+              ],
+              "width": 333.1015493207682,
+              "height": 27.99999883333333,
+              "em": 27.99999883333333,
+              "ascent": 0.9169921875,
+              "descent": -0.21923828125,
+              "fontFamily": "serif",
+              "hasEOL": false
+            },
+            {
+              "str": "",
+              "transform": [
+                0,
+                0,
+                0,
+                0,
+                55.99999766666666,
+                987.8400056666666
+              ],
+              "width": 0,
+              "height": 0,
+              "em": 13.999999416666665,
+              "ascent": 0.9169921875,
+              "descent": -0.21923828125,
+              "fontFamily": "serif",
+              "hasEOL": true
+            },
+            {
+              "str": "A reader switches between the original text and its translation without losing the page.",
+              "transform": [
+                0,
+                0,
+                0,
+                0,
+                55.99999766666666,
+                987.8400056666666
+              ],
+              "width": 532.3144309802308,
+              "height": 13.999999416666665,
+              "em": 13.999999416666665,
+              "ascent": 0.9169921875,
+              "descent": -0.21923828125,
+              "fontFamily": "serif",
+              "hasEOL": true
+            },
+            {
+              "str": "Each page keeps one width and one margin, whichever language is shown.",
+              "transform": [
+                0,
+                0,
+                0,
+                0,
+                55.99999766666666,
+                951.8400071666666
+              ],
+              "width": 457.2968562259638,
+              "height": 13.999999416666665,
+              "em": 13.999999416666665,
+              "ascent": 0.9169921875,
+              "descent": -0.21923828125,
+              "fontFamily": "serif",
+              "hasEOL": true
+            },
+            {
+              "str": "Selections name the layer they came from.",
+              "transform": [
+                0,
+                0,
+                0,
+                0,
+                55.99999766666666,
+                915.8400086666667
+              ],
+              "width": 260.5380754842464,
+              "height": 13.999999416666665,
+              "em": 13.999999416666665,
+              "ascent": 0.9169921875,
+              "descent": -0.21923828125,
+              "fontFamily": "serif",
+              "hasEOL": false
+            }
+          ]
+        },
+        "textItems": [
+          {
+            "str": "Field Notes on Reading",
+            "transform": [
+              20.999999125,
+              0,
+              0,
+              20.999999125,
+              41.99999825,
+              776.88000275
+            ],
+            "width": 249.82616199057617,
+            "hasEOL": false
+          },
+          {
+            "str": "",
+            "transform": [
+              10.4999995625,
+              0,
+              0,
+              10.4999995625,
+              41.99999825,
+              740.88000425
+            ],
+            "width": 0,
+            "hasEOL": true
+          },
+          {
+            "str": "A reader switches between the original text and its translation without losing the page.",
+            "transform": [
+              10.4999995625,
+              0,
+              0,
+              10.4999995625,
+              41.99999825,
+              740.88000425
+            ],
+            "width": 399.23582323517314,
+            "hasEOL": true
+          },
+          {
+            "str": "Each page keeps one width and one margin, whichever language is shown.",
+            "transform": [
+              10.4999995625,
+              0,
+              0,
+              10.4999995625,
+              41.99999825,
+              713.880005375
+            ],
+            "width": 342.97264216947286,
+            "hasEOL": true
+          },
+          {
+            "str": "Selections name the layer they came from.",
+            "transform": [
+              10.4999995625,
+              0,
+              0,
+              10.4999995625,
+              41.99999825,
+              686.8800065
+            ],
+            "width": 195.40355661318483,
+            "hasEOL": false
+          }
+        ]
+      },
+      "rotated-valid": {
+        "name": "rotated-valid",
+        "firstMs": 5.599999964237213,
+        "secondMs": 16.600000023841858,
+        "maskMs": 16.69999998807907,
+        "sameImage": true,
+        "sameMask": true,
+        "imageBytes": 5398,
+        "maskBytes": 4958,
+        "image": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 70756,
+          "opaque": 70756,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "255,255,255,255",
+              70181
+            ],
+            [
+              "0,0,0,255",
+              285
+            ],
+            [
+              "191,191,191,255",
+              24
+            ],
+            [
+              "206,206,206,255",
+              21
+            ],
+            [
+              "197,197,197,255",
+              18
+            ],
+            [
+              "88,88,88,255",
+              17
+            ],
+            [
+              "90,90,90,255",
+              14
+            ],
+            [
+              "183,183,183,255",
+              11
+            ]
+          ]
+        },
+        "mask": {
+          "width": 266,
+          "height": 266,
+          "nonTransparent": 575,
+          "opaque": 285,
+          "maxAlpha": 255,
+          "colors": [
+            [
+              "0,0,0,255",
+              285
+            ],
+            [
+              "0,0,0,64",
+              24
+            ],
+            [
+              "0,0,0,49",
+              21
+            ],
+            [
+              "0,0,0,58",
+              18
+            ],
+            [
+              "0,0,0,167",
+              17
+            ],
+            [
+              "0,0,0,165",
+              14
+            ],
+            [
+              "0,0,0,72",
+              11
+            ],
+            [
+              "0,0,0,4",
+              7
+            ]
+          ]
+        },
+        "classification": {
+          "line": {
+            "rect": {
+              "x": 21.866666666666664,
+              "y": 42.71999999999997,
+              "width": 65.89333333333333,
+              "height": 35.333333333333314
+            },
+            "fontSize": 26.666666666666664,
+            "fontFamily": "sans-serif",
+            "start": 0,
+            "end": 3,
+            "text": "ROT",
+            "glyphBoxes": [
+              {
+                "x": 18.666666666666664,
+                "y": 39.51999999999997,
+                "width": 72.29333333333332,
+                "height": 40.66666666666666
+              }
+            ]
+          },
+          "verdict": {
+            "kind": "refuse"
+          },
+          "layout": "prose"
+        },
+        "textItems": [
+          {
+            "str": "ROT",
+            "transform": [
+              20,
+              0,
+              0,
+              20,
+              20,
+              150
+            ],
+            "width": 42.22,
+            "hasEOL": false
+          }
+        ]
+      }
+    }
+  },
+  "pointer": {
+    "completeOverlap": {
+      "slices": [
+        {
+          "text": "BBBB",
+          "pointerEvents": "auto",
+          "rect": {
+            "x": 0,
+            "y": 100,
+            "width": 200,
+            "height": 20,
+            "top": 100,
+            "right": 200,
+            "bottom": 120,
+            "left": 0
+          }
+        }
+      ],
+      "firstHitText": "BBBB",
+      "firstHitClass": "bq-pdf-text-plain",
+      "firstProgrammaticSelection": "BBBB",
+      "layerTextContent": "AAAA\nBBBB",
+      "layerSelection": "AAAA\nBBBB"
+    },
+    "partialOverlap": {
+      "slices": [
+        {
+          "text": "AAAA",
+          "pointerEvents": "auto",
+          "rect": {
+            "x": 0,
+            "y": 100,
+            "width": 200,
+            "height": 20,
+            "top": 100,
+            "right": 200,
+            "bottom": 120,
+            "left": 0
+          }
+        },
+        {
+          "text": "BBBB",
+          "pointerEvents": "auto",
+          "rect": {
+            "x": 100,
+            "y": 100,
+            "width": 200,
+            "height": 20,
+            "top": 100,
+            "right": 300,
+            "bottom": 120,
+            "left": 100
+          }
+        }
+      ],
+      "onlyFirstHit": "AAAA\nBBBB",
+      "onlyFirstClass": "page",
+      "overlapHit": "BBBB",
+      "firstProgrammaticSelection": "AAAA",
+      "layerText": "AAAA\nBBBB"
+    },
+    "realMouseSelection": [
+      {
+        "file": "pointer-probe.html",
+        "from": 20,
+        "to": 40,
+        "result": {
+          "selection": "B",
+          "rangeCount": 1,
+          "anchor": "BBBB",
+          "focus": "BBBB",
+          "anchorOffset": 3,
+          "focusOffset": 4,
+          "slices": [
+            {
+              "text": "AAAA",
+              "display": "none",
+              "userSelect": "auto",
+              "pointerEvents": "none",
+              "clipPath": "none"
+            },
+            {
+              "text": "BBBB",
+              "display": "block",
+              "userSelect": "auto",
+              "pointerEvents": "auto",
+              "clipPath": "none"
+            }
+          ]
+        }
+      },
+      {
+        "file": "pointer-partial-probe.html",
+        "from": 20,
+        "to": 40,
+        "result": {
+          "selection": "A",
+          "rangeCount": 1,
+          "anchor": "AAAA",
+          "focus": "AAAA",
+          "anchorOffset": 3,
+          "focusOffset": 4,
+          "slices": [
+            {
+              "text": "AAAA",
+              "display": "block",
+              "userSelect": "auto",
+              "pointerEvents": "auto",
+              "clipPath": "polygon(evenodd, 0px 0px, 100% 0px, 100% 100%, 0px 100%, 100px 0px, 200px 0px, 200px 20px, 100px 20px)"
+            },
+            {
+              "text": "BBBB",
+              "display": "block",
+              "userSelect": "auto",
+              "pointerEvents": "auto",
+              "clipPath": "none"
+            }
+          ]
+        }
+      },
+      {
+        "file": "pointer-partial-probe.html",
+        "from": 120,
+        "to": 140,
+        "result": {
+          "selection": "B",
+          "rangeCount": 1,
+          "anchor": "BBBB",
+          "focus": "BBBB",
+          "anchorOffset": 3,
+          "focusOffset": 4,
+          "slices": [
+            {
+              "text": "AAAA",
+              "display": "block",
+              "userSelect": "auto",
+              "pointerEvents": "auto",
+              "clipPath": "polygon(evenodd, 0px 0px, 100% 0px, 100% 100%, 0px 100%, 100px 0px, 200px 0px, 200px 20px, 100px 20px)"
+            },
+            {
+              "text": "BBBB",
+              "display": "block",
+              "userSelect": "auto",
+              "pointerEvents": "auto",
+              "clipPath": "none"
+            }
+          ]
+        }
+      }
+    ],
+    "command": "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r45-audit/selection-drag-r56.mjs",
+    "server": "python3 -m http.server 8768 --bind 127.0.0.1 --directory /tmp/bq-r45-audit"
+  },
+  "sourceGeometry": {
+    "block": {
+      "rect": {
+        "x": 8.2,
+        "y": 848.2,
+        "width": 23.599999999999998,
+        "height": 54
+      },
+      "lines": [
+        {
+          "rect": {
+            "x": 8.2,
+            "y": 848.2,
+            "width": 13.6,
+            "height": 14
+          },
+          "fontSize": 10,
+          "fontFamily": "",
+          "start": 1,
+          "end": 2,
+          "text": "B",
+          "glyphBoxes": [
+            {
+              "x": 7,
+              "y": 847,
+              "width": 16,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 8.2,
+            "y": 888.2,
+            "width": 13.6,
+            "height": 14
+          },
+          "fontSize": 10,
+          "fontFamily": "",
+          "start": 0,
+          "end": 1,
+          "text": "A",
+          "glyphBoxes": [
+            {
+              "x": 7,
+              "y": 887,
+              "width": 16,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 18.2,
+            "y": 895,
+            "width": 13.6,
+            "height": 7.2000000000000455
+          },
+          "fontSize": 10,
+          "fontFamily": "",
+          "start": 2,
+          "end": 3,
+          "text": "C",
+          "glyphBoxes": [
+            {
+              "x": 17,
+              "y": 887,
+              "width": 16,
+              "height": 16
+            }
+          ]
+        }
+      ]
+    },
+    "slices": [
+      {
+        "text": "A",
+        "style": "left:8.2px;top:888.2px;width:13.6px;height:14px;clip-path:polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 10px 6.7999999999999545px, 13.599999999999998px 6.7999999999999545px, 13.599999999999998px 14px, 10px 14px);pointer-events:auto",
+        "rect": {
+          "x": 8.1875,
+          "y": 888.1875,
+          "width": 13.59375,
+          "height": 14,
+          "top": 888.1875,
+          "right": 21.78125,
+          "bottom": 902.1875,
+          "left": 8.1875
+        }
+      },
+      {
+        "text": "B",
+        "style": "left:8.2px;top:848.2px;width:13.6px;height:14px;pointer-events:auto",
+        "rect": {
+          "x": 8.1875,
+          "y": 848.1875,
+          "width": 13.59375,
+          "height": 14,
+          "top": 848.1875,
+          "right": 21.78125,
+          "bottom": 862.1875,
+          "left": 8.1875
+        }
+      },
+      {
+        "text": "C",
+        "style": "left:18.2px;top:895px;width:13.6px;height:7.2000000000000455px;pointer-events:auto",
+        "rect": {
+          "x": 18.1875,
+          "y": 895,
+          "width": 13.59375,
+          "height": 7.1875,
+          "top": 895,
+          "right": 31.78125,
+          "bottom": 902.1875,
+          "left": 18.1875
+        }
+      }
+    ],
+    "hitBottom": null,
+    "layerText": "ABC"
+  },
+  "lifecycle": {
+    "concurrentText": [
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      },
+      {
+        "text": 5,
+        "image": 62650,
+        "mask": 59334
+      }
+    ],
+    "concurrentRender": [
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      },
+      {
+        "sameImage": true,
+        "sameMask": true
+      }
+    ],
+    "imageOnlyMs": [
+      13.299999952316284,
+      16.30000001192093,
+      16.100000023841858,
+      16,
+      15.800000011920929,
+      16.599999964237213,
+      16.900000035762787,
+      16.5,
+      16.19999998807907,
+      16.299999952316284
+    ],
+    "fullMs": [
+      33.19999998807907,
+      34.10000002384186,
+      34,
+      33.80000001192093,
+      33.80000001192093,
+      33,
+      33.09999996423721,
+      33.30000001192093,
+      34.700000047683716,
+      33.30000001192093
+    ],
+    "imageOnlyMedianMs": 16.299999952316284,
+    "fullMedianMs": 33.80000001192093,
+    "imageBytes": 62650,
+    "maskBytes": 59334,
+    "heapBefore": 10734762,
+    "heapAfter": 10378014
+  },
+  "claims": {
+    "command": "validate.sh claims <isolated copy>/openspec/changes/translation-inplace-page f",
+    "log": "/tmp/bq-r61-probe/claims-f-r61.log",
+    "green": 33,
+    "mutationsKilled": 33,
+    "failures": 0,
+    "passes": 210
+  },
+  "testSummary": {
+    "focused": {
+      "files": 5,
+      "passed": 299,
+      "failed": 0
+    },
+    "full": {
+      "files": 104,
+      "passedFiles": 104,
+      "failedFiles": 0,
+      "passedTests": 983,
+      "failedTests": 0,
+      "totalTests": 983
+    },
+    "environment": {
+      "helper": "@deepseek-ai/dsh-session-log-export@0.2.2-rc.3",
+      "note": "undeclared helper aligned in an isolated local prefix; manifest debt left outside this change",
+      "command": "/opt/homebrew/opt/node@26/bin/node node_modules/vitest/vitest.mjs run --no-cache"
+    },
+    "typecheck": {
+      "exit": 0,
+      "host": 0,
+      "client": 0,
+      "command": "npm run typecheck (tsconfig.host.json and tsconfig.client.json)",
+      "status": {
+        "path": "/tmp/bq-r61-probe/check-status-r61.json",
+        "bytes": 103,
+        "sha256": "d56a4e8ede1a4ecf3ca14497eb3e4978ed7c98a192e30426e12086e03c4bde6d",
+        "mtime": "2026-11-28T12:48:38Z"
+      }
+    },
+    "build": {
+      "exit": 0,
+      "command": "npm run build",
+      "artifactReproduced": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+      "status": {
+        "path": "/tmp/bq-r61-probe/check-status-r61.json",
+        "bytes": 103,
+        "sha256": "d56a4e8ede1a4ecf3ca14497eb3e4978ed7c98a192e30426e12086e03c4bde6d",
+        "mtime": "2026-11-28T12:48:38Z"
+      }
+    }
+  }
+}

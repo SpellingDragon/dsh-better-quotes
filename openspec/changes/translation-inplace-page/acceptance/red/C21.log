@@ -1,0 +1,44 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/pengweiye/Documents/codes/dsh-better-quotes[39m
+
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mcover: one patch per original line, and the translation set in those line boxes
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: words are poured into the line boxes, shrinking toward the floor only when they overflow
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: a short translation uses every source line
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: uneven source line widths still fill every source line
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin glyphs reserve enough width
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin glyphs stay inside the line box their face paints
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation never starts a line
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation finds a feasible break[32m 5[2mms[22m[39m
+[31m   → expected true to be false // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit render: each translation line keeps its original line box and type size
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit render: a translated line keeps its source font family
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: waiting, failed, blocked and unplaced units keep the original and carry a mark
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: a translation that cannot fill every line keeps the original
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation finds a feasible break
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m559:27[22m[39m
+    [90m557|[39m     // none to give up. A wide box under a one-character box is still …
+    [90m558|[39m     const lopsided = layoutInSlots([{ width: 8, fontSize: 8 }, { width…
+    [90m559|[39m     [34mexpect[39m(lopsided[33m.[39mfits)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m560|[39m     [34mexpect[39m(lopsided[33m.[39mslots)[33m.[39m[34mtoEqual[39m([undefined[33m,[39m undefined])
+    [90m561|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m11 skipped[39m[90m (12)[39m
+[2m   Start at [22m 16:54:15
+[2m   Duration [22m 353ms[2m (transform 68ms, setup 0ms, import 128ms, tests 6ms, environment 156ms)[22m
+

@@ -1,0 +1,229 @@
+{
+  "artifactSha256": "272a682ffff0f3315c122bc9bf55fa461350475be5811ca66465f0b41f8da6e7",
+  "thinRules": {
+    "command": "Chrome real canvas graphic probe",
+    "exit": 0,
+    "results": [
+      {
+        "name": "achromatic 2x26 rule",
+        "verdict": {
+          "kind": "refuse"
+        }
+      },
+      {
+        "name": "chromatic 1x26 rule",
+        "verdict": {
+          "kind": "refuse"
+        }
+      },
+      {
+        "name": "chromatic 2x26 with one missing pixel",
+        "verdict": {
+          "kind": "refuse"
+        }
+      },
+      {
+        "name": "chromatic full 2x26 control",
+        "verdict": {
+          "kind": "refuse"
+        }
+      }
+    ]
+  },
+  "coloredText": {
+    "command": "Chrome real canvas colored text probe",
+    "exit": 0,
+    "results": [
+      {
+        "family": "sans-serif",
+        "text": "国",
+        "size": 10,
+        "color": "rgb(220,20,20)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(232, 102, 102)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(232, 102, 102)"
+        }
+      },
+      {
+        "family": "sans-serif",
+        "text": "国",
+        "size": 10,
+        "color": "rgb(32,32,32)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(110, 110, 110)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(110, 110, 110)"
+        }
+      },
+      {
+        "family": "sans-serif",
+        "text": "@",
+        "size": 12,
+        "color": "rgb(220,20,20)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(224, 51, 51)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(224, 51, 51)"
+        }
+      },
+      {
+        "family": "sans-serif",
+        "text": "@",
+        "size": 12,
+        "color": "rgb(32,32,32)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(61, 61, 61)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(61, 61, 61)"
+        }
+      },
+      {
+        "family": "Arial",
+        "text": "H",
+        "size": 10,
+        "color": "rgb(220,20,20)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(227, 68, 68)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(227, 68, 68)"
+        }
+      },
+      {
+        "family": "Arial",
+        "text": "H",
+        "size": 10,
+        "color": "rgb(32,32,32)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(78, 78, 78)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(78, 78, 78)"
+        }
+      }
+    ]
+  },
+  "hanMatrix": {
+    "command": "Chrome real canvas Han matrix",
+    "exit": 0,
+    "cases": 3200,
+    "refusals": 0
+  },
+  "latinMatrix": {
+    "command": "Chrome real canvas Latin matrix",
+    "exit": 0,
+    "cases": 2000,
+    "refusals": 0
+  },
+  "standardFontMatrix": {
+    "command": "Chrome canvas font matrix, 15 fixtures × 4 sizes × 4 qualities",
+    "exit": 0,
+    "cases": 240,
+    "nonColor": 0
+  },
+  "round42OriginalProbe": {
+    "command": "round-42 reviewer real Canvas and production InPlaceLayer probes rebuilt against current source",
+    "exit": 0,
+    "normalAt": "color",
+    "normalAlpha": "color",
+    "normalYi": "color",
+    "attachedBlackBlockAt": "refuse",
+    "attachedBlackBlockAlpha": "refuse",
+    "detachedLargerSquareAlpha": "refuse",
+    "attachedRedBarYi": "refuse",
+    "normalMatrixRefusals": 0,
+    "outOfOrderParts": [
+      "unit early[0,3]",
+      "source DE[3]",
+      "unit late[5,8]"
+    ],
+    "crossBandHit": "BBBB"
+  },
+  "sharedGapPointer": {
+    "command": "Chrome elementFromPoint on production InPlaceLayer/pageBlocksResult",
+    "exit": 0,
+    "result": {
+      "blocks": [
+        "u3"
+      ],
+      "slices": [
+        {
+          "text": "BIG",
+          "top": "0px",
+          "height": "95.6px",
+          "pointerEvents": "auto"
+        },
+        {
+          "text": "small",
+          "top": "95.6px",
+          "height": "95.6px",
+          "pointerEvents": "auto"
+        }
+      ],
+      "hits": [
+        {
+          "y": 20,
+          "text": "BIG",
+          "slice": "BIG"
+        },
+        {
+          "y": 60,
+          "text": "BIG",
+          "slice": "BIG"
+        },
+        {
+          "y": 120,
+          "text": "small",
+          "slice": "small"
+        }
+      ]
+    }
+  },
+  "documentIdentity": {
+    "command": "C33 claim command: reading-pdf-live full + inplace-pages text/page revision cases",
+    "exit": 0,
+    "documentOnlyMutationKilled": true,
+    "textAndPageRevisionMutationKilled": true,
+    "pageNumberGuardedByRemount": true
+  },
+  "fullbook": {
+    "page286Blocks": 2,
+    "page286Patches": 2,
+    "page500Blocks": 5,
+    "page500Patches": 21,
+    "badPixelsInsidePatches": 0,
+    "complexPagesWithPatches": 0
+  },
+  "claims": "33 green claims; 33 mutation patches killed",
+  "focusedTests": "round-42 focused 98 passed; reviewer original probes exit 0",
+  "fullTests": "104 files / 950 tests passed"
+}

@@ -1,0 +1,90 @@
+--- a/src/client/pdf/PdfPages.tsx
++++ b/src/client/pdf/PdfPages.tsx
+@@ -207,12 +207,11 @@
+   const rangesKey = ranges
+     .map(range => `${range.id}:${String(range.start)}:${String(range.end)}`)
+     .join('|')
+-  const textKey = `${page.kind}:${text}`
++  const textKey = page.kind
+   // Geometry is shown only while it belongs to the current document, page, text and ranges. An effect that clears
+   // old state after paint would let a new translation use the previous plan's boxes for one frame.
+   const [geometry, setGeometry] = useState<{
+     readonly pdfDocument: PdfDocument | undefined
+-    readonly page: PdfContentPage
+     readonly pageNumber: number
+     readonly textKey: string
+     readonly rangesKey: string
+@@ -220,7 +219,6 @@
+   } | undefined>(undefined)
+   const result = geometry !== undefined
+     && geometry.pdfDocument === pdfDocument
+-    && geometry.page === page
+     && geometry.pageNumber === page.pageNumber
+     && geometry.textKey === textKey
+     && geometry.rangesKey === rangesKey
+@@ -252,7 +250,6 @@
+     if (pdfDocument.pageTextLayer === undefined) {
+       setGeometry({
+         pdfDocument,
+-        page,
+         pageNumber: page.pageNumber,
+         textKey,
+         rangesKey,
+@@ -267,7 +264,7 @@
+         : pageBlocksResult({ ...read, units: ranges })))
+       .catch(() => ({ blocks: new Map<string, UnitBlock>(), layout: 'unaligned' as const }))
+       .then((read) => {
+-        if (!cancelled) setGeometry({ pdfDocument, page, pageNumber: page.pageNumber, textKey, rangesKey, result: read })
++        if (!cancelled) setGeometry({ pdfDocument, pageNumber: page.pageNumber, textKey, rangesKey, result: read })
+       })
+     return () => { cancelled = true }
+   }, [pdfDocument, page, textKey, rangesKey])
+@@ -420,8 +417,7 @@
+   const layerIdentity = useMemo(() => ({
+     pdfDocument,
+     pageNumber: page.pageNumber,
+-    text,
+-  }), [pdfDocument, page.pageNumber, text])
++  }), [pdfDocument, page.pageNumber])
+   const staged = useRef<{
+     readonly identity: typeof layerIdentity
+     readonly nodes: readonly Node[]
+--- a/src/client/pdf/pdf-page-items.ts
++++ b/src/client/pdf/pdf-page-items.ts
+@@ -21,7 +21,7 @@
+   readonly pageHeight: number
+ }
+ 
+-const pageItemsCache = new WeakMap<PdfDocument, WeakMap<PdfContentPage, Map<string, Promise<PageItems | undefined>>>>()
++const pageItemsCache = new WeakMap<PdfDocument, Map<string, Promise<PageItems | undefined>>>()
+ 
+ /** Whether a text transform keeps the baseline horizontal and the glyphs upright. */
+ function uprightTransform(transform: readonly number[]): boolean {
+@@ -38,16 +38,11 @@
+ export function readPageItems(pdfDocument: PdfDocument, page: PdfContentPage): Promise<PageItems | undefined> {
+   let pages = pageItemsCache.get(pdfDocument)
+   if (pages === undefined) {
+-    pages = new WeakMap()
++    pages = new Map()
+     pageItemsCache.set(pdfDocument, pages)
+   }
+-  let entries = pages.get(page)
+-  if (entries === undefined) {
+-    entries = new Map()
+-    pages.set(page, entries)
+-  }
+-  const key = `${page.pageNumber}:${page.kind}:${page.kind === 'text' ? page.text : ''}`
+-  const cached = entries.get(key)
++  const key = `${page.pageNumber}:${page.kind}`
++  const cached = pages.get(key)
+   if (cached !== undefined) return cached
+   const pending = (async (): Promise<PageItems | undefined> => {
+     if (pdfDocument.pageTextLayer === undefined) return undefined
+@@ -87,6 +82,6 @@
+       pageHeight: layer.viewport.height,
+     }
+   })().catch(() => undefined)
+-  entries.set(key, pending)
++  pages.set(key, pending)
+   return pending
+ }

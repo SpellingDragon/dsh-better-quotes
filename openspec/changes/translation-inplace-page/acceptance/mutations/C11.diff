@@ -1,0 +1,11 @@
+--- a/src/client/reading/InPlaceLayer.tsx
++++ b/src/client/reading/InPlaceLayer.tsx
+@@ -623,7 +623,7 @@
+       occupied.push(rect)
+     }
+   }
+-  const content = complex
++  const content = false && complex
+     ? [source, <div key="complex" className="bq-inplace-waiting" data-bq-inplace-waiting="" data-bq-mark={t('translation.complexMark')} />]
+     : sourceText === undefined || ranges === undefined
+       ? prepared.map((entry, index) => unitOverlay(entry, index, scale, t))

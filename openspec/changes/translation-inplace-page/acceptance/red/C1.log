@@ -1,0 +1,1090 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/bq-f9/repo[39m
+
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mrenders a markdown document through MarkdownText and a text document verbatim
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreports a document read failure without rendering an empty document
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitches the variant without loading the document again
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mrejects a translation index from another content hash
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mresizes the internal split from the separator keyboard and resets it on double click
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnavigates into a started translation on the main panel without opening a discussion
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mplans a PDF translation per paragraph and starts at the visible page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreports the translation standing on the original layer and opens that layer from the switch (S1)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdoes not render or redispatch the previous translation while the next index loads
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnode switch: A to B resets model override and pause state
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreports a failed translation on the original layer and opens that layer from the chip (S5)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnames one failure reason on both language layers of the same translation (S5)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22masks for a translation from the layer switch and stays on the same page when cancelled (S2)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcloses the document from the header on both layers and returns to the original from the switch
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mshows the source passage of a waiting paragraph and keeps it out of the quotable units
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps the PDF controls and the translation tools in one tool row with a single overflow
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mshows in-flight batches and the last response in the status line
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcounts failed paragraphs and retries them from the status line
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnames a paragraph whose transport attempts are spent while the index still says missing
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnames the engine reason a failed batch recorded
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mpauses the queue on a quota failure instead of burning further batches
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps the model select to model names only
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22msends two batches at once and refills a slot as the index settles one
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps a batch inside the character budget
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mrestore anchor: every layout step after the mount puts the recorded page back
+ [31m×[39m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place: keeps the same page card across the language layer[33m 1091[2mms[22m[39m
+[31m   → expected null not to be null
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div>[31m
+      [36m<div[31m
+        [33mclass[31m=[32m"bq-reading"[31m
+        [33mdata-bq-reading[31m=[32m""[31m
+        [33mstyle[31m=[32m"--bq-reading-detail-width: 47%;"[31m
+      [36m>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"bq-reading-main"[31m
+        [36m>[31m
+          [36m<header[31m
+            [33mclass[31m=[32m"bq-reading-header bq-reading-header-pdf bq-reading-header-variant"[31m
+            [33mdata-bq-reading-header[31m=[32m""[31m
+          [36m>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"bq-reading-title-row"[31m
+              [33mdata-bq-reading-title-row[31m=[32m""[31m
+            [36m>[31m
+              [36m<button[31m
+                [33maria-label[31m=[32m"返回会话"[31m
+                [33mclass[31m=[32m"bq-reading-button bq-reading-back"[31m
+                [33mtitle[31m=[32m"返回会话"[31m
+                [33mtype[31m=[32m"button"[31m
+              [36m>[31m
+                [0m←[0m
+              [36m</button>[31m
+              [36m<span[31m
+                [33mclass[31m=[32m"bq-reading-title"[31m
+                [33mtitle[31m=[32m"/papers/reading.pdf"[31m
+              [36m>[31m
+                [0mreading.pdf[0m
+              [36m</span>[31m
+              [36m<span[31m
+                [33maria-label[31m=[32m"语言层"[31m
+                [33mclass[31m=[32m"bq-layer-switch"[31m
+                [33mdata-bq-layer-switch[31m=[32m""[31m
+                [33mrole[31m=[32m"group"[31m
+              [36m>[31m
+                [36m<button[31m
+                  [33maria-pressed[31m=[32m"false"[31m
+                  [33mclass[31m=[32m"bq-layer-switch-button"[31m
+                  [33mtype[31m=[32m"button"[31m
+                [36m>[31m
+                  [0m原文[0m
+                [36m</button>[31m
+                [36m<button[31m
+                  [33maria-pressed[31m=[32m"true"[31m
+                  [33mclass[31m=[32m"bq-layer-switch-button"[31m
+                  [33mtitle[31m=[32m"打开译文"[31m
+                  [33mtype[31m=[32m"button"[31m
+                [36m>[31m
+                  [0m译文[0m
+                [36m</button>[31m
+              [36m</span>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"bq-reading-overflow"[31m
+                [33mdata-bq-reading-overflow[31m=[32m""[31m
+              [36m>[31m
+                [36m<button[31m
+                  [33maria-expanded[31m=[32m"false"[31m
+                  [33maria-haspopup[31m=[32m"dialog"[31m
+                  [33maria-label[31m=[32m"更多"[31m
+                  [33mclass[31m=[32m"bq-reading-button bq-reading-more"[31m
+                  [33mtitle[31m=[32m"更多"[31m
+                  [33mtype[31m=[32m"button"[31m
+                [36m>[31m
+                  [0m⋯[0m
+                [36m</button>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"bq-reading-tools"[31m
+              [33mdata-bq-reading-tools[31m=[32m""[31m
+            [36m>[31m
+              [36m<span[31m
+                [33mclass[31m=[32m"bq-reading-pdf-controls"[31m
+              [36m>[31m
+                [36m<div[31m
+                  [33maria-label[31m=[32m"PDF 阅读控制"[31m
+                  [33mclass[31m=[32m"bq-pdf-toolbar"[31m
+                  [33mdata-bq-pdf-toolbar[31m=[32m""[31m
+                  [33mrole[31m=[32m"toolbar"[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"bq-pdf-toolbar-group"[31m
+                  [36m>[31m
+                    [36m<button[31m
+                      [33maria-label[31m=[32m"上一页"[31m
+                      [33mclass[31m=[32m"bq-pdf-tool"[31m
+                      [33mdisabled[31m=[32m""[31m
+                      [33mtitle[31m=[32m"上一页"[31m
+                      [33mtype[31m=[32m"button"[31m
+                    [36m>[31m
+                      [36m<svg[31m
+                        [33maria-hidden[31m=[32m"true"[31m
+                        [33mfill[31m=[32m"none"[31m
+                        [33mheight[31m=[32m"15"[31m
+                        [33mviewBox[31m=[32m"0 0 16 16"[31m
+                        [33mwidth[31m=[32m"15"[31m
+                      [36m>[31m
+                        [36m<path[31m
+                          [33md[31m=[32m"M10 3 5 8l5 5"[31m
+                          [33mstroke[31m=[32m"currentColor"[31m
+                          [33mstroke-linecap[31m=[32m"round"[31m
+                          [33mstroke-linejoin[31m=[32m"round"[31m
+                          [33mstroke-width[31m=[32m"1.4"[31m
+                        [36m/>[31m
+                      [36m</svg>[31m
+                    [36m</button>[31m
+                    [36m<form[31m
+                      [33mclass[31m=[32m"bq-pdf-pager"[31m
+                    [36m>[31m
+                      [36m<input[31m
+                        [33maria-label[31m=[32m"页码"[31m
+                        [33mclass[31m=[32m"bq-pdf-page-input"[31m
+                        [33minputmode[31m=[32m"numeric"[31m
+                        [33mtitle[31m=[32m"页码"[31m
+                        [33mtype[31m=[32m"text"[31m
+                        [33mvalue[31m=[32m"1"[31m
+                      [36m/>[31m
+                      [36m<span[31m
+                        [33mclass[31m=[32m"bq-pdf-page-count"[31m
+                      [36m>[31m
+                        [0m/ [0m
+                        [0m2[0m
+                      [36m</span>[31m
+                    [36m</form>[31m
+                    [36m<button[31m
+                      [33maria-label[31m=[32m"下一页"[31m
+                      [33mclass[31m=[32m"bq-pdf-tool"[31m
+                      [33mtitle[31m=[32m"下一页"[31m
+                      [33mtype[31m=[32m"button"[31m
+                    [36m>[31m
+                      [36m<svg[31m
+                        [33maria-hidden[31m=[32m"true"[31m
+                        [33mfill[31m=[32m"none"[31m
+                        [33mheight[31m=[32m"15"[31m
+                        [33mviewBox[31m=[32m"0 0 16 16"[31m
+                        [33mwidth[31m=[32m"15"[31m
+                      [36m>[31m
+                        [36m<path[31m
+                          [33md[31m=[32m"m6 3 5 5-5 5"[31m
+                          [33mstroke[31m=[32m"currentColor"[31m
+                          [33mstroke-linecap[31m=[32m"round"[31m
+                          [33mstroke-linejoin[31m=[32m"round"[31m
+                          [33mstroke-width[31m=[32m"1.4"[31m
+                        [36m/>[31m
+                      [36m</svg>[31m
+                    [36m</button>[31m
+                  [36m</div>[31m
+                  [36m<div[31m
+                    [33maria-label[31m=[32m"缩放"[31m
+                    [33mclass[31m=[32m"bq-pdf-toolbar-group"[31m
+                    [33mrole[31m=[32m"group"[31m
+                  [36m>[31m
+                    [36m<button[31m
+                      [33maria-label[31m=[32m"缩小"[31m
+                      [33mclass[31m=[32m"bq-pdf-tool"[31m
+                      [33mtitle[31m=[32m"缩小"[31m
+                      [33mtype[31m=[32m"button"[31m
+                    [36m>[31m
+                      [36m<svg[31m
+                        [33maria-hidden[31m=[32m"true"[31m
+                        [33mfill[31m=[32m"none"[31m
+                        [33mheight[31m=[32m"15"[31m
+                        [33mviewBox[31m=[32m"0 0 16 16"[31m
+                        [33mwidth[31m=[32m"15"[31m
+                      [36m>[31m
+                        [36m<path[31m
+                          [33md[31m=[32m"M3.5 8h9"[31m
+                          [33mstroke[31m=[32m"currentColor"[31m
+                          [33mstroke-linecap[31m=[32m"round"[31m
+                          [33mstroke-width[31m=[32m"1.4"[31m
+                        [36m/>[31m
+                      [36m</svg>[31m
+                    [36m</button>[31m
+                    [36m<button[31m
+                      [33maria-label[31m=[32m"适应宽度"[31m
+                      [33mclass[31m=[32m"bq-pdf-zoom"[31m
+                      [33mtitle[31m=[32m"适应宽度"[31m
+                      [33mtype[31m=[32m"button"[31m
+                    [36m>[31m
+                      [0m100[0m
+                      [0m%[0m
+                    [36m</button>[31m
+                    [36m<button[31m
+                      [33maria-label[31m=[32m"放大"[31m
+                      [33mclass[31m=[32m"bq-pdf-tool"[31m
+                      [33mtitle[31m=[32m"放大"[31m
+                      [33mtype[31m=[32m"button"[31m
+                    [36m>[31m
+                      [36m<svg[31m
+                        [33maria-hidden[31m=[32m"true"[31m
+                        [33mfill[31m=[32m"none"[31m
+                        [33mheight[31m=[32m"15"[31m
+                        [33mviewBox[31m=[32m"0 0 16 16"[31m
+                        [33mwidth[31m=[32m"15"[31m
+                      [36m>[31m
+                        [36m<path[31m
+                          [33md[31m=[32m"M8 3.5v9M3.5 8h9"[31m
+                          [33mstroke[31m=[32m"currentColor"[31m
+                          [33mstroke-linecap[31m=[32m"round"[31m
+                          [33mstroke-width[31m=[32m"1.4"[31m
+                        [36m/>[31m
+                      [36m</svg>[31m
+                    [36m</button>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+              [36m</span>[31m
+              [36m<span[31m
+                [33mclass[31m=[32m"bq-reading-variant-controls"[31m
+              [36m>[31m
+                [36m<span[31m
+                  [33mclass[31m=[32m"bq-reading-variant-sub"[31m
+                [36m>[31m
+                  [0m中文[0m
+                [36m</span>[31m
+                [36m<select[31m
+                  [33maria-label[31m=[32m"模型"[31m
+                  [33mclass[31m=[32m"bq-header-model"[31m
+                [36m>[31m
+                  [36m<option[31m
+                    [33mvalue[31m=[32m"[\"fixture\",\"model\"]"[31m
+                  [36m>[31m
+                    [0mModel[0m
+                  [36m</option>[31m
+                  [36m<option[31m
+                    [33mvalue[31m=[32m"[\"zai\",\"glm-5.3\"]"[31m
+                  [36m>[31m
+                    [0mGLM-5.3[0m
+                  [36m</option>[31m
+                [36m</select>[31m
+              [36m</span>[31m
+              [36m<span[31m
+                [33maria-label[31m=[32m"已译 2/2"[31m
+                [33mclass[31m=[32m"bq-reading-progress-chip"[31m
+                [33mdata-bq-translation-progress[31m=[32m""[31m
+              [36m>[31m
+                [0m2/2[0m
+              [36m</span>[31m
+            [36m</div>[31m
+          [36m</header>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"bq-reading-surface"[31m
+          [36m>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"bq-reading-body bq-reading-body-pdf"[31m
+              [33mdata-bq-reading-body[31m=[32m""[31m
+            [36m>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"bq-pdf-pages"[31m
+                [33mdata-bq-pdf-mode[31m=[32m"live"[31m
+                [33mdata-bq-pdf-pages[31m=[32m""[31m
+              [36m>[31m
+                [36m<div[31m
+                  [33maria-label[31m=[32m"第 1 页"[31m
+                  [33mclass[31m=[32m"bq-pdf-card"[31m
+                  [33mdata-bq-pdf-ink[31m=[32m"paper"[31m
+                  [33mdata-bq-pdf-page[31m=[32m"1"[31m
+                  [33mdata-bq-pdf-status[31m=[32m"ready"[31m
+                  [33mrole[31m=[32m"group"[31m
+                  [33mstyle[31m=[32m"width: 160px; height: 207.05882352941177px;"[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"bq-pdf-surface"[31m
+                    [33mstyle[31m=[32m"width: 816px; height: 1056px; transform: scale(0.19607843137254902); --scale-factor: 1.3333333333333333;"[31m
+                  [36m>[31m
+                    [36m<img[31m
+                      [33malt[31m=[32m""[31m
+                      [33mclass[31m=[32m"bq-pdf-image"[31m
+                      [33mheight[31m=[32m"1056"[31m
+                      [33msrc[31m=[32m"data:image/png;base64,paper"[31m
+                      [33mwidth[31m=[32m"816"[31m
+                    [36m/>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"bq-pdf-text"[31m
+                      [33mdata-bq-pdf-text[31m=[32m"plain"[31m
+                      [33mstyle[31m=[32m"--bq-pdf-base-width: 816px;"[31m
+                    [36m/>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+                [0m
+[0m
+                [36m<div[31m
+                  [33maria-label[31m=[32m"第 2 页"[31m
+                  [33mclass[31m=[32m"bq-pdf-card"[31m
+                  [33mdata-bq-pdf-ink[31m=[32m"paper"[31m
+                  [33mdata-bq-pdf-page[31m=[32m"2"[31m
+                  [33mdata-bq-pdf-status[31m=[32m"ready"[31m
+                  [33mrole[31m=[32m"group"[31m
+                  [33mstyle[31m=[32m"width: 160px; height: 207.05882352941177px;"[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"bq-pdf-surface"[31m
+                    [33mstyle[31m=[32m"width: 816px; height: 1056px; transform: scale(0.19607843137254902); --scale-factor: 1.3333333333333333;"[31m
+                  [36m>[31m
+                    [36m<img[31m
+                      [33malt[31m=[32m""[31m
+                      [33mclass[31m=[32m"bq-pdf-image"[31m
+                      [33mheight[31m=[32m"1056"[31m
+                      [33msrc[31m=[32m"data:image/png;base64,paper"[31m
+                      [33mwidth[31m=[32m"816"[31m
+                    [36m/>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"bq-pdf-text"[31m
+                      [33mdata-bq-pdf-text[31m=[32m"plain"[31m
+                      [33mstyle[31m=[32m"--bq-pdf-base-width: 816px;"[31m
+                    [36m>[31m
+                      [36m<div[31m
+                        [33mclass[31m=[32m"bq-inplace-layer"[31m
+                        [33mdata-bq-inplace[31m=[32m""[31m
+                      [36m>[31m
+                        [36m<div[31m
+                          [33mclass[31m=[32m"bq-inplace-source-slice"[31m
+                          [33mstyle[31m=[32m"left: 53.09333333333333px; top: 121.36000000000008px; width: 96.47999999999999px; height: 1.86666666666666px; display: none; pointer-events: none;"[31m
+                        [36m>[31m
+                          [36m<pre[31m
+                            [33mclass[31m=[32m"bq-pdf-text-plain"[31m
+                            [33mstyle[31m=[32m"pointer-events: none;"[31m
+                          [36m>[31m
+                            [0mEp[0m
+                          [36m</pre>[31m
+                        [36m</div>[31m
+                        [36m<div[31m
+                          [33mclass[31m=[32m"bq-inplace-source-slice"[31m
+                          [33mstyle[31m=[32m"left: 53.09333333333333px; top: 121.36000000000008px; width: 96.47999999999999px; height: 1.86666666666666px; pointer-events: auto;"[31m
+                        [36m>[31m
+                          [36m<pre[31m
+                            [33mclass[31m=[32m"bq-pdf-text-plain"[31m
+                            [33mstyle[31m=[32m"pointer-events: auto;"[31m
+                          [36m>[31m
+                            [0msilon zeta
+
+[0m
+                          [36m</pre>[31m
+                        [36m</div>[31m
+                        [36m<div[31m
+                          [33mclass[31m=[32m"bq-inplace-waiting"[31m
+                          [33mdata-bq-inplace-waiting[31m=[32m"page-2-block-1"[31m
+                          [33mdata-bq-mark[31m=[32m"未译（放不下）"[31m
+                          [33mstyle[31m=[32m"top: 0px;"[31m
+                        [36m/>[31m
+                        [36m<div[31m
+                          [33mclass[31m=[32m"bq-inplace-source-slice"[31m
+                          [33mstyle[31m=[32m"left: 53.09333333333333px; top: 174.69333333333333px; width: 72.48px; height: 1.8666666666666742px; pointer-events: auto;"[31m
+                        [36m>[31m
+                          [36m<pre[31m
+                            [33mclass[31m=[32m"bq-pdf-text-plain"[31m
+                            [33mstyle[31m=[32m"pointer-events: auto;"[31m
+                          [36m>[31m
+                            [0mEta theta[0m
+                          [36m</pre>[31m
+                        [36m</div>[31m
+                      [36m</div>[31m
+                    [36m</div>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+        [36m</div>[31m
+        [36m<div[31m
+          [33maria-label[31m=[32m"调整文档与节点关系的宽度"[31m
+          [33maria-orientation[31m=[32m"vertical"[31m
+          [33maria-valuemax[31m=[32m"70"[31m
+          [33maria-valuemin[31m=[32m"20"[31m
+          [33maria-valuenow[31m=[32m"47"[31m
+          [33mclass[31m=[32m"bq-reading-resizer"[31m
+          [33mdata-bq-reading-resizer[31m=[32m""[31m
+          [33mrole[31m=[32m"separator"[31m
+          [33mtabindex[31m=[32m"0"[31m
+        [36m/>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"bq-reading-detail"[31m
+          [33mdata-bq-reading-detail[31m=[32m""[31m
+        [36m>[31m
+          [36m<div[31m
+            [33maria-label[31m=[32m"血缘"[31m
+            [33mclass[31m=[32m"bq-lineage-tabs"[31m
+            [33mrole[31m=[32m"tablist"[31m
+          [36m>[31m
+            [36m<button[31m
+              [33maria-controls[31m=[32m"bq-lineage-panel-tree"[31m
+              [33maria-selected[31m=[32m"true"[31m
+              [33mclass[31m=[32m"bq-lineage-tab"[31m
+              [33mid[31m=[32m"bq-lineage-tab-tree"[31m
+              [33mrole[31m=[32m"tab"[31m
+              [33mtype[31m=[32m"button"[31m
+            [36m>[31m
+              [0m节点关系[0m
+            [36m</button>[31m
+            [36m<button[31m
+              [33maria-controls[31m=[32m"bq-lineage-panel-discussion"[31m
+              [33maria-selected[31m=[32m"false"[31m
+              [33mclass[31m=[32m"bq-lineage-tab"[31m
+              [33mid[31m=[32m"bq-lineage-tab-discussion"[31m
+              [33mrole[31m=[32m"tab"[31m
+              [33mtype[31m=[32m"button"[31m
+            [36m>[31m
+              [0m讨论[0m
+            [36m</button>[31m
+          [36m</div>[31m
+          [36m<div[31m
+            [33maria-labelledby[31m=[32m"bq-lineage-tab-tree"[31m
+            [33mclass[31m=[32m"bq-lineage-page"[31m
+            [33mid[31m=[32m"bq-lineage-panel-tree"[31m
+            [33mrole[31m=[32m"tabpanel"[31m
+          [36m>[31m
+            [36m<section[31m
+              [33maria-label[31m=[32m"血缘"[31m
+              [33mclass[31m=[32m"bq-lineage"[31m
+            [36m>[31m
+              [36m<header[31m
+                [33mclass[31m=[32m"bq-lineage-header"[31m
+              [36m>[31m
+                [36m<button[31m
+                  [33mclass[31m=[32m"bq-reading-button"[31m
+                  [33mtitle[31m=[32m"展开"[31m
+                  [33mtype[31m=[32m"button"[31m
+                [36m>[31m
+                  [0m展开[0m
+                [36m</button>[31m
+                [36m<button[31m
+                  [33mclass[31m=[32m"bq-reading-button"[31m
+                  [33mdisabled[31m=[32m""[31m
+                  [33mtitle[31m=[32m"上级节点不可用。"[31m
+                  [33mtype[31m=[32m"button"[31m
+                [36m>[31m
+                  [0m返回上级[0m
+                [36m</button>[31m
+              [36m</header>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"bq-lineage-tree"[31m
+                [33mdata-bq-lineage-tree[31m=[32m""[31m
+              [36m>[31m
+                [36m<ul[31m
+                  [33mclass[31m=[32m"bq-lineage-rows"[31m
+                [36m>[31m
+                  [36m<li[31m
+                    [33mclass[31m=[32m"bq-lineage-row"[31m
+                    [33mdata-bq-lineage-depth[31m=[32m"0"[31m
+                    [33mdata-bq-lineage-kind[31m=[32m"document"[31m
+                    [33mdata-bq-lineage-node[31m=[32m"/papers/reading.pdf"[31m
+                    [33mdata-bq-lineage-openable[31m=[32m""[31m
+                    [33mstyle[31m=[32m"padding-inline-start: 12px;"[31m
+                  [36m>[31m
+                    [36m<span[31m
+                      [33mclass[31m=[32m"bq-lineage-node"[31m
+                    [36m>[31m
+                      [36m<span[31m
+                        [33mclass[31m=[32m"bq-lineage-disclosure"[31m
+                      [36m/>[31m
+                      [36m<button[31m
+                        [33mclass[31m=[32m"bq-reading-button"[31m
+                        [33mtitle[31m=[32m"打开文档"[31m
+                        [33mtype[31m=[32m"button"[31m
+                      [36m>[31m
+                        [36m<span[31m
+                          [33mclass[31m=[32m"bq-lineage-row-title"[31m
+                        [36m>[31m
+                          [0mreading.pdf[0m
+                        [36m</span>[31m
+                      [36m</button>[31m
+                      [36m<span[31m
+                        [33mclass[31m=[32m"bq-lineage-hint"[31m
+                      [36m>[31m
+                        [0m文档根[0m
+                      [36m</span>[31m
+                    [36m</span>[31m
+                  [36m</li>[31m
+                [36m</ul>[31m
+              [36m</div>[31m
+              [36m<span[31m
+                [33mclass[31m=[32m"bq-lineage-hint"[31m
+              [36m>[31m
+                [0m上级节点不可用。[0m
+              [36m</span>[31m
+            [36m</section>[31m
+          [36m</div>[31m
+        [36m</div>[31m
+      [36m</div>[31m
+    [36m</div>[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch identity: the language layers keep every page card node
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch geometry: page size, text column, zoom and scroll position survive the switch
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch retired: the translation flow, page table and per-page badge are gone, and the text layer hides
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch other elements: the raster and the uncovered page text stay under the covered words
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place quote: a selection inside a translated paragraph is a quote of the translation
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place source quote: a selection of kept source text quotes the document
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place projection: covered words leave the text, and no patch or mark becomes text
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcomplex page: a page the layer cannot pour keeps its original and marks it
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcomplex page: a zero-unit complex page still carries the page's own mark
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place degradation: a page without text content keeps its original text and marks every unit
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcarries the reading location across the language layers (S9)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mputs the recorded page back again once the page cards take the document's page size
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mputs the reader back on the recorded page when the same document loads again
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mputs the reader back on the recorded page when the reading view opens again
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mmoves the translated flow from the shared page control and records the page it lands on
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens the translation from its tree row at the page the reader is on (tree)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens the translation at the recorded paragraph and comes back to the same page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreturns to the first page after reading into the translation from there
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mleaves the original page where it is when the recorded location names no page of it
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps a text document on its own place when the location names no page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22masks for the visible page before the pages above it
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22msends no new batch while paused and lets the one in flight settle
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreleases a failed batch, retries it, and stops after three attempts
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22moffers the catalog in the variant header and switches the engine route
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mfollows the route the Host writes into the index after a switch
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreports a refused model switch and keeps the route the index records
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mlabels every markdown chrome string from the locale dictionary
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens a document from the path input and returns to the conversation
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens an arbitrary absolute path typed in the reading path input
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens the picker for a blank path submitted in the menu
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mshows a locale owned notice when highlight is unsupported
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mhangs a translation quote under its translation row and marks it stale when the body moved
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mrenders the lineage panel as an internal right split and never opens the global right sidebar
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps a newly selected draft when an earlier fork succeeds
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdoes not report an earlier failure on a newly selected draft
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22ma locale change does not abort an in-flight load
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdoes not offer a fragment fork on a load-failure notice
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeys a relative-path document by its resolved absolute path
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdrops a settled failure when the reader selects another fragment
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens the native picker from Browse and from an empty Open, and a typed path from Open
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mshows a created-child toast with a view action after a document fork
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdoes not show a success toast when the fork fails
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreturns to idle when a seed request arrives while a document is loading
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps a ready document when a seed or an address-less open replaces the request
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps the address input out of the initial reading chrome
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mclean: the fixture holds one translation layer and no failure, beside the frozen checklist and storyboard
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S1 the original layer names the page, the layers, the standing and one menu
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S2 asking for a translation that does not exist opens one dialog over the page, and cancelling keeps it
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S3 the translation opens on the same page, translated in place, waiting paragraphs still in the source
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S5 a failed batch is counted with its reason, pauses the queue, and its retry sits in the tool row
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S10 a finished translation leaves the document, its layer and nothing else in the tree
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S3 the first screen waits for an index the engine has not written yet and fills it in when it lands
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S4 pausing holds the queue and resuming lets the rest land without moving the page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S6 switching the model names the next batch and leaves the layer and the tree alone
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S7 quoting from the original layer names the layer, and Escape leaves nothing behind
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S8 quoting from the translation layer names the translation, and closing it leaves the page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mloops: L1 three round trips keep the page and the first visible paragraph
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mloops: L2 pausing and resuming twice never moves the page and never lowers the count
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mloops: L3 the model goes from one route to another and back while the layer keeps its identity
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mloops: L4 quoting cancelled three times leaves no session and an empty selection
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place: keeps the same page card across the language layer
+[31m[1mAssertionError[22m[39m: expected null not to be null
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"bq-reading"[39m
+        [33mdata-bq-reading[39m=[32m""[39m
+        [33mstyle[39m=[32m"--bq-reading-detail-width: 47%;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"bq-reading-main"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"bq-reading-header bq-reading-header-pdf bq-reading-header-variant"[39m
+            [33mdata-bq-reading-header[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"bq-reading-title-row"[39m
+              [33mdata-bq-reading-title-row[39m=[32m""[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"返回会话"[39m
+                [33mclass[39m=[32m"bq-reading-button bq-reading-back"[39m
+                [33mtitle[39m=[32m"返回会话"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0m←[0m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"bq-reading-title"[39m
+                [33mtitle[39m=[32m"/papers/reading.pdf"[39m
+              [36m>[39m
+                [0mreading.pdf[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"语言层"[39m
+                [33mclass[39m=[32m"bq-layer-switch"[39m
+                [33mdata-bq-layer-switch[39m=[32m""[39m
+                [33mrole[39m=[32m"group"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"bq-layer-switch-button"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m原文[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"bq-layer-switch-button"[39m
+                  [33mtitle[39m=[32m"打开译文"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m译文[0m
+                [36m</button>[39m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"bq-reading-overflow"[39m
+                [33mdata-bq-reading-overflow[39m=[32m""[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"dialog"[39m
+                  [33maria-label[39m=[32m"更多"[39m
+                  [33mclass[39m=[32m"bq-reading-button bq-reading-more"[39m
+                  [33mtitle[39m=[32m"更多"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m⋯[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"bq-reading-tools"[39m
+              [33mdata-bq-reading-tools[39m=[32m""[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"bq-reading-pdf-controls"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33maria-label[39m=[32m"PDF 阅读控制"[39m
+                  [33mclass[39m=[32m"bq-pdf-toolbar"[39m
+                  [33mdata-bq-pdf-toolbar[39m=[32m""[39m
+                  [33mrole[39m=[32m"toolbar"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"bq-pdf-toolbar-group"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"上一页"[39m
+                      [33mclass[39m=[32m"bq-pdf-tool"[39m
+                      [33mdisabled[39m=[32m""[39m
+                      [33mtitle[39m=[32m"上一页"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"15"[39m
+                        [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [33mwidth[39m=[32m"15"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M10 3 5 8l5 5"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-linejoin[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"1.4"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                    [36m<form[39m
+                      [33mclass[39m=[32m"bq-pdf-pager"[39m
+                    [36m>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"页码"[39m
+                        [33mclass[39m=[32m"bq-pdf-page-input"[39m
+                        [33minputmode[39m=[32m"numeric"[39m
+                        [33mtitle[39m=[32m"页码"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"1"[39m
+                      [36m/>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"bq-pdf-page-count"[39m
+                      [36m>[39m
+                        [0m/ [0m
+                        [0m2[0m
+                      [36m</span>[39m
+                    [36m</form>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"下一页"[39m
+                      [33mclass[39m=[32m"bq-pdf-tool"[39m
+                      [33mtitle[39m=[32m"下一页"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"15"[39m
+                        [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [33mwidth[39m=[32m"15"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m6 3 5 5-5 5"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-linejoin[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"1.4"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33maria-label[39m=[32m"缩放"[39m
+                    [33mclass[39m=[32m"bq-pdf-toolbar-group"[39m
+                    [33mrole[39m=[32m"group"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"缩小"[39m
+                      [33mclass[39m=[32m"bq-pdf-tool"[39m
+                      [33mtitle[39m=[32m"缩小"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"15"[39m
+                        [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [33mwidth[39m=[32m"15"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M3.5 8h9"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"1.4"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"适应宽度"[39m
+                      [33mclass[39m=[32m"bq-pdf-zoom"[39m
+                      [33mtitle[39m=[32m"适应宽度"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m100[0m
+                      [0m%[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"放大"[39m
+                      [33mclass[39m=[32m"bq-pdf-tool"[39m
+                      [33mtitle[39m=[32m"放大"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"15"[39m
+                        [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [33mwidth[39m=[32m"15"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M8 3.5v9M3.5 8h9"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"1.4"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"bq-reading-variant-controls"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"bq-reading-variant-sub"[39m
+                [36m>[39m
+                  [0m中文[0m
+                [36m</span>[39m
+                [36m<select[39m
+                  [33maria-label[39m=[32m"模型"[39m
+                  [33mclass[39m=[32m"bq-header-model"[39m
+                [36m>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"[\"fixture\",\"model\"]"[39m
+                  [36m>[39m
+                    [0mModel[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"[\"zai\",\"glm-5.3\"]"[39m
+                  [36m>[39m
+                    [0mGLM-5.3[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"已译 2/2"[39m
+                [33mclass[39m=[32m"bq-reading-progress-chip"[39m
+                [33mdata-bq-translation-progress[39m=[32m""[39m
+              [36m>[39m
+                [0m2/2[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"bq-reading-surface"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"bq-reading-body bq-reading-body-pdf"[39m
+              [33mdata-bq-reading-body[39m=[32m""[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"bq-pdf-pages"[39m
+                [33mdata-bq-pdf-mode[39m=[32m"live"[39m
+                [33mdata-bq-pdf-pages[39m=[32m""[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33maria-label[39m=[32m"第 1 页"[39m
+                  [33mclass[39m=[32m"bq-pdf-card"[39m
+                  [33mdata-bq-pdf-ink[39m=[32m"paper"[39m
+                  [33mdata-bq-pdf-page[39m=[32m"1"[39m
+                  [33mdata-bq-pdf-status[39m=[32m"ready"[39m
+                  [33mrole[39m=[32m"group"[39m
+                  [33mstyle[39m=[32m"width: 160px; height: 207.05882352941177px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"bq-pdf-surface"[39m
+                    [33mstyle[39m=[32m"width: 816px; height: 1056px; transform: scale(0.19607843137254902); --scale-factor: 1.3333333333333333;"[39m
+                  [36m>[39m
+                    [36m<img[39m
+                      [33malt[39m=[32m""[39m
+                      [33mclass[39m=[32m"bq-pdf-image"[39m
+                      [33mheight[39m=[32m"1056"[39m
+                      [33msrc[39m=[32m"data:image/png;base64,paper"[39m
+                      [33mwidth[39m=[32m"816"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"bq-pdf-text"[39m
+                      [33mdata-bq-pdf-text[39m=[32m"plain"[39m
+                      [33mstyle[39m=[32m"--bq-pdf-base-width: 816px;"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [0m
+[0m
+                [36m<div[39m
+                  [33maria-label[39m=[32m"第 2 页"[39m
+                  [33mclass[39m=[32m"bq-pdf-card"[39m
+                  [33mdata-bq-pdf-ink[39m=[32m"paper"[39m
+                  [33mdata-bq-pdf-page[39m=[32m"2"[39m
+                  [33mdata-bq-pdf-status[39m=[32m"ready"[39m
+                  [33mrole[39m=[32m"group"[39m
+                  [33mstyle[39m=[32m"width: 160px; height: 207.05882352941177px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"bq-pdf-surface"[39m
+                    [33mstyle[39m=[32m"width: 816px; height: 1056px; transform: scale(0.19607843137254902); --scale-factor: 1.3333333333333333;"[39m
+                  [36m>[39m
+                    [36m<img[39m
+                      [33malt[39m=[32m""[39m
+                      [33mclass[39m=[32m"bq-pdf-image"[39m
+                      [33mheight[39m=[32m"1056"[39m
+                      [33msrc[39m=[32m"data:image/png;base64,paper"[39m
+                      [33mwidth[39m=[32m"816"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"bq-pdf-text"[39m
+                      [33mdata-bq-pdf-text[39m=[32m"plain"[39m
+                      [33mstyle[39m=[32m"--bq-pdf-base-width: 816px;"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"bq-inplace-layer"[39m
+                        [33mdata-bq-inplace[39m=[32m""[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"bq-inplace-source-slice"[39m
+                          [33mstyle[39m=[32m"left: 53.09333333333333px; top: 121.36000000000008px; width: 96.47999999999999px; height: 1.86666666666666px; display: none; pointer-events: none;"[39m
+                        [36m>[39m
+                          [36m<pre[39m
+                            [33mclass[39m=[32m"bq-pdf-text-plain"[39m
+                            [33mstyle[39m=[32m"pointer-events: none;"[39m
+                          [36m>[39m
+                            [0mEp[0m
+                          [36m</pre>[39m
+                        [36m</div>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"bq-inplace-source-slice"[39m
+                          [33mstyle[39m=[32m"left: 53.09333333333333px; top: 121.36000000000008px; width: 96.47999999999999px; height: 1.86666666666666px; pointer-events: auto;"[39m
+                        [36m>[39m
+                          [36m<pre[39m
+                            [33mclass[39m=[32m"bq-pdf-text-plain"[39m
+                            [33mstyle[39m=[32m"pointer-events: auto;"[39m
+                          [36m>[39m
+                            [0msilon zeta
+
+[0m
+                          [36m</pre>[39m
+                        [36m</div>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"bq-inplace-waiting"[39m
+                          [33mdata-bq-inplace-waiting[39m=[32m"page-2-block-1"[39m
+                          [33mdata-bq-mark[39m=[32m"未译（放不下）"[39m
+                          [33mstyle[39m=[32m"top: 0px;"[39m
+                        [36m/>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"bq-inplace-source-slice"[39m
+                          [33mstyle[39m=[32m"left: 53.09333333333333px; top: 174.69333333333333px; width: 72.48px; height: 1.8666666666666742px; pointer-events: auto;"[39m
+                        [36m>[39m
+                          [36m<pre[39m
+                            [33mclass[39m=[32m"bq-pdf-text-plain"[39m
+                            [33mstyle[39m=[32m"pointer-events: auto;"[39m
+                          [36m>[39m
+                            [0mEta theta[0m
+                          [36m</pre>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"调整文档与节点关系的宽度"[39m
+          [33maria-orientation[39m=[32m"vertical"[39m
+          [33maria-valuemax[39m=[32m"70"[39m
+          [33maria-valuemin[39m=[32m"20"[39m
+          [33maria-valuenow[39m=[32m"47"[39m
+          [33mclass[39m=[32m"bq-reading-resizer"[39m
+          [33mdata-bq-reading-resizer[39m=[32m""[39m
+          [33mrole[39m=[32m"separator"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m/>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"bq-reading-detail"[39m
+          [33mdata-bq-reading-detail[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"血缘"[39m
+            [33mclass[39m=[32m"bq-lineage-tabs"[39m
+            [33mrole[39m=[32m"tablist"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-controls[39m=[32m"bq-lineage-panel-tree"[39m
+              [33maria-selected[39m=[32m"true"[39m
+              [33mclass[39m=[32m"bq-lineage-tab"[39m
+              [33mid[39m=[32m"bq-lineage-tab-tree"[39m
+              [33mrole[39m=[32m"tab"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m节点关系[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-controls[39m=[32m"bq-lineage-panel-discussion"[39m
+              [33maria-selected[39m=[32m"false"[39m
+              [33mclass[39m=[32m"bq-lineage-tab"[39m
+              [33mid[39m=[32m"bq-lineage-tab-discussion"[39m
+              [33mrole[39m=[32m"tab"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m讨论[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"bq-lineage-tab-tree"[39m
+            [33mclass[39m=[32m"bq-lineage-page"[39m
+            [33mid[39m=[32m"bq-lineage-panel-tree"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"血缘"[39m
+              [33mclass[39m=[32m"bq-lineage"[39m
+            [36m>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"bq-lineage-header"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"bq-reading-button"[39m
+                  [33mtitle[39m=[32m"展开"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m展开[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"bq-reading-button"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtitle[39m=[32m"上级节点不可用。"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m返回上级[0m
+                [36m</button>[39m
+              [36m</header>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"bq-lineage-tree"[39m
+                [33mdata-bq-lineage-tree[39m=[32m""[39m
+              [36m>[39m
+                [36m<ul[39m
+                  [33mclass[39m=[32m"bq-lineage-rows"[39m
+                [36m>[39m
+                  [36m<li[39m
+                    [33mclass[39m=[32m"bq-lineage-row"[39m
+                    [33mdata-bq-lineage-depth[39m=[32m"0"[39m
+                    [33mdata-bq-lineage-kind[39m=[32m"document"[39m
+                    [33mdata-bq-lineage-node[39m=[32m"/papers/reading.pdf"[39m
+                    [33mdata-bq-lineage-openable[39m=[32m""[39m
+                    [33mstyle[39m=[32m"padding-inline-start: 12px;"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"bq-lineage-node"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"bq-lineage-disclosure"[39m
+                      [36m/>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"bq-reading-button"[39m
+                        [33mtitle[39m=[32m"打开文档"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"bq-lineage-row-title"[39m
+                        [36m>[39m
+                          [0mreading.pdf[0m
+                        [36m</span>[39m
+                      [36m</button>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"bq-lineage-hint"[39m
+                      [36m>[39m
+                        [0m文档根[0m
+                      [36m</span>[39m
+                    [36m</span>[39m
+                  [36m</li>[39m
+                [36m</ul>[39m
+              [36m</div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"bq-lineage-hint"[39m
+              [36m>[39m
+                [0m上级节点不可用。[0m
+              [36m</span>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+[36m [2m❯[22m tests/reading-view.client.spec.tsx:[2m1492:80[22m[39m
+    [90m1490|[39m
+    [90m1491|[39m     act(() => { ui.actions.openTranslation({ translationId: 'tr-pdf' }…
+    [90m1492|[39m     await waitFor(() => { expect(card?.querySelector('[data-bq-inplace…
+    [90m   |[39m                                                                                [31m^[39m
+    [90m1493|[39m
+    [90m1494|[39m     // No page is rebuilt: every card element is the very same node, i…
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m85 skipped[39m[90m (86)[39m
+[2m   Start at [22m 23:25:25
+[2m   Duration [22m 1.78s[2m (transform 266ms, setup 0ms, import 380ms, tests 1.09s, environment 230ms)[22m
+

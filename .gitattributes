@@ -1,0 +1,3 @@
+# Generated acceptance logs and mutation patches preserve their original whitespace.
+openspec/changes/**/acceptance/red/*.log -whitespace
+openspec/changes/**/acceptance/mutations/*.diff -whitespace

@@ -1,0 +1,11 @@
+--- a/src/client/reading/translation.ts
++++ b/src/client/reading/translation.ts
+@@ -280,7 +280,7 @@
+     switch (result.layout) {
+       case 'prose': plan = result.segments; break
+       case 'fragmented': plan = 'whole-body'; break
+-      case 'complex': plan = []; break
++      case 'complex': plan = undefined; break
+       case 'unaligned': plan = undefined; break
+     }
+     byPage.set(page.pageNumber, plan)

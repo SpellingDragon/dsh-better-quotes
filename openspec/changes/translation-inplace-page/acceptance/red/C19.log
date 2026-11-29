@@ -1,0 +1,241 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/bq-anchor-fix/repo[39m
+
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mblocks: places one unit of one line at the run it covers
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a two-line unit keeps one rectangle per line and unions them
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: interleaved source runs on one baseline keep separate line ranges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a font box covers the descenders, and neighbouring lines of one paragraph meet
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: line boxes that nearly touch keep both patches whole
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a bottom pad that reaches a neighbouring unit keeps both originals
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a unit that reached the page's printed matter keeps its original
+ [32m✓[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a unit holding a line too narrow for a slot keeps its original[32m 4[2mms[22m[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a truncated unit keeps its original[32m 11[2mms[22m[39m
+[31m   → expected 1 to be +0 // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: far-apart lines of one unit take normal leading instead of the page-wide gap
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mgeometry: line boxes carry source ranges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: explicit line ends stay separate at small type sizes
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: cross-unit patch overlap keeps both originals[32m 1[2mms[22m[39m
+[31m   → expected 2 to be +0 // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a rejected narrow unit also makes its overlapping neighbour unsafe[32m 1[2mms[22m[39m
+[31m   → expected 1 to be +0 // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mgeometry: line boxes carry source ranges and reach past the glyph edges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a code listing keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: two columns of text keep their original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: running heads sharing a baseline do not make the page a table
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table keeps its original pixels when its right column drifts
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table with a narrow gutter keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table with a narrow gutter keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table tighter than a gutter keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table tighter than a gutter keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table of short cells keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table of short cells keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: short cells that touch are prose
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: short runs set in lowercase are prose
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in that touches the text after it is not a table
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in a fraction of a unit from its text is not a table
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in one unit from its text is a table row
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in two units from its text is a table row
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table plans no units
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: one code paragraph keeps the whole page original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single column of prose is placed
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a prose line split at word spaces is not a table with cells
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a page splits into its layout paragraphs, each with its own range
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a sustained indented block splits from the body around it
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a one-line first-line indent stays in its paragraph
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a first-line indent does not hide a later sustained callout
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large heading inside the top margin band
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large numeric title inside the top margin band stays content
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large roman numeral title inside the top margin band stays content
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a roman folio stays in the margin of a page with no body
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a page with no body keeps its title and drops only the folio
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large numeric title of a page with no body stays content
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: small lowercase words of a page with no body are not titles
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mfallback: runs that do not reproduce the page text yield no blocks
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mfallback: a unit outside every run has no block
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22moffsets: each page starts after the previous page and its one joining newline
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin and unnamed glyphs refuse a page without measurable canvas
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin and unnamed glyphs refuse a throwing canvas context
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin and unnamed glyphs refuse a throwing canvas getContext
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mcover: one patch per original line, and the translation set in those line boxes
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mcover: a lone classified rectangle paints no rim outside its edges
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mcover: a seam joins same-color rows that meet within the tolerance, over their shared span
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: translated blocks stay above later source slices
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a patch endpoint stays in the translated unit selection
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: uncovered source slices get disjoint hit areas
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: spare slots move to a later paragraph when the first cannot spread
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: an invisible-only share retries a visible distribution
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: source slices keep their own boxes when no unit is placed
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a cross-band unit uses each line box instead of its union
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: an ununitized source line uses its own geometry in an inverted layout
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a later overlapping source slice stays selectable
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a partial overlap clips the earlier hit area without hiding its text
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a source prefix stops at the following unit box
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: overlap-rejected source slices split their shared gap
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a repeated tail starts after the covered unit range
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: nearby shares find a legal closing-mark break
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: words are poured into the line boxes, shrinking toward the floor only when they overflow
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: a short translation uses every source line
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: uneven source line widths still fill every source line
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin and unnamed glyphs reserve enough width
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: horizontal ink overhang keeps the original
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin glyphs stay inside the line box their face paints
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation never starts a line
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation finds a feasible break
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit render: each translation line keeps its original line box and type size
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit render: a translated line keeps its source font family
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: overlap-rejected ready units carry blocked marks
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: waiting, failed, blocked and unplaced units keep the original and carry a mark
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: a translation that cannot fill every line keeps the original[32m 24[2mms[22m[39m
+[31m   → expected true to be false // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: a whitespace-only slot keeps the original unit
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mdraws the translation inside the page card at the block rectangle
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mprojection: translated and original units stay in source order
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mreads one page's text once, even when a translation revision re-renders the cards
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mrenders one text mask per page quality and reuses it across range revisions
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mdoes not render a text mask without a translation layer
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: changing text in the same document re-reads and moves the patch
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: a new page object with the same text re-reads moved runs
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks every paragraph on a rotated page, where no upright box exists
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks every paragraph when the runs do not reproduce the extraction
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mplan-change geometry: a new range set re-derives the page blocks
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a whitespace-only slot keeps the whole unit original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a zero-width whitespace-only slot keeps the whole unit original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a zero-width whitespace-only slot made of variation selectors keeps the original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place geometry: explicit line ends stay separate at small type sizes
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: only the drawn line ranges leave the source text
+ [32m✓[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a unit holding a line too narrow for a slot keeps the whole page text[32m 46[2mms[22m[39m
+ [31m×[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place safety: a rejected narrow unit keeps its overlapping neighbour original[32m 27[2mms[22m[39m
+[31m   → expected …(1) to have a length of +0 but got 1[39m
+ [32m✓[39m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place projection: a truncated unit keeps the untranslated tail of its line[32m 9[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mkeeps the original and marks a page whose body is one row of two cells
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a new page object with the same text re-reads moved runs
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a run keeps the font family its style reports
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mitems: a rotated run keeps the whole page original
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph standing on one color is drawn with that color
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph standing on painted white keeps the sampled white
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a filled graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a chromatic slender vertical bar inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a one-pixel chromatic vertical graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a single Han source line does not exempt an added solid graphic
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a single glyph source line does not exempt an added striped component
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a production text mask keeps an attached graphic visible
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a multicolor graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: source text color is sampled and applied
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a small solid graphic inside the source words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: one-dimensional stripes inside the source words cover nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a near-ground graphic outside the words covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: near-ground source text color is sampled and applied
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a translucent raster ground covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster getContext keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster drawImage keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a throwing raster getImageData keeps the source without rejecting
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a raster that cannot be decoded covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a failed page raster keeps the original text and covers nothing
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a paragraph on a ruled ground keeps its original words
+ [2m[90m↓[39m[22m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22mbackground: a card whose page image has not been read covers nothing
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[2m | [22m[33m121 skipped[39m[90m (129)[39m
+[2m   Start at [22m 01:24:24
+[2m   Duration [22m 549ms[2m (transform 280ms, setup 0ms, import 464ms, tests 127ms, environment 396ms)[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a truncated unit keeps its original
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m328:35[22m[39m
+    [90m326|[39m     // The page is one column of prose; it is the unit that cannot be …
+    [90m327|[39m     [34mexpect[39m(truncated[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'prose'[39m)
+    [90m328|[39m     [34mexpect[39m(truncated[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   |[39m                                   [31m^[39m
+    [90m329|[39m     expect([...(truncated.unplaceable ?? [])]).toEqual(['page-1-block-…
+    [90m330|[39m     // The unit that holds the whole line is placed, and its line owns…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: cross-unit patch overlap keeps both originals
+[31m[1mAssertionError[22m: expected 2 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m423:32[22m[39m
+    [90m421|[39m     [35mconst[39m result [33m=[39m [34mpageBlocksResult[39m({ [33m...[39minput[33m,[39m units[33m:[39m ranges })
+    [90m422|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'prose'[39m)
+    [90m423|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   |[39m                                [31m^[39m
+    [90m424|[39m     [34mexpect[39m([[33m...[39m(result[33m.[39munplaceable [33m??[39m [])])[33m.[39m[34mtoEqual[39m([[32m'u1'[39m[33m,[39m [32m'u2'[39m])
+    [90m425|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a rejected narrow unit also makes its overlapping neighbour unsafe
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m438:32[22m[39m
+    [90m436|[39m     })
+    [90m437|[39m     expect([...(result.unplaceable ?? [])].sort()).toEqual(['u1', 'u2'…
+    [90m438|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   |[39m                                [31m^[39m
+    [90m439|[39m   })
+    [90m440|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-pages.client.spec.tsx[2m > [22min-place layer over the page cards[2m > [22min-place safety: a rejected narrow unit keeps its overlapping neighbour original
+[31m[1mAssertionError[22m: expected …(1) to have a length of +0 but got 1[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/inplace-pages.client.spec.tsx:[2m745:70[22m[39m
+    [90m743|[39m         || ui.container.querySelectorAll('[data-bq-inplace-waiting]').…
+    [90m744|[39m     })
+    [90m745|[39m     expect(ui.container.querySelectorAll('[data-bq-inplace-block]')).t…
+    [90m   |[39m                                                                      [31m^[39m
+    [90m746|[39m     expect(ui.container.querySelectorAll('[data-bq-inplace-patch]')).t…
+    [90m747|[39m     expect([...ui.container.querySelectorAll('[data-bq-inplace-waiting…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: a translation that cannot fill every line keeps the original
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m1295:44[22m[39m
+    [90m1293|[39m     // whole: painting the boxes it reached would cover the original l…
+    [90m1294|[39m     [90m// projection would lose lines the reader can no longer read.[39m
+    [90m1295|[39m     [34mexpect[39m([34mlayoutInSlots[39m([33mSLOTS[39m[33m,[39m [32m'中'[39m)[33m.[39mfits)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   |[39m                                            [31m^[39m
+    [90m1296|[39m     const short: InPlaceUnit = { id: 'page-1-block-1', status: 'ready'…
+    [90m1297|[39m     // The layer and the projection share this predicate: what covers …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+

@@ -1,0 +1,11 @@
+--- a/src/client/pdf/page-blocks.ts
++++ b/src/client/pdf/page-blocks.ts
+@@ -234,7 +234,7 @@
+  * folio: {@link bodyText} asks first whether a banded run is set at the page's title size, on either scale,
+  * and a title's numeral stays the page's own text.
+  */
+-const FOLIO_PATTERN = /^(?:\d+|[ivxlcdm]+)$/i
++const FOLIO_PATTERN = /^\d+$/
+ 
+ /** A gap wider than this many ems separates two bands of a unit: a page break in the paragraph's flow. */
+ const BAND_GAP_RATIO = 3

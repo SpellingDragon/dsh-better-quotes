@@ -9,6 +9,8 @@ import type { MessageId } from '@deepseek-ai/dsh-llm'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import { IconContextInjectionOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import { BundleQuote } from './BundleQuote.tsx'
+import { registerInteraction } from './interaction.ts'
+import { registerMindmap } from './mindmap/registration.ts'
 import { QuoteAction, type QuoteActionInjected } from './QuoteAction.tsx'
 import { QuoteDrawer, type QuoteDrawerInjected } from './QuoteDrawer.tsx'
 import { en, NS, zh, type BetterQuotesKey } from './locales.ts'
@@ -45,11 +47,29 @@ export const name = 'dsh-better-quotes'
 export const TAB_ID = 'dsh-better-quotes'
 export const TAB_KIND = 'better-quotes'
 
-/** Services required by the quotes tab, bundle card, actions, and forwarding verb. */
-export const inject = ['slots', 'locale', 'uiConversation', 'sessions', 'sidebarRight', 'sidebarRightTabs']
+/**
+ * Services required by the three domains this plugin registers: the quotes tab, bundle card, actions,
+ * and forwarding verb; the reading view, fragment quote-forks, and lineage panel; the lineage mindmap.
+ */
+export const inject = [
+  'slots',
+  'locale',
+  'uiConversation',
+  'sessions',
+  'sidebarRight',
+  'sidebarRightTabs',
+  'shortcuts',
+  'layout',
+  'uiSession',
+  'uiWorkspace',
+  'remote',
+  'remote.workspaceFiles',
+  'remote.session',
+]
 
 /**
- * Register the quotes tab, assistant actions, bundle renderer, and forwarding verb.
+ * Register the quotes tab, assistant actions, bundle renderer, forwarding verb, reading view,
+ * fragment quote-forks, lineage panel, and lineage mindmap.
  * @param ctx - browser root context owning every contribution.
  */
 export function apply(ctx: Context): void {
@@ -105,4 +125,11 @@ export function apply(ctx: Context): void {
       },
     }),
   }, QuoteAction)), 'dsh-better-quotes: assistant action')
+
+  // The mindmap registers first: its summon is the relationship tree's 展开 entry, so the reading and
+  // conversation surfaces receive it at registration time. Each domain owns its own effects; the
+  // mindmap hands back one disposer.
+  const mindmap = registerMindmap(ctx)
+  ctx.effect(() => mindmap.dispose, 'dsh-better-quotes: mindmap')
+  registerInteraction(ctx, { summonMindmap: mindmap.summon })
 }

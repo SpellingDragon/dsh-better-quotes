@@ -1,0 +1,7 @@
+# Tasks — 01-slim-reading-header
+
+- [x] 1.1 【W0 症状】先写红测试：单行 chrome、路径输入不在初始视图、空地址仍开选择器 —— 验证：正锚 `npx vitest run tests/reading-header.client.spec.tsx -t "renders one reading chrome row with the document title and menu"`（当前红）；负锚 `npx vitest run tests/reading-header.client.spec.tsx -t "opens the picker for an empty address instead of doing nothing"`（当前应绿，修复后仍绿）；红输出原文入 ORCHESTRATION 台账。
+- [x] 1.2 新增 `src/client/reading/ReadingHeader.tsx`：单行结构、标题/地址 tooltip、⋯ popover、Escape/外点关闭、seed 自动打开 —— 验证：正锚 `npx vitest run tests/reading-header.client.spec.tsx -t "opens the address input from the overflow menu and submits a path"`；负锚 `-t "closes the overflow menu with Escape without opening anything"`；消费者锚=W2 阅读视图实际 header。
+- [x] 1.3 溢出菜单接入浏览/返回/复制路径与空地址选择器 —— 验证：正锚 `-t "opens the native picker from the menu"`；负锚 `-t "does not claim a path was copied when the clipboard rejects"`；消费者锚=真机点击“浏览文件”出现系统选择器（Desktop 需用户真实点击，作为单独证据）。
+- [x] 1.4 PDF 控件内联：header 接收 `pdfControls`，去掉独立 `.bq-pdf-toolbar` 行，保留翻页/页码/缩放/文本层 —— 验证：正锚 `npx vitest run tests/reading-header.client.spec.tsx -t "keeps the PDF pager and zoom inside the single header row"`；负锚 `-t "does not render a second PDF toolbar row"`；消费者锚=真机 PDF 截图 `screenshots` 落 `/tmp`。
+- [x] 1.5 集成与既有测试：ReadingView 换用 ReadingHeader、locale/style 键、更新 `reading-view.client.spec.tsx`、`reading-entry.client.spec.tsx` 与 `reading-navigation.client.spec.tsx` 中依赖旧 header 的断言 —— 验证：`npx vitest run tests/reading-view.client.spec.tsx tests/reading-entry.client.spec.tsx tests/reading-navigation.client.spec.tsx` exit 0；`npm run typecheck` exit 0。

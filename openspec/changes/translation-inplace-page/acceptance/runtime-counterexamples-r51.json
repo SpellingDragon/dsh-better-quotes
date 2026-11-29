@@ -1,0 +1,256 @@
+{
+  "artifactSha256": "c1fe809b3bab428a09e2f15b8c4faba1e590acaaf992e97f92d6dbef606d784d",
+  "thinRules": {
+    "command": "Chrome real canvas graphic probe",
+    "exit": 0,
+    "results": [
+      {
+        "name": "achromatic 2x26 rule",
+        "verdict": {
+          "kind": "refuse"
+        }
+      },
+      {
+        "name": "chromatic 1x26 rule",
+        "verdict": {
+          "kind": "refuse"
+        }
+      },
+      {
+        "name": "chromatic 2x26 with one missing pixel",
+        "verdict": {
+          "kind": "refuse"
+        }
+      },
+      {
+        "name": "chromatic full 2x26 control",
+        "verdict": {
+          "kind": "refuse"
+        }
+      }
+    ]
+  },
+  "coloredText": {
+    "command": "Chrome real canvas colored text probe",
+    "exit": 0,
+    "results": [
+      {
+        "family": "sans-serif",
+        "text": "国",
+        "size": 10,
+        "color": "rgb(220,20,20)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(250, 219, 219)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "refuse"
+        }
+      },
+      {
+        "family": "sans-serif",
+        "text": "国",
+        "size": 10,
+        "color": "rgb(32,32,32)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(221, 221, 221)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(221, 221, 221)"
+        }
+      },
+      {
+        "family": "sans-serif",
+        "text": "@",
+        "size": 12,
+        "color": "rgb(220,20,20)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(223, 40, 40)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(223, 40, 40)"
+        }
+      },
+      {
+        "family": "sans-serif",
+        "text": "@",
+        "size": 12,
+        "color": "rgb(32,32,32)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(51, 51, 51)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(51, 51, 51)"
+        }
+      },
+      {
+        "family": "Arial",
+        "text": "H",
+        "size": 10,
+        "color": "rgb(220,20,20)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(247, 201, 201)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(247, 201, 201)"
+        }
+      },
+      {
+        "family": "Arial",
+        "text": "H",
+        "size": 10,
+        "color": "rgb(32,32,32)",
+        "verdict": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(204, 204, 204)"
+        },
+        "withoutChromaticFallback": {
+          "kind": "color",
+          "css": "rgb(255, 255, 255)",
+          "ink": "rgb(204, 204, 204)"
+        }
+      }
+    ]
+  },
+  "hanMatrix": {
+    "command": "Chrome real canvas Han matrix",
+    "exit": 0,
+    "cases": 3200,
+    "refusals": 0
+  },
+  "latinMatrix": {
+    "command": "Chrome real canvas Latin matrix",
+    "exit": 0,
+    "cases": 2000,
+    "refusals": 0
+  },
+  "standardFontMatrix": {
+    "command": "Chrome canvas font matrix, full source glyph range, 15 fixtures × 4 sizes × 4 qualities",
+    "exit": 0,
+    "cases": 240,
+    "nonColor": 0
+  },
+  "singleHanAddedGraphic": {
+    "command": "npx vitest run tests/inplace-background.spec.ts tests/inplace-pages.client.spec.tsx -t \"single Han\" --reporter=verbose",
+    "exit": 0,
+    "patches": 0,
+    "mark": "未译（放不下）"
+  },
+  "sameTextMovedRuns": {
+    "command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"new page object with the same text\" --reporter=verbose",
+    "exit": 0,
+    "reads": 2,
+    "oldPatchRemoved": true,
+    "newPatchMoved": true
+  },
+  "rejectedNeighbourSafety": {
+    "command": "npx vitest run tests/inplace-geometry.spec.ts tests/inplace-pages.client.spec.tsx -t \"rejected narrow unit\" --reporter=verbose",
+    "exit": 0,
+    "blocks": 0,
+    "marks": [
+      "未译（放不下）",
+      "未译（放不下）"
+    ]
+  },
+  "sharedGapPointer": {
+    "command": "Chrome elementFromPoint on production InPlaceLayer/pageBlocksResult",
+    "exit": 0,
+    "result": {
+      "blocks": [
+        "u3"
+      ],
+      "slices": [
+        {
+          "text": "BIG",
+          "top": "0px",
+          "height": "95.6px",
+          "pointerEvents": "auto"
+        },
+        {
+          "text": "small",
+          "top": "95.6px",
+          "height": "95.6px",
+          "pointerEvents": "auto"
+        }
+      ],
+      "hits": [
+        {
+          "y": 20,
+          "text": "BIG",
+          "slice": "BIG"
+        },
+        {
+          "y": 60,
+          "text": "BIG",
+          "slice": "BIG"
+        },
+        {
+          "y": 120,
+          "text": "small",
+          "slice": "small"
+        }
+      ]
+    }
+  },
+  "connectedComponentPerformance": {
+    "inkPixels": 995,
+    "verdict": {
+      "kind": "color",
+      "css": "rgb(255, 255, 255)",
+      "ink": "rgb(32, 32, 32)"
+    },
+    "times": [
+      8.419291999999999,
+      4.748415999999999,
+      4.610667000000003,
+      4.5887080000000005,
+      1.7808750000000018
+    ]
+  },
+  "documentIdentity": {
+    "command": "C33 claim command: reading-pdf-live full + inplace-pages text/page revision cases",
+    "exit": 0,
+    "documentOnlyMutationKilled": true,
+    "textAndPageRevisionMutationKilled": true,
+    "pageNumberGuardedByRemount": true
+  },
+  "desktopDocumentSwitch": {
+    "pageCount": 1,
+    "cardText": "Replacement text\nFresh document body.",
+    "hostText": null,
+    "plainText": "Replacement text\nFresh document body.",
+    "projection": "Replacement text\nFresh document body.",
+    "sameCard": false,
+    "oldHostConnected": false,
+    "oldText": "Field Notes on Reading\nA reader switches between the original text and its translation without losing the page.\nEach page keeps one width and one margin, whichever language is shown.\nSelections name the layer they came from."
+  },
+  "fullbook": {
+    "page286Blocks": 2,
+    "page286Patches": 2,
+    "page500Blocks": 5,
+    "page500Patches": 21,
+    "badPixelsInsidePatches": 0,
+    "complexPagesWithPatches": 0
+  },
+  "claims": "33 green claims; 33 mutation patches killed",
+  "focusedTests": "7 files / 276 tests passed",
+  "fullTests": "104 files / 937 tests passed"
+}

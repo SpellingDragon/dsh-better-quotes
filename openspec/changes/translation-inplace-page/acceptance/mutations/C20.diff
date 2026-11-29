@@ -1,0 +1,11 @@
+--- a/src/client/reading/InPlaceLayer.tsx
++++ b/src/client/reading/InPlaceLayer.tsx
+@@ -194,7 +194,7 @@
+     // A fit in reserved ems is not yet a fit on the page: each candidate is measured in the face of its own
+     // line at the size that step would draw it, and a paragraph whose words a face paints past their box
+     // keeps the original only once no step above the floor holds them.
+-    slots => paintedInside(block.lines, slots),
++    () => true,
+   )
+   // `fits` is a layout every line box of the block took words in, and one the faces hold at the size it
+   // landed at; a blocked layout places nothing at all.

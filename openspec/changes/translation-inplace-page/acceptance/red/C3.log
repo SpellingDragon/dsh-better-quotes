@@ -1,0 +1,123 @@
+$ npx vitest run tests/reading-view.client.spec.tsx -t "switch other elements" --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/bq-claims-r56[39m
+
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mrenders a markdown document through MarkdownText and a text document verbatim
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreports a document read failure without rendering an empty document
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitches the variant without loading the document again
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mrejects a translation index from another content hash
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mresizes the internal split from the separator keyboard and resets it on double click
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnavigates into a started translation on the main panel without opening a discussion
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mplans a PDF translation per paragraph and starts at the visible page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreports the translation standing on the original layer and opens that layer from the switch (S1)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdoes not render or redispatch the previous translation while the next index loads
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnode switch: A to B resets model override and pause state
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreports a failed translation on the original layer and opens that layer from the chip (S5)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnames one failure reason on both language layers of the same translation (S5)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22masks for a translation from the layer switch and stays on the same page when cancelled (S2)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcloses the document from the header on both layers and returns to the original from the switch
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mshows the source passage of a waiting paragraph and keeps it out of the quotable units
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps the PDF controls and the translation tools in one tool row with a single overflow
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mshows in-flight batches and the last response in the status line
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcounts failed paragraphs and retries them from the status line
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnames a paragraph whose transport attempts are spent while the index still says missing
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mnames the engine reason a failed batch recorded
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mpauses the queue on a quota failure instead of burning further batches
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps the model select to model names only
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22msends two batches at once and refills a slot as the index settles one
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps a batch inside the character budget
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mrestore anchor: every layout step after the mount puts the recorded page back
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place: keeps the same page card across the language layer
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch identity: the language layers keep every page card node
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch geometry: page size, text column, zoom and scroll position survive the switch
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch retired: the translation flow, page table and per-page badge are gone, and the text layer hides
+ [31m×[39m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch other elements: the raster and the uncovered page text stay under the covered words[32m 119[2mms[22m[39m
+[31m   → expected '一' to be '一\n\nGamma delta' // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place quote: a selection inside a translated paragraph is a quote of the translation
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place source quote: a selection of kept source text quotes the document
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place projection: covered words leave the text, and no patch or mark becomes text
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcomplex page: a page the layer cannot pour keeps its original and marks it
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcomplex page: a zero-unit complex page still carries the page's own mark
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22min-place degradation: a page without text content keeps its original text and marks every unit
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mcarries the reading location across the language layers (S9)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mputs the recorded page back again once the page cards take the document's page size
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mputs the reader back on the recorded page when the same document loads again
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mputs the reader back on the recorded page when the reading view opens again
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mmoves the translated flow from the shared page control and records the page it lands on
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens the translation from its tree row at the page the reader is on (tree)
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens the translation at the recorded paragraph and comes back to the same page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreturns to the first page after reading into the translation from there
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mleaves the original page where it is when the recorded location names no page of it
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps a text document on its own place when the location names no page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22masks for the visible page before the pages above it
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22msends no new batch while paused and lets the one in flight settle
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreleases a failed batch, retries it, and stops after three attempts
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22moffers the catalog in the variant header and switches the engine route
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mfollows the route the Host writes into the index after a switch
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreports a refused model switch and keeps the route the index records
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mlabels every markdown chrome string from the locale dictionary
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens a document from the path input and returns to the conversation
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens an arbitrary absolute path typed in the reading path input
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens the picker for a blank path submitted in the menu
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mshows a locale owned notice when highlight is unsupported
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mhangs a translation quote under its translation row and marks it stale when the body moved
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mrenders the lineage panel as an internal right split and never opens the global right sidebar
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps a newly selected draft when an earlier fork succeeds
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdoes not report an earlier failure on a newly selected draft
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22ma locale change does not abort an in-flight load
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdoes not offer a fragment fork on a load-failure notice
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeys a relative-path document by its resolved absolute path
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdrops a settled failure when the reader selects another fragment
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mopens the native picker from Browse and from an empty Open, and a typed path from Open
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mshows a created-child toast with a view action after a document fork
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mdoes not show a success toast when the fork fails
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mreturns to idle when a seed request arrives while a document is loading
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps a ready document when a seed or an address-less open replaces the request
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mkeeps the address input out of the initial reading chrome
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mclean: the fixture holds one translation layer and no failure, beside the frozen checklist and storyboard
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S1 the original layer names the page, the layers, the standing and one menu
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S2 asking for a translation that does not exist opens one dialog over the page, and cancelling keeps it
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S3 the translation opens on the same page, translated in place, waiting paragraphs still in the source
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S5 a failed batch is counted with its reason, pauses the queue, and its retry sits in the tool row
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S10 a finished translation leaves the document, its layer and nothing else in the tree
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S3 the first screen waits for an index the engine has not written yet and fills it in when it lands
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S4 pausing holds the queue and resuming lets the rest land without moving the page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S6 switching the model names the next batch and leaves the layer and the tree alone
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S7 quoting from the original layer names the layer, and Escape leaves nothing behind
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22msteps: S8 quoting from the translation layer names the translation, and closing it leaves the page
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mloops: L1 three round trips keep the page and the first visible paragraph
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mloops: L2 pausing and resuming twice never moves the page and never lowers the count
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mloops: L3 the model goes from one route to another and back while the layer keeps its identity
+ [2m[90m↓[39m[22m tests/reading-view.client.spec.tsx[2m > [22macceptance path[2m > [22mloops: L4 quoting cancelled three times leaves no session and an empty selection
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m85 skipped[39m[90m (86)[39m
+[2m   Start at [22m 20:08:01
+[2m   Duration [22m 988ms[2m (transform 293ms, setup 0ms, import 437ms, tests 120ms, environment 283ms)[22m
+
+[90mstderr[2m | tests/reading-view.client.spec.tsx[2m > [22m[2mReadingView[2m > [22m[2mswitch other elements: the raster and the uncovered page text stay under the covered words
+[22m[39mWarning: Please use the `legacy` build in Node.js environments.
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/reading-view.client.spec.tsx[2m > [22mReadingView[2m > [22mswitch other elements: the raster and the uncovered page text stay under the covered words
+[31m[1mAssertionError[22m: expected '一' to be '一\n\nGamma delta' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  一[22m
+[32m-[39m
+[32m- Gamma delta[39m
+
+[36m [2m❯[22m tests/reading-view.client.spec.tsx:[2m1631:61[22m[39m
+    [90m1629|[39m     // layer did not replace stays where it was; the covered passage h…
+    [90m1630|[39m     expect(card.querySelector('img.bq-pdf-image')).toBe(image)
+    [90m1631|[39m     expect(card.querySelector('.bq-pdf-text')?.textContent).toBe('一\n\…
+    [90m   |[39m                                                             [31m^[39m
+    [90m1632|[39m     expect(card.querySelector('[data-bq-inplace]')?.querySelector('img…
+    [90m1633|[39m     // The book's printed folio is part of the page; the view adds no …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

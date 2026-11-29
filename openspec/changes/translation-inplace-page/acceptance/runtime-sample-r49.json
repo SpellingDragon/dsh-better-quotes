@@ -1,0 +1,286 @@
+{
+  "mode": "desktop 9222, current installed artifact, no-cache reload, existing two-page translation, no model calls",
+  "sample": "/tmp/bq-w5-probe/seg-sample-r18.pdf",
+  "artifactSha256": "bd043ccdf30b4611c9ce1fcf9e5a00f96eab5840db63dee20b75a7eac791c16e",
+  "installedSha256": "bd043ccdf30b4611c9ce1fcf9e5a00f96eab5840db63dee20b75a7eac791c16e",
+  "before": {
+    "identity": true,
+    "scrollTop": 0,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 105.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "preSwitch": {
+    "identity": true,
+    "scrollTop": 16,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 89.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "postSwitch": {
+    "identity": true,
+    "scrollTop": 16,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 89.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "translated1": {
+    "progress": "已译 4/4",
+    "text": "阅读札记\n读者可以在原文与译文之间来回切换，而不会丢失当前页面。无论显示哪种语言，每一页都保持同一宽度和同一页边距。选中的内容会标明其来自哪个层。\n札记（续）\n从译文摘录的引文挂在该译文之下。翻译进行期间可以切换模型；下一个批次会采用切换后的模型。",
+    "marks": [],
+    "overflow": [],
+    "units": [
+      {
+        "id": "page-1-block-1",
+        "text": "阅读札记",
+        "lines": [
+          {
+            "text": "阅读札记",
+            "fontFamily": "serif",
+            "fontSize": "28px"
+          }
+        ]
+      },
+      {
+        "id": "page-1-block-2",
+        "text": "读者可以在原文与译文之间来回切换，而不会丢失当前页面。无论显示哪种语言，每一页都保持同一宽度和同一页边距。选中的内容会标明其来自哪个层。",
+        "lines": [
+          {
+            "text": "读者可以在原文与译文之间来回切换，而不会丢失当前页面。无论",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          },
+          {
+            "text": "显示哪种语言，每一页都保持同一宽度和同一页边距。选",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          },
+          {
+            "text": "中的内容会标明其来自哪个层。",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "page-1-block-1",
+        "patches": 1,
+        "lines": 1
+      },
+      {
+        "id": "page-1-block-2",
+        "patches": 3,
+        "lines": 3
+      }
+    ],
+    "patches": [
+      {
+        "x": 61.69061279296875,
+        "y": 69.352294921875,
+        "width": 415.49908447265625,
+        "height": 50.7183837890625
+      },
+      {
+        "x": 64.745849609375,
+        "y": 146.0635986328125,
+        "width": 650.58935546875,
+        "height": 25.35919189453125
+      },
+      {
+        "x": 64.745849609375,
+        "y": 189.64996337890625,
+        "width": 559.765380859375,
+        "height": 25.35919189453125
+      },
+      {
+        "x": 64.745849609375,
+        "y": 233.23638916015625,
+        "width": 321.5347900390625,
+        "height": 25.359161376953125
+      }
+    ]
+  },
+  "translated2": {
+    "progress": "已译 4/4",
+    "text": "阅读札记\n读者可以在原文与译文之间来回切换，而不会丢失当前页面。无论显示哪种语言，每一页都保持同一宽度和同一页边距。选中的内容会标明其来自哪个层。\n札记（续）\n从译文摘录的引文挂在该译文之下。翻译进行期间可以切换模型；下一个批次会采用切换后的模型。",
+    "marks": [],
+    "overflow": [],
+    "units": [
+      {
+        "id": "page-2-block-1",
+        "text": "札记（续）",
+        "lines": [
+          {
+            "text": "札记（续）",
+            "fontFamily": "serif",
+            "fontSize": "28px"
+          }
+        ]
+      },
+      {
+        "id": "page-2-block-2",
+        "text": "从译文摘录的引文挂在该译文之下。翻译进行期间可以切换模型；下一个批次会采用切换后的模型。",
+        "lines": [
+          {
+            "text": "从译文摘录的引文挂在该译文之下。翻译进行期间可以切换模型；",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          },
+          {
+            "text": "下一个批次会采用切换后的模型。",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "page-2-block-1",
+        "patches": 1,
+        "lines": 1
+      },
+      {
+        "id": "page-2-block-2",
+        "patches": 2,
+        "lines": 2
+      }
+    ],
+    "patches": [
+      {
+        "x": 61.69061279296875,
+        "y": 24.55517578125,
+        "width": 308.7747802734375,
+        "height": 50.71836853027344
+      },
+      {
+        "x": 64.745849609375,
+        "y": 100.05572509765625,
+        "width": 501.50830078125,
+        "height": 25.35919189453125
+      },
+      {
+        "x": 64.745849609375,
+        "y": 144.85284423828125,
+        "width": 579.260009765625,
+        "height": 25.35919189453125
+      }
+    ]
+  },
+  "after": {
+    "identity": true,
+    "scrollTop": 16,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 89.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "returned": {
+    "identity": true,
+    "scrollTop": 16,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 89.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "pixelGates": {
+    "page1OriginalGlyphPixelsInsidePatches": 0,
+    "page2OriginalGlyphPixelsInsidePatches": 0,
+    "page1ResidualPixelsOutsidePatches": 0,
+    "page2ResidualPixelsOutsidePatches": 0
+  },
+  "desktopInteraction": {
+    "translatedHit": {
+      "found": true,
+      "tag": "SPAN",
+      "className": "bq-inplace-line",
+      "text": "阅读札记",
+      "unit": "page-1-block-1",
+      "sourceSlice": null
+    },
+    "patchHit": {
+      "found": true,
+      "tag": "SPAN",
+      "className": "bq-inplace-line",
+      "text": "阅读札记",
+      "unit": "page-1-block-1",
+      "sourceSlice": null
+    },
+    "translatedSelection": {
+      "found": true,
+      "text": "阅读札记",
+      "popup": {
+        "layer": "译文",
+        "buttons": [
+          "取消",
+          "引用此段"
+        ],
+        "inViewport": true
+      },
+      "closed": true
+    },
+    "sourceSelector": null,
+    "sourceHit": {
+      "found": false
+    },
+    "sourceSelection": {
+      "found": false
+    }
+  },
+  "desktopDocumentSwitch": {
+    "pageCount": 1,
+    "cardText": "Replacement text\nFresh document body.",
+    "hostText": null,
+    "plainText": "Replacement text\nFresh document body.",
+    "projection": "Replacement text\nFresh document body.",
+    "sameCard": false,
+    "oldHostConnected": false,
+    "oldText": "Field Notes on Reading\nA reader switches between the original text and its translation without losing the page.\nEach page keeps one width and one margin, whichever language is shown.\nSelections name the layer they came from."
+  },
+  "desktopInteractionNote": "当前小样无未覆盖 source slice；译文与补丁均命中同一译文 unit，译文引用浮层在视口内且 Esc 关闭。未覆盖命中由独立 Chrome 探针覆盖。桌面换文档会重挂页卡，旧 host 断开且投影立即显示新文本；组件回归覆盖保持实例的更严格路径。"
+}

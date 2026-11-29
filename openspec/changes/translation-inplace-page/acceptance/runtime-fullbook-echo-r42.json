@@ -1,0 +1,13 @@
+{
+  "mode": "production PdfPages/usePdfReader/PDF.js echo harness, no model calls",
+  "artifactSha256": "b68d6caa5c5b9f221416858696106d3ae0c29b7aa3c908a27636afc38fed7a31",
+  "pages": [
+    {"page": 60, "status": "ready", "blocks": 0, "lines": 0, "patches": 0, "waiting": 1, "marks": ["未译（版式复杂）"], "overflow": 0},
+    {"page": 120, "status": "ready", "blocks": 0, "lines": 0, "patches": 0, "waiting": 1, "marks": ["未译（版式复杂）"], "overflow": 0},
+    {"page": 286, "status": "ready", "blocks": 2, "lines": 2, "patches": 2, "waiting": 0, "marks": [], "overflow": 0, "badPixelsInsidePatches": 0},
+    {"page": 500, "status": "ready", "blocks": 8, "lines": 30, "patches": 30, "waiting": 2, "marks": ["待译", "待译"], "overflow": 0, "badPixelsInsidePatches": 0},
+    {"page": 733, "status": "ready", "blocks": 0, "lines": 0, "patches": 0, "waiting": 1, "marks": ["未译（版式复杂）"], "overflow": 0}
+  ],
+  "callout": "The three-line SWE-bench callout is a separate retained segment; surrounding body segments are placeable. The following 23.10.2 heading is retained because its line box contains a pale horizontal graphic.",
+  "screenshots": "/tmp/bq-w5-probe/echo-r41-book-{60,120,286,500,733}-{translated,patches-only}.png"
+}

@@ -1,0 +1,75 @@
+{
+  "artifactSha256": "c1fe809b3bab428a09e2f15b8c4faba1e590acaaf992e97f92d6dbef606d784d",
+  "mode": "production PdfPages + PDF.js, echo translations, sampled pages only",
+  "pages": {
+    "60": {
+      "status": "ready",
+      "blocks": 0,
+      "lines": 0,
+      "patches": 0,
+      "waiting": 1,
+      "marks": [
+        "未译（版式复杂）"
+      ],
+      "overflow": []
+    },
+    "120": {
+      "status": "ready",
+      "blocks": 0,
+      "lines": 0,
+      "patches": 0,
+      "waiting": 1,
+      "marks": [
+        "未译（版式复杂）"
+      ],
+      "overflow": []
+    },
+    "286": {
+      "status": "ready",
+      "blocks": 2,
+      "lines": 2,
+      "patches": 2,
+      "waiting": 0,
+      "marks": [],
+      "overflow": []
+    },
+    "500": {
+      "status": "ready",
+      "blocks": 5,
+      "lines": 21,
+      "patches": 21,
+      "waiting": 4,
+      "marks": [
+        "未译（放不下）",
+        "未译（放不下）",
+        "未译（放不下）",
+        "未译（放不下）"
+      ],
+      "overflow": []
+    },
+    "733": {
+      "status": "ready",
+      "blocks": 0,
+      "lines": 0,
+      "patches": 0,
+      "waiting": 1,
+      "marks": [
+        "未译（版式复杂）"
+      ],
+      "overflow": []
+    }
+  },
+  "pixelGate": {
+    "page500Patches": 21,
+    "page500BadPixelsInsidePatches": 0,
+    "page286Patches": 2,
+    "page286BadPixelsInsidePatches": 0
+  },
+  "overlapPolicy": "跨单元外扩行框交叠的相关 unit 全部不出块并标放不下；500 页 27→21 补丁，原文保留。",
+  "blockedMarks": [
+    "未译（放不下）",
+    "未译（放不下）",
+    "未译（放不下）",
+    "未译（放不下）"
+  ]
+}

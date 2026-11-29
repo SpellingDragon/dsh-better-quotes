@@ -1,0 +1,15 @@
+{
+  "mode": "production PdfPages/usePdfReader components with real PDF.js and line-count T echo; no model calls",
+  "artifactSha256": "3242121a998eb08bbc7c7f77288c703f0ab83c3e8bcbc79a22102bca11aaf01d",
+  "pages": [
+    {"page": 60, "blocks": 0, "lines": 0, "patches": 0, "mark": "未译（版式复杂）", "groundBadPixels": 0},
+    {"page": 120, "blocks": 0, "lines": 0, "patches": 0, "mark": "未译（版式复杂）", "groundBadPixels": 0},
+    {"page": 286, "blocks": 2, "lines": 2, "patches": 2, "waiting": 0, "groundBadPixels": 0},
+    {"page": 500, "blocks": 3, "lines": 24, "patches": 24, "waiting": 1, "groundBadPixels": 0},
+    {"page": 733, "blocks": 0, "lines": 0, "patches": 0, "mark": "未译（版式复杂）", "groundBadPixels": 0}
+  ],
+  "beforeBackgroundFix": {"page": 500, "patches": 35, "originalPixelsInsidePatches": 267},
+  "afterBackgroundFix": {"page": 500, "patches": 24, "originalPixelsInsidePatches": 0, "refusedUnits": 1},
+  "screenshots": "/tmp/bq-w5-probe/echo-book-{60,120,286,500,733}.png",
+  "patchOnlyScreenshots": "/tmp/bq-w5-probe/echo-book-{60,120,286,500,733}-patches-only.png"
+}

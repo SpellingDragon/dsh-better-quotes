@@ -1,0 +1,25 @@
+{
+  "artifactSha256": "c1fe809b3bab428a09e2f15b8c4faba1e590acaaf992e97f92d6dbef606d784d",
+  "node": "v20.20.0",
+  "pixels": 3628800,
+  "medianMs": 35.607958000000025,
+  "p95Ms": 35.83391700000004,
+  "maxMs": 36.27458300000001,
+  "scope": "24 line classifications per round, quality=3, 400x42 raster; excludes PNG decode and getImageData",
+  "bundle": "/tmp/bq-w5-probe/inplace-background-r51.mjs",
+  "connectedStroke": {
+    "inkPixels": 995,
+    "verdict": {
+      "kind": "color",
+      "css": "rgb(255, 255, 255)",
+      "ink": "rgb(32, 32, 32)"
+    },
+    "times": [
+      8.419291999999999,
+      4.748415999999999,
+      4.610667000000003,
+      4.5887080000000005,
+      1.7808750000000018
+    ]
+  }
+}

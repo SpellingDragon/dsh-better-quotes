@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"]
+  },
+  "include": ["src/index.ts", "src/lineage", "tests/lineage", "tests/entry.host.spec.ts", "script", "vitest.config.ts"],
+  "exclude": ["tests/lineage/metadata.spec.ts", "tests/lineage/symptom-lineage.spec.ts"]
+}

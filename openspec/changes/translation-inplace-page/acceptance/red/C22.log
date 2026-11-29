@@ -1,0 +1,267 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/bq-anchor-fix/repo[39m
+
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mblocks: places one unit of one line at the run it covers
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a two-line unit keeps one rectangle per line and unions them
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: interleaved source runs on one baseline keep separate line ranges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a font box covers the descenders, and neighbouring lines of one paragraph meet
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: line boxes that nearly touch keep both patches whole
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a bottom pad that reaches a neighbouring unit keeps both originals
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a unit that reached the page's printed matter keeps its original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a unit holding a line too narrow for a slot keeps its original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a truncated unit keeps its original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: far-apart lines of one unit take normal leading instead of the page-wide gap
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mgeometry: line boxes carry source ranges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: explicit line ends stay separate at small type sizes
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: cross-unit patch overlap keeps both originals
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a rejected narrow unit also makes its overlapping neighbour unsafe
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mgeometry: line boxes carry source ranges and reach past the glyph edges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a code listing keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: two columns of text keep their original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: running heads sharing a baseline do not make the page a table
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table keeps its original pixels[32m 8[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table keeps its original pixels[32m 1[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table keeps its original pixels when its right column drifts[32m 1[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table with a narrow gutter keeps its original pixels[32m 0[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table with a narrow gutter keeps its original pixels[32m 1[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table tighter than a gutter keeps its original pixels[32m 0[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table tighter than a gutter keeps its original pixels[32m 0[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table of short cells keeps its original pixels[32m 0[2mms[22m[39m
+[31m   → gap 1 widths 12/15: expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table of short cells keeps its original pixels[32m 1[2mms[22m[39m
+[31m   → gap 1 widths 12/15: expected 'prose' to be 'complex' // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: short cells that touch are prose
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: short runs set in lowercase are prose
+ [32m✓[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in that touches the text after it is not a table[32m 1[2mms[22m[39m
+ [32m✓[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in a fraction of a unit from its text is not a table[32m 0[2mms[22m[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in one unit from its text is a table row[32m 0[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in two units from its text is a table row[32m 0[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table plans no units[32m 1[2mms[22m[39m
+[31m   → expected 'prose' to be 'complex' // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: one code paragraph keeps the whole page original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single column of prose is placed
+ [32m✓[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a prose line split at word spaces is not a table with cells[32m 0[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a page splits into its layout paragraphs, each with its own range
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a sustained indented block splits from the body around it
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a one-line first-line indent stays in its paragraph
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a first-line indent does not hide a later sustained callout
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large heading inside the top margin band
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large numeric title inside the top margin band stays content
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large roman numeral title inside the top margin band stays content
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a roman folio stays in the margin of a page with no body
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a page with no body keeps its title and drops only the folio
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large numeric title of a page with no body stays content
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: small lowercase words of a page with no body are not titles
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mfallback: runs that do not reproduce the page text yield no blocks
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mfallback: a unit outside every run has no block
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22moffsets: each page starts after the previous page and its one joining newline
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m12 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[2m | [22m[33m36 skipped[39m[90m (51)[39m
+[2m   Start at [22m 01:24:30
+[2m   Duration [22m 182ms[2m (transform 57ms, setup 0ms, import 69ms, tests 16ms, environment 0ms)[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 12 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table keeps its original pixels
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m548:27[22m[39m
+    [90m546|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m [34m9[39m }][33m,[39m
+    [90m547|[39m     })
+    [90m548|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m549|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m550|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table keeps its original pixels
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m563:27[22m[39m
+    [90m561|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m text[33m.[39mlength }][33m,[39m
+    [90m562|[39m     })
+    [90m563|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m564|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m565|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table keeps its original pixels when its right column drifts
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m579:27[22m[39m
+    [90m577|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m text[33m.[39mlength }][33m,[39m
+    [90m578|[39m     })
+    [90m579|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m580|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m581|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table with a narrow gutter keeps its original pixels
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m597:27[22m[39m
+    [90m595|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m [34m9[39m }][33m,[39m
+    [90m596|[39m     })
+    [90m597|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m598|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m599|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table with a narrow gutter keeps its original pixels
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m611:27[22m[39m
+    [90m609|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m text[33m.[39mlength }][33m,[39m
+    [90m610|[39m     })
+    [90m611|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m612|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m613|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table tighter than a gutter keeps its original pixels
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m629:27[22m[39m
+    [90m627|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m [34m9[39m }][33m,[39m
+    [90m628|[39m     })
+    [90m629|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m630|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m631|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table tighter than a gutter keeps its original pixels
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m644:27[22m[39m
+    [90m642|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m text[33m.[39mlength }][33m,[39m
+    [90m643|[39m     })
+    [90m644|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m645|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m646|[39m     // The planner applies the same page-level gate, so a tight table …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table of short cells keeps its original pixels
+[31m[1mAssertionError[22m: gap 1 widths 12/15: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m664:80[22m[39m
+    [90m662|[39m           units: [{ id: 'page-1-block-1', start: 0, end: text.length }…
+    [90m663|[39m         })
+    [90m664|[39m         expect(result.layout, `gap ${String(gap)} widths ${widths.join…
+    [90m   |[39m                                                                                [31m^[39m
+    [90m665|[39m         expect(result.blocks.size, `gap ${String(gap)} widths ${widths…
+    [90m666|[39m       }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table of short cells keeps its original pixels
+[31m[1mAssertionError[22m: gap 1 widths 12/15: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m685:80[22m[39m
+    [90m683|[39m           units: [{ id: 'page-1-block-1', start: 0, end: text.length }…
+    [90m684|[39m         })
+    [90m685|[39m         expect(result.layout, `gap ${String(gap)} widths ${widths.join…
+    [90m   |[39m                                                                                [31m^[39m
+    [90m686|[39m         expect(result.blocks.size, `gap ${String(gap)} widths ${widths…
+    [90m687|[39m       }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in one unit from its text is a table row
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m771:27[22m[39m
+    [90m769|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m text[33m.[39mlength }][33m,[39m
+    [90m770|[39m     })
+    [90m771|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m772|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m773|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in two units from its text is a table row
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m785:27[22m[39m
+    [90m783|[39m       units[33m:[39m [{ id[33m:[39m [32m'page-1-block-1'[39m[33m,[39m start[33m:[39m [34m0[39m[33m,[39m end[33m:[39m text[33m.[39mlength }][33m,[39m
+    [90m784|[39m     })
+    [90m785|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m786|[39m     [34mexpect[39m(result[33m.[39mblocks[33m.[39msize)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m787|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table plans no units
+[31m[1mAssertionError[22m: expected 'prose' to be 'complex' // Object.is equality[39m
+
+Expected: [32m"complex"[39m
+Received: [31m"prose"[39m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m794:27[22m[39m
+    [90m792|[39m     [35mconst[39m { text[33m,[39m items[33m:[39m table } [33m=[39m [34mtwoByTwoTable[39m()
+    [90m793|[39m     const result = pageSegments({ text, items: table, pageHeight: PAGE…
+    [90m794|[39m     [34mexpect[39m(result[33m.[39mlayout)[33m.[39m[34mtoBe[39m([32m'complex'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m795|[39m     [34mexpect[39m(result[33m.[39msegments)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m796|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯[22m[39m
+

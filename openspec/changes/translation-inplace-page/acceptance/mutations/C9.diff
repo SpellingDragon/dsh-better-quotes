@@ -1,0 +1,10 @@
+--- a/src/client/pdf/PdfPages.tsx
++++ b/src/client/pdf/PdfPages.tsx
+@@ -620,6 +620,7 @@
+             t={t}
+           />
+         )}
++        <span className="bq-pdf-badge" data-bq-pdf-badge={page.pageNumber} aria-hidden="true" />
+       </div>
+       {live && raster === 'failed' && (
+         <span className="bq-pdf-failed" title={t('reading.pdfPageFailed')} aria-label={t('reading.pdfPageFailed')}>

@@ -1,0 +1,21 @@
+--- a/src/client/pdf/page-blocks.ts
++++ b/src/client/pdf/page-blocks.ts
+@@ -213,7 +213,7 @@ const MARGIN_BOTTOM_RATIO = 0.07
+  * A running head is set at or below the body's own size, while a chapter title that starts inside the top
+  * band is set well above it; this ratio is what tells the title apart from the head.
+  */
+-const MARGIN_HEADING_RATIO = 1.25
++const MARGIN_HEADING_RATIO = 2.5
+ 
+ /**
+  * Type size of a page's display matter, as a fraction of the page's own height.
+@@ -672,9 +672,6 @@ function bodyText(items: readonly PlacedItem[], pageHeight: number): (item: Plac
+     if (!inBand(item)) return true
+     // Size first: a title's digits are the page's text where a folio's digits are the page's printed number.
+     if (bodyEm > 0 && item.em > bodyEm * MARGIN_HEADING_RATIO) return true
+-    // Without a body run the page's height is the scale: display type is the page's text and body-size type
+-    // is printed matter, so a title spelled in digits survives the folio test below.
+-    if (bodyEm === 0 && titleEm > 0 && item.em >= titleEm) return true
+     if (FOLIO_PATTERN.test(item.text.trim())) return false
+     return bodyEm === 0
+   }

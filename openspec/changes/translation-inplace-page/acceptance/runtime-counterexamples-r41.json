@@ -1,0 +1,14 @@
+{
+  "artifactSha256": "8781f5053f54ebf8d70274b360d9736ff4c2a6a442090f6c8caeb687cd9c9604",
+  "variationSelectorSlot": {"command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"variation-selector whitespace-only slot\" --reporter=verbose", "exit": 0, "blocks": 0, "patches": 0, "originalText": "Alpha beta"},
+  "solidGraphic": {"command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"small solid graphic\" --reporter=verbose", "exit": 0, "blocks": 0, "patches": 0},
+  "oneDimensionalStripes": {"command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"one-dimensional stripes\" --reporter=verbose", "exit": 0, "blocks": 0, "patches": 0},
+  "nearGroundGraphic": {"command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"near-ground graphic\" --reporter=verbose", "exit": 0, "blocks": 0, "patches": 0},
+  "sourceTextColor": {"command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"source text color\" --reporter=verbose", "exit": 0, "translatedInk": "rgb(255, 255, 255)"},
+  "horizontalInkOverhang": {"command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"horizontal ink overhang\" --reporter=verbose", "exit": 0, "placed": false},
+  "largeTypeWordSpace": {"command": "npx vitest run tests/translation-model.spec.ts -t \"plan: large-type word space\" --reporter=verbose", "exit": 0, "fontSize": 20, "gap": 5},
+  "nodeSwitch": {"command": "npx vitest run tests/reading-view.client.spec.tsx -t \"node switch:\" --reporter=verbose", "exit": 0, "overrideReset": true, "pauseReset": true},
+  "ordinaryGlyphRegressions": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"ordinary horizontal glyph stroke|grayscale antialiasing|short antialiased rim fragment|three readable corners\" --reporter=verbose", "exit": 0},
+  "fullbook": {"page500Blocks": 3, "page500Patches": 24, "badPixelsInsidePatches": 0, "complexPagesWithPatches": 0},
+  "claims": "31 green claims; 31 mutation patches killed"
+}

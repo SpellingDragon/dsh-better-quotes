@@ -1,23 +1,29 @@
 // @vitest-environment jsdom
-/** The browser entry registers the quotes tab, bundle card, assistant actions, and forwarding verb. */
+/**
+ * The browser entry registers the quotes tab, bundle card, assistant actions, forwarding verb, reading
+ * view, fragment quote-fork surfaces, and lineage mindmap.
+ */
 import { describe, expect, it, vi } from 'vitest'
 import { MessageId } from '@deepseek-ai/dsh-llm'
 import { SessionId } from '@deepseek-ai/dsh-session/types'
 import { apply, inject, TAB_ID, TAB_KIND } from '../src/client/index.ts'
 import { NS, zh } from '../src/client/locales.ts'
 import { BUNDLE_RULE_ID } from '../src/client/quote-rule.ts'
-import { apply as hostApply } from '../src/index.ts'
 
 vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => {
   const Stub = () => null
   return {
+    MarkdownText: Stub,
     Button: Stub,
     Checkbox: Stub,
     Input: Stub,
     Tag: Stub,
     Tooltip: Stub,
+    IconBranchOutlineRegular: Stub,
+    IconChevronLeftOutlineRegular: Stub,
     IconContextInjectionOutlineRegular: Stub,
     IconPaperclipOutlineRegular: Stub,
+    IconRefreshOutlineRegular: Stub,
     IconSearchOutlineRegular: Stub,
     IconSkillOutlineRegular: Stub,
     fileSizeText: (bytes: number) => String(bytes),
@@ -26,7 +32,6 @@ vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => {
 
 describe('dsh-better-quotes browser plugin', () => {
   it('registers every surface, opens the quotes tab, and forwards through the sessions service', async () => {
-    hostApply()
     const effects: (() => void)[] = []
     const entries: Record<string, { options: Record<string, unknown>; component: unknown }[]> = {}
     const prompt = vi.fn(async () => ({ ok: true as const, value: { accepted: true as const } }))
@@ -57,7 +62,20 @@ describe('dsh-better-quotes browser plugin', () => {
         bind: () => (key: keyof typeof zh) => zh[key],
       },
       uiConversation: { userText: { register: registerRule } },
-      sessions: { using },
+      // The reading view and the mindmap read these; no session identity is selected, so neither the
+      // document reader nor the mindmap's bridge reader asks the Remote for anything here.
+      uiSession: { adapter: { current: { getSnapshot: () => ({ key: undefined }), subscribe: () => () => undefined } } },
+      uiWorkspace: { openSession: () => undefined },
+      layout: { selectPanel: () => undefined },
+      remote: { workspaceFiles: { read: async () => ({ ok: false, error: { code: 'not-found', message: 'no bridge' } }) } },
+      shortcuts: { register: () => () => undefined },
+      sessions: {
+        using,
+        list: {
+          subscribe: () => () => undefined,
+          getSnapshot: () => ({ ids: [], byId: {}, phase: 'ready', projectionsBySession: {} }),
+        },
+      },
       sidebarRight: { openTab, isExpanded: () => true, toggleExpanded },
       sidebarRightTabs: { register: registerTab },
       slots: {
@@ -73,7 +91,21 @@ describe('dsh-better-quotes browser plugin', () => {
 
     apply(ctx as never)
 
-    expect(inject).toEqual(['slots', 'locale', 'uiConversation', 'sessions', 'sidebarRight', 'sidebarRightTabs'])
+    expect(inject).toEqual([
+      'slots',
+      'locale',
+      'uiConversation',
+      'sessions',
+      'sidebarRight',
+      'sidebarRightTabs',
+      'shortcuts',
+      'layout',
+      'uiSession',
+      'uiWorkspace',
+      'remote',
+      'remote.workspaceFiles',
+      'remote.session',
+    ])
     expect(registerLocale).toHaveBeenCalledWith(NS, expect.objectContaining({ zh }))
     expect(registerRule).toHaveBeenCalledWith(expect.objectContaining({ id: BUNDLE_RULE_ID }))
     expect(document.getElementById('dsh-better-quotes-styles')).not.toBeNull()

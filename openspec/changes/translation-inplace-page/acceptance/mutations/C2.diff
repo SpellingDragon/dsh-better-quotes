@@ -1,0 +1,11 @@
+--- a/src/client/reading/InPlaceLayer.tsx
++++ b/src/client/reading/InPlaceLayer.tsx
+@@ -386,7 +386,7 @@
+           )
+         })}
+       </p>
+-      {drawn.lines.map(line => {
++      {drawn.lines.filter(() => false).map(line => {
+         const ground = line.background ?? PAPER_BACKGROUND
+         return (
+           <span

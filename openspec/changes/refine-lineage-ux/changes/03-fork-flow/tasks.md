@@ -1,0 +1,19 @@
+# Tasks — 03-fork-flow
+
+- [x] 3.1 【W0 症状】先写红测试：文档 fork 不打开子会话；成功后出现带“查看”的提示 —— 验证：正锚 `npx vitest run tests/interaction-registration.client.spec.ts -t "keeps the reading view after a document fork instead of opening the child"`（W0 红已转绿）；负锚 `-t "does not invent a tree node before the bridge lists a forked child"`；红输出入台账。
+- [x] 3.2 `createChild` 返回子会话 id 且不再导航；`confirmQuoteFork` 返回结果；阅读视图成功路径显示 toast，失败路径保持原错误 —— 验证：正锚 `npx vitest run tests/reading-view.client.spec.tsx -t "shows a created-child toast with a view action after a document fork"`；负锚 `-t "does not show a success toast when the fork fails"`；消费者锚=真机文档 fork 后仍停留阅读视图（`/tmp/bq-w3-forked2.png`）。
+- [x] 3.3 `openChild` 与自动展开：先做 `openTabIn` 时序探针（单测 + 真机），按结论实现立即调用或有界等待；树节点与 toast 共用 —— 验证：正锚 `npx vitest run tests/interaction-registration.client.spec.ts -t "opens the lineage tab for the forked child after it becomes active"`；负锚 `-t "does not auto-open the lineage tab for a plain session navigation"`；消费者锚=真机树节点点击后右栏血缘标签自动选中（`/tmp/bq-w3-child.png`）。
+- [x] 3.4 会话 fork 分流：进入子会话 + 自动展开血缘标签；busy 不产生第二次创建 —— 验证：正锚 `npx vitest run tests/session-fork-registration.client.spec.tsx`（子会话创建后 `runtime.tabsOpened` 断言）；负锚 `npx vitest run tests/interaction-registration.client.spec.ts -t "does not let an in-flight document fork swallow a session fork confirm"`；消费者锚=真机树点击已验证同一 `openLineageTab` 路径；会话选区真机点击未单独重跑。
+- [x] 3.5 桥刷新与延迟记录：创建后触发重读，真机确认新节点无需手势出现；记录从 toast 到入树的时间 —— 验证：正锚 `npx vitest run tests/interaction-registration.client.spec.ts -t "reloads the bridge after a document fork"`；负锚 `-t "does not invent a tree node before the bridge lists a forked child"`；消费者锚=真机新节点入树截图 `/tmp/bq-w3-forked2.png`（约 3.5s，无手势刷新）。
+
+> 2026-11-21 计划回写：冻结的 3.1–3.5 行为锚保留名称；测试合并进阅读、注册与会话 fork 既有文件，文件路径按实际回写；未新建 `fork-flow.client.spec.tsx`，避免重复的选择与夹具。
+
+
+## 5. fork 会话体验优化（新增，2026-11-22）
+
+- [x] 5.1 compact 来源行：全屏子会话的 header 只保留“片段摘录 + 来源 + 文档名 + 定位”一行，完整引用留在首条消息卡片；header 真机 175→76px —— 验证：`npx vitest run tests/session-source-pin.client.spec.tsx -t "pins a one-line fragment title beside the source document in the compact header"`；负锚 `-t "keeps the origin and stale state but offers no locate when the anchor no longer locates"`；消费者锚=真机 `/tmp/bq-final-child.png`（原生右栏打开时 307px：摘录+96px 文档名+定位同排，定位按钮在 click stack 顶部）。早先 536/540px 是未计右栏占位时的读数，以本行为准。
+- [x] 5.2 首条消息人类投影：userText 规则把协议前言、重复引用与元数据覆盖为来源卡片，用户问题留在卡片后；日志与模型可见文本不变 —— 验证：`npx vitest run tests/quote-fork-source.client.spec.tsx -t "covers the protocol preamble and fragment with the card on a child first message"`；负锚 `-t "keeps user text written before the preamble outside the card"`；消费者锚=真机首条消息 `preamble=false`、卡片 93px。
+- [x] 5.3 片段标题：新 fork 子会话以片段摘录作为 durable title（`session.rename`），标题失败不阻断 fork；旧会话保留原标题 —— 验证：`npx vitest run tests/interaction-registration.client.spec.ts -t "creates a quote fork without leaving the reading view through the registered inject face"`（`runtime.sessions.renames`）；消费者锚=真机新会话侧栏/树标题 `The Hitchhiker’s Guide to Ag`。
+- [x] 5.4 树/文档标题：节点标题优先当前会话 displayTitle，文档根用文件名；删除无生产消费者的 `titleOf` —— 验证：`npx vitest run tests/lineage-tree.spec.ts tests/panel-lineage-tab.client.spec.tsx`；消费者锚=真机右侧树根 `Agentic AI漫游者指南.24937`、当前节点片段标题。
+- [x] 5.5 复验与回归：`npm run typecheck`、`npm test`（87 文件 / 573 项）、`npm run build` 全绿；桌面 dev profile 安装最新构建并干净重启（此前一次渲染器 import map 残留导致卡设置，重启宿主后恢复）。
+- [x] 5.6 视觉对齐与响应式来源行：血缘面板去掉与 tab 重复的标题、当前节点以书签式浅蓝底/左缘/蓝色标题标记、被引原文改用书籍衬线并在卡片中带 provenance 左缘、卡片头保持单行；右侧栏（`.bq-lineage`/`.bq-drawer`）打开时来源行按原生列宽收缩，依次让出源标签、缩短文档名，定位始终可见；关闭右栏恢复宽行 —— 验证：结构锚 `npx vitest run tests/panel-lineage.client.spec.tsx -t "leaves the panel title to its landing place and keeps it only as the section name"`；消费者锚=真机 `/tmp/bq-final-child.png`（307px 行、当前书签）、`/tmp/bq-aligned-card2.png`（衬线引用+蓝左缘）、`/tmp/bq-pdf-locate-deep.png`（点击定位打开 PDF 并滚到第 52 页，片段被选中）；复验 87/573、typecheck/build 绿。已知边界：原生右栏较宽时摘录与文档名会明显截短；旧协议标题 fork 未自动补名。

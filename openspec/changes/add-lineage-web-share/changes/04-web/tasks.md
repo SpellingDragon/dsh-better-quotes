@@ -1,0 +1,95 @@
+# Tasks — 04-web（片 4 网页 · W3）
+
+> 派发原子 = 就绪孙任务集合。每 leaf 一行，三锚冻结于线上：正锚（点名 vitest 测试，`-t` 名逐字符一致、非空转用例数 > 0）+ 负锚（具名错误路径，硬门）+ 消费者锚（真实公共入口/生产路径调用，组件测试绿 ≠ 消费者成立）。命令形如 `npx vitest run <file> -t '<it 名>'`。组件 spec 首行 `// @vitest-environment jsdom`。域门禁 `npm test`；全量 `npm run build && npm run typecheck && npm test`（独立语句，**不与 commit 串联**）。
+> 编号 `4.x` 为域前缀编号（04）。触碰集：新 `src/client/content-source/*`、`src/client/web/*`、`src/client/locales.web.ts`、`src/client/styles.web.ts` + 新 `tests/content-source*`/`tests/content-address*`/`tests/url-entry*`/`tests/web-*`；重构 02 `src/client/reading/load-document.ts`/`ReadingView.tsx`/`reading-store.ts`/`interaction.ts`。`src/client/index.ts`、`locales.ts`、`styles.ts`、`package.json`、`script/build.mjs`、`tests/plugin.client.spec.ts`、`tests/interaction-registration.client.spec.ts`（02 消费者锚主文件，URL 入口注册断言由编排者并入）、`src/lineage/types.ts`/`metadata.ts`/`registry.ts`（D12 冻结契约）编排者单写，本片只声明 diff。
+> **W3 前置**：核心三片（01/02/03）入 main（D3）。**4.6 裁定已下**：`source.kind='web'` 是 D12 结构扩展，派发单载明 route = browser-bridge 并授权 `src/lineage/*` 的 web 判别回写，已回写并复验（`registry.ts` 键控源无关，无需改动）。**4.7/4.8（D16.4 URL 入口）concrete**：前置 = 4.1/4.2 抽象落地 + 4.4 骨架；插件默认不注册 web 适配器，URL 打开 fail loud 为 shipped 态（design 决策 7）。**4.10 结构性交付**（route 已裁定 = browser-bridge）：driver 注入面 + mock 测试；真实 CDP attach 需用户以调试端口 + 专用 profile 启动 Chrome，未实跑。**4.9 不派发**（route 已定为 bridge）。**4.11 DEFERRED**：html 正文投影渲染 + 快照 write-channel + web quote-fork 端到端。
+> 纯函数 leaf 的消费者锚指向真实下游生产函数，标注「与 X.Y 共验」者随该消费 leaf 落地一并复跑。重构 leaf（4.1/4.2）行为保持：02 测试名/断言不改、仍绿。URL 入口 leaf（4.7/4.8）的 fixture ContentSource 是替身依赖（适配器 DEFERRED），不是替身消费者——消费者锚仍驱动真实公共入口（命令/inject face）到分发与 store commit。
+
+## content-source-abstraction
+
+- [x] 4.1 产出 `src/client/content-source/content-source.ts` 的 `ContentSource` 策略接口（`kind`/`load`/`identity`/`format`/`snapshotPolicy`）+ `LocalFileContentSource`（收口 02 `reading/load-document.ts` 分页/版本一致性/上限/失败透传/abort + 01 `normalizeDocumentPath`/`contentHash`，`format` 按扩展名分流，`snapshotPolicy:'none'`）+ reading view 经 ContentSource 取内容不直接调 `workspaceFiles` + 接口最小不预造 web-only 字段（第二使用方 web 由用户裁定真实存在，route 未定方向已定） —— 验证：正锚 `npx vitest run tests/content-source.spec.ts -t 'loads a local document through the content source and yields projection identity'`；负锚（硬门）`npx vitest run tests/content-source.spec.ts -t 'passes a remote read failure through without yielding an empty projection'`；消费者锚 `npx vitest run tests/reading-content-source.client.spec.tsx -t 'renders a local document through the registered content source'`（真实 registerInteraction → reading view → ContentSource.load → workspaceFiles.read → store commit；与 4.2 共验）
+- [x] 4.2 产出 `src/client/reading/ReadingView.tsx` 与 `src/client/interaction.ts` 的 ContentSource 泛化（`openDocument(path)`→`openContent(address)`，本地路径为特例）+ 依 `ContentSource.format` 分流渲染（markdown→MarkdownText / text→逐字符纯文本 / html→sanitized 投影 DEFERRED）+ 选区/锚点/quote-fork 腿不变（02 `range-text.ts` source-agnostic）+ 未知格式 fail loud 不渲染空 + 行为保持（02 既有测试名/断言不改仍绿） —— 验证：正锚 `npx vitest run tests/reading-content-source.client.spec.tsx -t 'renders markdown and text through the content source format branch'`；负锚（硬门）`npx vitest run tests/reading-content-source.client.spec.tsx -t 'fails loud on an unknown content format instead of rendering empty'`；消费者锚 `npx vitest run tests/interaction-registration.client.spec.ts -t 'opens a document through the registered panel inject face and pages the workspace file read'`（02 消费者锚复用，行为保持；与 4.1 共验）
+- [x] 4.3 复跑核心 quote-fork / anchoring 行为保持回归（**verify-only：本片不改 01/02 锚点与 quote-fork 语义**；前置 = 4.1/4.2 重构落地）+ 核心 D6/D12 零 diff（`sessions.create` 非 native fork、metadata/registry/snapshot 结构不变）+ 01 `anchor.ts` 与 02 reading/selection/anchor 测试仍绿 + 症状直译锚交互腿不受重构影响 —— 验证：正锚 `npx vitest run tests/lineage/anchor.spec.ts -t 'captures document anchor over rendered projection text'`（01 锚点语义不变）；负锚（硬门）`npx vitest run tests/interaction-registration.client.spec.ts -t 'creates the child through sessions create and never through native fork'`（D6 保持）；消费者锚 `npx vitest run tests/lineage/symptom-lineage.spec.ts -t 'quote-fork interaction path from reading view selection to lineage panel jump'`（02 症状腿仍绿，编排者单写症状文件 B5，本片共验）
+
+## web-fragment-anchoring（接口骨架；concrete DEFERRED）
+
+- [x] 4.4 产出 `src/client/content-source/web-content-source.ts` 的 `WebContentSource` 接口骨架（type-level：`kind:'web'`/`load` 经 fetch|bridge/`format:'html'`/`identity`=规范化 URL/`snapshotPolicy:'persist'`）+ 满足共享 ContentSource 契约 + **route 未定不注册 runtime 适配器、不新增 web devDeps/inject**（public-fetch 与 browser-bridge 均候选，concrete DEFERRED 待裁定） —— 验证：正锚 `npx vitest run tests/web-content-source.spec.ts -t 'declares a web content source satisfying the shared content source contract'`；负锚（硬门）`npx vitest run tests/web-content-source.spec.ts -t 'registers no runtime web adapter while the route is undecided'`；消费者锚 `npx vitest run tests/content-source.spec.ts -t 'accepts a web content source through the same strategy interface'`（type-level assignability，web 源经同一策略接口；与 4.1 共验）
+- [x] 4.5 产出 `src/client/web/web-anchoring.ts` 与 `src/client/web/web-snapshot.ts` 的 web 锚点 + 快照语义（interface-level）+ TextQuoteSelector over **渲染投影**（复用 01 `captureDocumentAnchor`/`reanchorDocument`，不自建锚点/重锚/哈希）+ 引用时自持久化快照（`contentHash` 对快照源文求值非 live page，`snapshotRef` 身份，`snapshotPolicy:'persist'`）+ 重锚 = re-fetch/re-render + exact/prefix+suffix，不中或 fetch 失败→stale 保关系（快照不作 v1 重锚 fallback）+ 快照 write-channel DEFERRED（责任归 01-data storageDomain，决策 8） —— 验证：正锚 `npx vitest run tests/web-anchoring.spec.ts -t 'captures a web anchor over the rendered projection and hashes the quote time snapshot'`；负锚（硬门）`npx vitest run tests/web-anchoring.spec.ts -t 'marks a web anchor stale when re-fetch fails instead of guessing'`；消费者锚 `npx vitest run tests/lineage/anchor.spec.ts -t 'reanchors document by exact then prefix suffix in rendered text'`（web 重锚复用 01 source-agnostic reanchor，真实下游生产函数；与 4.3 共验）
+- [x] 4.6 声明 `source.kind='web'` D12 扩展所需 diff（`LineageSource` 增 `{kind:'web',url,contentHash,snapshotRef}`、`anchor` 复用 `DocumentAnchor`、`parentChain[0]`={kind:'web',id:rootDocumentId}、`rootDocumentId`=规范化 URL）+ **裁定已下（派发单载明 route=browser-bridge 且授权 `src/lineage/types.ts`/`metadata.ts`/`registry.ts` 的 web 判别回写）**：`types.ts` 增 `WebSource` 与判别守卫 web 分支、`metadata.ts` 增 web 根链、`registry.ts` 按 `rootDocumentId` 键控本就源无关（无需改动，已核）+ quote-fork 机制复用 D6/D12 不变 —— 验证：正锚 `npx vitest run tests/web-metadata.spec.ts -t 'round-trips a web source lineage metadata envelope'`；负锚（硬门）`npx vitest run tests/web-metadata.spec.ts -t 'rejects an unknown source kind in the lineage envelope'`；消费者锚 `npx vitest run tests/lineage/metadata.spec.ts -t 'parseLineageMetadata narrows source via shared guard'`（01 判别守卫扩展至 web，跨域共验 01-data）
+
+## URL acquisition 入口（D16.4；concrete，抓取适配器 DEFERRED）
+
+> 前置 = 4.1/4.2（ContentSource 抽象 + openContent 泛化）+ 4.4（web 骨架）。入口架构统一为「内容来源 → reading view」（一级 D16.4）：地址判别 + 统一分发 + open-URL 命令 + URL 规范化为纯 client 逻辑，不依赖 remote；抓取腿（web 适配器）DEFERRED（4.9/4.10），未注册时 URL 打开 fail loud 为 shipped 态（design 决策 7）。D16.4 其余入口（快捷开文件选择器/拖拽/聊天附件）归 02 后续重设计，不在本片。
+
+- [x] 4.7 产出 `src/client/content-source/content-address.ts` 的 `ContentAddress` 判别联合（`{kind:'document',path}` | `{kind:'web',url}`，与 D12 source.kind 对齐）+ `parseContentAddress(raw)`（`http(s)` scheme→web 地址；其余非空输入→本地路径，02 既有行为不变；显式非 http(s) scheme fail loud 不当本地路径静默读；不预探可达性）+ `normalizeUrl`（标准 `URL` API 不手写解析：scheme/host 小写、去默认端口、去 fragment、query 原样保留；规范化 URL = web `rootDocumentId`，供 4.4 web 源 `identity` 消费，不入 ContentSource 策略接口） —— 验证：正锚 `npx vitest run tests/content-address.spec.ts -t 'normalizes a url into a stable web root document id'`；负锚（硬门）`npx vitest run tests/content-address.spec.ts -t 'rejects a non http scheme address instead of treating it as a local path'`；消费者锚 `npx vitest run tests/url-entry.client.spec.tsx -t 'opens a pasted url through the registered content source dispatch'`（真实 openContent 分发消费地址判别与规范化；与 4.8 共验）
+- [x] 4.8 产出 URL 入口装配：`src/client/reading/ReadingView.tsx` header 输入统一提交 URL/路径（经 `parseContentAddress`，不另设 URL 面板）+ `src/client/interaction.ts` 注册 `betterQuotes.openUrl` 命令（先例 02 `betterQuotes.readDocument`，run 打开 reading view 并种子化 URL 输入；命令打开面板不要求 Session 身份，Session 要求归内容源 load 契约）+ `src/client/reading/reading-store.ts` 地址泛化（content address + rootDocumentId，`pathInput` 种子语义不变，actions 写集不变）+ `openContent(address)` 按 `kind` 分发已注册 ContentSource + **web 适配器未注册时 URL 打开 fail loud（locale-owned 失败提示，不回退本地文件读、不渲染空）** + 本地文件入口行为保持（02 既有测试名/断言不改仍绿） —— 验证：正锚 `npx vitest run tests/url-entry.client.spec.tsx -t 'opens a pasted url through the registered content source dispatch'`（fixture ContentSource 替身适配器，真实入口 → 分发 → load → store commit）；负锚（硬门）`npx vitest run tests/url-entry.client.spec.tsx -t 'fails loud on a url when no web content source is registered'`（shipped 无适配器态）；消费者锚 `npx vitest run tests/interaction-registration.client.spec.ts -t 'registers the open url command and dispatches it through the content source'`（真实 registerInteraction 注册面；与 4.2 共验）
+
+## 阅读视图入口（2026-11 修订：真机验收发现旧入口均不可达）
+
+> 真机验收（web 无会话）发现：`sidebar.right.tab.files.actions` 是 Session 作用域（无会话不渲染）、`betterQuotes.readDocument` 无默认键位、`openAnyFile` 原生对话框仅 Desktop。三者叠加 = 浏览器无会话时阅读视图**没有任何可达入口**。本批新增 4.12 修复，并放宽 4.8 命令的 Session 前置（打开面板不需会话，Session 要求归内容源 load）。
+
+- [x] 4.12 产出阅读视图的根作用域入口：`src/client/reading/ReadingLauncher.tsx`（`sidebar.panellist` 列表 occupant，只画 glyph，行按钮/名称/选中态由侧栏自己持有）+ `src/client/interaction.ts` 注册 `sidebar.panellist`（`id` = `READING_PANEL_ID`，使侧栏的点击 `ctx.layout.selectPanel(id)` 命中本插件的 main panel；无 store、无 session scope）+ `betterQuotes.readDocument` 绑默认键位 `Mod+Shift+D`（desktop macos/windows/linux + web macos/windows；web linux 不声明，因 shortcut registry 在该 profile 只承认三个组合，声明即 load 抛错）+ 去掉该命令无会话即 blocked 的门（改为恒 handled）—— 验证：正锚 `npx vitest run tests/reading-launcher.client.spec.tsx -t 'opens the reading view from the sidebar panel row with no session'`；负锚（硬门）`npx vitest run tests/reading-launcher.client.spec.tsx -t 'removes the sidebar row and the shortcut on disposal'`；消费者锚 `npx vitest run tests/reading-launcher.client.spec.tsx -t 'binds a default shortcut to the reading command and keeps it callable without a session'`（真实 registerInteraction → 注册面 → 布局选面板 → 真实 ReadingView 渲染 idle 态；与 4.8 共验）
+
+## DEFERRED（concrete web 适配器，route TBD + remote-inject 修复 pending；三锚不冻结、不可派发）
+
+- [ ] 4.9 **[未选 route · 不派发]** public-fetch 适配器 `src/client/web/fetch-adapter.ts`（`ctx.web.fetch`，closed union `html|text`，no credentials/JS，html→sanitized 投影）——route 已裁定为 browser-bridge（4.10），本 leaf 不再派发；优势 = 稳定无 Chrome 重启，代价 = 不能 quote 登录页/JS-rendered 内容
+- [x] 4.10 **[route 已裁定 = browser-bridge；结构性交付]** browser-bridge 适配器 `src/client/web/browser-bridge-adapter.ts`：`BrowserBridgeDriver`（`read(url, {signal}) → {html}`）为桥的注入面 + `createBrowserBridgeContentSource(driver)` 满足 `WebContentSource`（`kind:'web'`/`format:'html'`/`snapshotPolicy:'persist'`/`identity`=规范化 URL/`contentHash` 对读到的 HTML 求值/失败透传不造空页）；**本模块不 import 任何 CDP 客户端、不加依赖**，真实 attach 需用户自行以 `--remote-debugging-port` + 专用 `--user-data-dir` 启动 Chrome（运行中且使用默认 profile 的 Chrome 无法 attach），该设置归 shell/用户，故以 driver 注入而非内建连接；插件默认不注册本适配器（`apply` 未传 `contentSources`），URL 无适配器时仍 fail loud —— 验证：正锚 `npx vitest run tests/web-browser-bridge.spec.ts -t 'loads a page through the bridge and hashes the page source it read'`；负锚（硬门）`npx vitest run tests/web-browser-bridge.spec.ts -t 'fails loud when the bridge cannot read the page instead of yielding an empty page'`；消费者锚 `npx vitest run tests/url-entry.client.spec.tsx -t 'reports a bridged page body it cannot render instead of showing an empty article'`（真实 openUrl 入口 → 判别 → 适配器 load → store commit → 渲染拒绝提示）；**未达成**：html 正文投影渲染（4.11）与真实 CDP attach 实跑，二者仍缺
+- [ ] 4.11 **[DEFERRED]** web 快照持久化 write-channel（Host storageDomain 写入，候选 session/event 携快照 | Host 命令）+ HTML 投影渲染器接线（当前 `format:'html'` 在 reading view 走 locale-owned 拒绝提示 `reading.webBodyUnavailable`，不冒充空文档）+ web quote-fork 端到端症状腿（若扩，编排者单写 B5）——快照责任归 01-data（决策 8），不污染 workspace、不膨胀 model-visible log；落地后 4.8 的 URL 入口无需改动即接通「URL → 文章 → reading view → quote-fork」全链
+
+## 派发单分组（触碰集与串行约束，D4 / R21）
+
+| 单 | leaf | 触碰集 | 并行性 |
+|----|------|--------|--------|
+| A | 4.1 · 4.2 | `content-source/content-source.ts` · `reading/load-document.ts` · `ReadingView.tsx` · `interaction.ts` + `tests/content-source.spec.ts` · `tests/reading-content-source.client.spec.tsx` | 共触 reading/interaction → 单内串行；4.1 先于 4.2 |
+| B | 4.3 | 无（verify-only，复跑 01/02 既有测试） | 前置 = A 落地；与 C 不相交可并行 |
+| C | 4.4 · 4.5 | `content-source/web-content-source.ts` · `web/web-anchoring.ts` · `web/web-snapshot.ts` + `tests/web-content-source.spec.ts` · `tests/web-anchoring.spec.ts` | 与 A/B 不相交可并行；4.4 先于 4.5（接口先于语义） |
+| D | 4.7 · 4.8 | `content-source/content-address.ts` · `ReadingView.tsx` · `reading-store.ts` · `interaction.ts` + `tests/content-address.spec.ts` · `tests/url-entry.client.spec.tsx` | 前置 = A + C（4.4 骨架）落地；与 A 共触 reading/interaction → A 后串行；单内 4.7 先于 4.8 |
+| E | 4.6 | `src/lineage/types.ts`/`metadata.ts`/`registry.ts` diff（编排者单写）+ `tests/web-metadata.spec.ts` | **BLOCKED**：编排者裁定 + 01-data 回写后派发；跨域共验 01-data |
+| F | 4.9 · 4.10 · 4.11 | DEFERRED（route TBD + remote-inject 修复 pending） | 不可派发，待 route 裁定 |
+
+- 跨片：05-sharing 独立（D3 两域可并行），触碰集不相交；共享 `src/client/index.ts` / `locales.ts` / `styles.ts` / `package.json` / `script/build.mjs` / `tests/interaction-registration.client.spec.ts` / `src/lineage/*`（D12 冻结）归编排者单写，两片只声明 diff。
+- 前置未满足时（核心三片未入 main、编排者未裁定 D12 扩展、route 未定、remote-inject 未修）不开工依赖该面的 leaf，**不得以 mock 冒充消费者锚、不得预先实现任一 web route**（URL 入口 leaf 的 fixture ContentSource 是替身依赖，消费者锚仍须真实公共入口驱动）。
+
+## spec scenarios ↔ 测试映射（全覆盖；附加测试与三锚同 leaf 交付、同命令形）
+
+> 每行命令形如 `npx vitest run <file> -t '<名>'`。「三锚」列指该 leaf 任务行已冻结的正/负/消费者锚；「附加」列为本 leaf 另需交付的点名测试（同样冻结名与文件）。
+
+### content-source-abstraction
+
+| Scenario | leaf | 测试文件 | 测试名 | 类别 |
+|----------|------|----------|--------|------|
+| 本地文件经 ContentSource 加载与渲染 | 4.1 · 4.2 | tests/content-source.spec.ts · tests/reading-content-source.client.spec.tsx | loads a local document through the content source and yields projection identity · renders a local document through the registered content source | 正锚 + 消费者锚 |
+| 未知内容格式 fail loud | 4.2 | tests/reading-content-source.client.spec.tsx | fails loud on an unknown content format instead of rendering empty | 负锚 |
+| 重构后核心 quote-fork 语义不变 | 4.3 | tests/interaction-registration.client.spec.ts | creates the child through sessions create and never through native fork | 负锚 |
+| 重构后既有 reading/selection/anchor 测试仍绿 | 4.3 | tests/lineage/anchor.spec.ts · tests/lineage/symptom-lineage.spec.ts | captures document anchor over rendered projection text · quote-fork interaction path from reading view selection to lineage panel jump | 正锚 + 消费者锚 |
+| web 接口满足共享 ContentSource 契约 | 4.4 | tests/web-content-source.spec.ts · tests/content-source.spec.ts | declares a web content source satisfying the shared content source contract · accepts a web content source through the same strategy interface | 正锚 + 消费者锚 |
+| route 未定时不注册运行时 web 适配器 | 4.4 | tests/web-content-source.spec.ts | registers no runtime web adapter while the route is undecided | 负锚 |
+| markdown/text/html 按格式渲染 | 4.2 | tests/reading-content-source.client.spec.tsx | renders markdown and text through the content source format branch | 正锚 |
+| 选区与锚在渲染投影上求值（source-agnostic） | 4.5 · 4.3 | tests/lineage/anchor.spec.ts | reanchors document by exact then prefix suffix in rendered text | 消费者锚 |
+| URL 规范化为稳定 web 文档身份 | 4.7 | tests/content-address.spec.ts | normalizes a url into a stable web root document id | 正锚 |
+| 非 http(s) scheme 拒绝 | 4.7 | tests/content-address.spec.ts | rejects a non http scheme address instead of treating it as a local path | 负锚 |
+| URL 与本地路径经同一 openContent 分发 | 4.7 · 4.8 | tests/url-entry.client.spec.tsx · tests/interaction-registration.client.spec.ts | opens a pasted url through the registered content source dispatch · registers the open url command and dispatches it through the content source | 正锚 + 消费者锚 |
+| 无 web 适配器时 URL 打开 fail loud | 4.8 | tests/url-entry.client.spec.tsx | fails loud on a url when no web content source is registered | 负锚 |
+| 阅读视图在无会话时可打开（侧栏行 / 命令） | 4.12 · 4.8 | tests/reading-launcher.client.spec.tsx · tests/reading-entry.client.spec.tsx | opens the reading view from the sidebar panel row with no session · binds a default shortcut to the reading command and keeps it callable without a session · opens the reading view without a session and reports the missing identity when a file is read | 正锚 + 消费者锚 |
+| 桥接页面正文暂无投影时明示拒绝 | 4.10 · 4.11（投影 DEFERRED） | tests/url-entry.client.spec.tsx · tests/web-browser-bridge.spec.ts | reports a bridged page body it cannot render instead of showing an empty article · loads a page through the bridge and hashes the page source it read | 消费者锚 + 正锚 |
+
+### web-fragment-anchoring
+
+| Scenario | leaf | 测试文件 | 测试名 | 类别 |
+|----------|------|----------|--------|------|
+| 捕获 web 锚含四字段与快照身份 | 4.5 | tests/web-anchoring.spec.ts | captures a web anchor over the rendered projection and hashes the quote time snapshot | 正锚 |
+| 快照在引用时持久化（page volatility） | 4.5 | tests/web-anchoring.spec.ts | persists the quote time snapshot as the web identity basis | 附加 |
+| 重锚命中返回 located | 4.5 | tests/lineage/anchor.spec.ts | reanchors document by exact then prefix suffix in rendered text | 消费者锚（复用 01） |
+| re-fetch 失败标 stale 保关系 | 4.5 | tests/web-anchoring.spec.ts | marks a web anchor stale when re-fetch fails instead of guessing | 负锚 |
+| web source metadata 往返 | 4.6 | tests/web-metadata.spec.ts | round-trips a web source lineage metadata envelope | 正锚 |
+| 未知 kind 拒绝 | 4.6 | tests/web-metadata.spec.ts | rejects an unknown source kind in the lineage envelope | 负锚 |
+| quote-fork 机制不变（sessions.create 非 native fork） | 4.3 · 4.6 | tests/interaction-registration.client.spec.ts · tests/lineage/metadata.spec.ts | creates the child through sessions create and never through native fork · parseLineageMetadata narrows source via shared guard | 负锚 + 消费者锚 |
+| URL 抓取文章经 reading view 到 quote-fork 全链 | 4.8 · 4.11（DEFERRED） | —（route 裁定 + remote-inject 修复后冻结） | — | DEFERRED（端到端随适配器落地） |
+
+> 附加测试 `persists the quote time snapshot as the web identity basis`（tests/web-anchoring.spec.ts，node）归 leaf 4.5 触碰集，验快照持久化责任（interface-level；write-channel DEFERRED）。`tests/web-metadata.spec.ts` 归 leaf 4.6，**编排者裁定 + 01-data 回写后**才可跑（D12 结构扩展）。
+> DEFERRED leaf（4.9/4.10/4.11）无 concrete scenario 映射（route TBD，concrete 未交付）；route 裁定后补 web quote-fork 端到端 scenario 与三锚（含「URL 抓取文章经 reading view 到 quote-fork 全链」行）。
+> 映射未覆盖的 scenario = 域门禁 4.G 红项，不得声称回归完成。
+
+## 域门禁
+
+- [x] 4.G 域门禁全绿 + spec scenarios ↔ 测试映射全覆盖 + 核心 quote-fork D6/D12 零 diff（行为保持）—— 验证：`npm test`；`npm run typecheck`；`npm run build`（三条独立语句，**不与 commit 串联**）。实测（2026-11 修订批）：`npx vitest run` = 76 files / 447 tests 全绿（连跑 3 次稳定）；`npm run typecheck` exit 0；`npm run build` exit 0。覆盖 4.1–4.8 与 4.12 已交付面；4.9 不派发（route 已定 bridge）、4.10 仅结构性交付（真实 CDP attach 未实跑）、4.11 DEFERRED（html 投影 + 快照 write-channel），三者不计入本门禁的端到端断言。
