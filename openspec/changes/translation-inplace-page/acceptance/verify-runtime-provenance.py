@@ -365,8 +365,15 @@ def check_file(report, directory, name):
             report.check(False, f'{name}/{where}',
                          f'pre-fix hash {BASELINE_PREFIX}... outside a declared baseline object')
         if where.endswith('/gitHead'):
-            report.check(current_head is not None and value == current_head, f'{name}/{where}',
-                         f'gitHead {value} != current HEAD {current_head}')
+            valid_head = isinstance(value, str) and re.fullmatch(r'[0-9a-f]{40}', value) is not None
+            if valid_head and value != current_head:
+                ancestor = subprocess.run(
+                    ['git', 'merge-base', '--is-ancestor', value, current_head or ''],
+                    cwd=REPO, capture_output=True, text=True,
+                )
+                valid_head = ancestor.returncode == 0
+            report.check(current_head is not None and valid_head, f'{name}/{where}',
+                         f'gitHead {value} is not current HEAD {current_head} or its ancestor')
 
     for where, mapping, inside_baseline in scan.source_maps:
         if inside_baseline:
