@@ -1,0 +1,75 @@
+{
+  "artifactSha256": "5e6374f9bbdc15b13a64f387a0158ccb02683cd11e234d327429c9f949b4f032",
+  "largeIrregularGraphic": {
+    "command": "npx vitest run tests/inplace-background.spec.ts -t \"large irregular connected graphic\" --reporter=verbose",
+    "exit": 0,
+    "kind": "refuse"
+  },
+  "smallDotGrid": {
+    "command": "npx vitest run tests/inplace-background.spec.ts -t \"small sparse two-dimensional dot grid\" --reporter=verbose",
+    "exit": 0,
+    "kind": "refuse"
+  },
+  "crossUnitOverlap": {
+    "command": "npx vitest run tests/inplace-geometry.spec.ts -t \"cross-unit patch overlap\" --reporter=verbose",
+    "exit": 0,
+    "blocks": 0,
+    "chrome": {
+      "ranges": [
+        {
+          "id": "u1",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "id": "u2",
+          "start": 4,
+          "end": 9
+        }
+      ],
+      "patches": [],
+      "rawLayout": {
+        "slots": [
+          {
+            "text": "JJ",
+            "size": 20
+          }
+        ],
+        "fits": true
+      },
+      "blocks": [],
+      "directPlacement": [
+        null,
+        null
+      ]
+    }
+  },
+  "documentIdentity": {
+    "command": "npx vitest run tests/reading-pdf-live.client.spec.tsx -t \"drops a mounted text layer\" --reporter=verbose",
+    "exit": 0,
+    "oldHostConnected": false,
+    "projection": "Replacement text"
+  },
+  "fullbook": {
+    "page286Blocks": 2,
+    "page286Patches": 2,
+    "page500Blocks": 5,
+    "page500Patches": 21,
+    "badPixelsInsidePatches": 0,
+    "complexPagesWithPatches": 0
+  },
+  "claims": "32 green claims; 32 mutation patches killed",
+  "focusedTests": "7 files / 255 tests passed",
+  "fullTests": "104 files / 916 tests passed",
+  "desktopDocumentSwitch": {
+    "pageCount": 1,
+    "cardText": "Replacement text\nFresh document body.",
+    "hostText": null,
+    "plainText": "Replacement text\nFresh document body.",
+    "projection": "Replacement text\nFresh document body.",
+    "sameCard": false,
+    "oldHostConnected": false,
+    "oldText": "Field Notes on Reading\nA reader switches between the original text and its translation without losing the page.\nEach page keeps one width and one margin, whichever language is shown.\nSelections name the layer they came from."
+  },
+  "desktopDocumentSwitchNote": "桌面实际换文档会重挂页卡（sameCard=false），旧 host 已断开且投影立即显示新文本；组件回归额外覆盖保持 PdfPages 实例不卸载的更严格路径。"
+}

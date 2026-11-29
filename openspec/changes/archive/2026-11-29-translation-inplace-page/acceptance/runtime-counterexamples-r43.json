@@ -1,0 +1,11 @@
+{
+  "artifactSha256": "2b0f78857471aea5022cf7a5c4c344a9cffdc9fe66b964de4063411399dd6130",
+  "solidRectangle": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"ten-by-four solid rectangle\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "sparseDiagonalDots": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"sparse diagonal dot pattern\" --reporter=verbose", "exit": 0, "kind": "refuse", "minimumPoints": 5},
+  "firstLineIndentCallout": {"command": "npx vitest run tests/inplace-geometry.spec.ts -t \"first-line indent does not hide\" --reporter=verbose", "exit": 0, "segments": 3},
+  "unavailableCanvasContext": {"command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"without measurable canvas\" --reporter=verbose", "exit": 0, "placed": false},
+  "q3TitleAntialiasing": {"command": "PATH=/opt/homebrew/opt/node@26/bin:$PATH Q=3 npx tsx /tmp/bq-r32-page500-current.mts", "exit": 0, "kind": "color", "css": "rgb(255, 255, 255)", "ink": "rgb(0, 0, 0)"},
+  "ordinaryControls": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"ordinary horizontal glyph stroke|grayscale antialiasing|short antialiased rim fragment\" --reporter=verbose", "exit": 0},
+  "fullbook": {"page500Blocks": 7, "page500Patches": 27, "badPixelsInsidePatches": 0, "complexPagesWithPatches": 0},
+  "claims": "31 green claims; 31 mutation patches killed"
+}

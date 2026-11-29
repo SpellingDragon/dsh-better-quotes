@@ -1,0 +1,11 @@
+--- a/src/client/reading/InPlaceLayer.tsx
++++ b/src/client/reading/InPlaceLayer.tsx
+@@ -401,7 +401,7 @@
+               height: line.rect.height * scale,
+               background: ground,
+             }}
+-          />
++          >{unit.text}</span>
+         )
+       })}
+       {seams}

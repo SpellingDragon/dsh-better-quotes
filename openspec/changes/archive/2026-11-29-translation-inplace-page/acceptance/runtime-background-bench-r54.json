@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "edd42665213a001c1ef7b45d8bb2daa25f2a6452868f027708cc264df83802de",
+  "node": "v20.20.0",
+  "pixels": 3628800,
+  "medianMs": 28.46245799999997,
+  "p95Ms": 29.502416999999994,
+  "maxMs": 29.774958999999996,
+  "scope": "24 line classifications per round, quality=3, 400x42 raster; excludes PNG decode and getImageData",
+  "bundle": "/tmp/bq-r52-probe/inplace-background-r52.mjs",
+  "connectedStroke": {
+    "inkPixels": 995,
+    "verdict": {
+      "kind": "refuse"
+    },
+    "times": [
+      7.229165999999999,
+      8.112667000000002,
+      7.582459,
+      5.207000000000001,
+      4.986666999999997
+    ]
+  }
+}

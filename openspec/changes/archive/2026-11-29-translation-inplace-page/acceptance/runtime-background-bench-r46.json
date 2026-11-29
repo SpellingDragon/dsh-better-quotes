@@ -1,0 +1,10 @@
+{
+  "artifactSha256": "cec03193b719e2b5e1c05d78d6f235d26f9c8b3d601e241a8760f5ed3d2c5a1e",
+  "node": "v20.20.0",
+  "pixels": 3628800,
+  "medianMs": 36.202292,
+  "p95Ms": 37.106875,
+  "maxMs": 46.21954199999999,
+  "scope": "24 line classifications per round, quality=3, 400x42 raster; excludes PNG decode and getImageData",
+  "bundle": "/tmp/bq-w5-probe/inplace-background-r46.mjs"
+}

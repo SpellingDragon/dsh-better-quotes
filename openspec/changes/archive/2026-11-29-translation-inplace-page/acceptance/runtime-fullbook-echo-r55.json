@@ -1,0 +1,108 @@
+{
+  "artifactSha256": "b614b5df8a3270c1ade357a34ddaa393e93f405a1d93e16750156329a3f3c42f",
+  "mode": "production PdfPages + PDF.js transparent text mask, short echo translations, sampled pages only",
+  "pages": {
+    "60": {
+      "page": 60,
+      "status": "ready",
+      "blocks": 0,
+      "lines": 0,
+      "patches": 0,
+      "waiting": 1,
+      "marks": [
+        "未译（版式复杂）"
+      ],
+      "overflow": [],
+      "sample": []
+    },
+    "120": {
+      "page": 120,
+      "status": "ready",
+      "blocks": 0,
+      "lines": 0,
+      "patches": 0,
+      "waiting": 1,
+      "marks": [
+        "未译（版式复杂）"
+      ],
+      "overflow": [],
+      "sample": []
+    },
+    "286": {
+      "page": 286,
+      "status": "ready",
+      "blocks": 2,
+      "lines": 2,
+      "patches": 2,
+      "waiting": 0,
+      "marks": [],
+      "overflow": [],
+      "sample": [
+        "T",
+        "T"
+      ]
+    },
+    "500": {
+      "page": 500,
+      "status": "ready",
+      "blocks": 5,
+      "lines": 21,
+      "patches": 21,
+      "waiting": 4,
+      "marks": [
+        "未译（放不下）",
+        "未译（放不下）",
+        "未译（放不下）",
+        "未译（放不下）"
+      ],
+      "overflow": [],
+      "sample": [
+        "TTT",
+        "T",
+        "TTTTTT"
+      ]
+    },
+    "733": {
+      "page": 733,
+      "status": "ready",
+      "blocks": 0,
+      "lines": 0,
+      "patches": 0,
+      "waiting": 1,
+      "marks": [
+        "未译（版式复杂）"
+      ],
+      "overflow": [],
+      "sample": []
+    }
+  },
+  "pixelGate": {
+    "60": {
+      "patches": 0,
+      "badPixelsInsidePatches": 0
+    },
+    "120": {
+      "patches": 0,
+      "badPixelsInsidePatches": 0
+    },
+    "286": {
+      "patches": 2,
+      "badPixelsInsidePatches": 0
+    },
+    "500": {
+      "patches": 21,
+      "badPixelsInsidePatches": 0
+    },
+    "733": {
+      "patches": 0,
+      "badPixelsInsidePatches": 0
+    }
+  },
+  "overlapPolicy": "跨单元外扩行框交叠的相关 unit 全部不出块并标放不下；500 页 27→21 补丁，原文保留。",
+  "blockedMarks": [
+    "未译（放不下）",
+    "未译（放不下）",
+    "未译（放不下）",
+    "未译（放不下）"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "runId": "r61-bench",
+  "generatedAt": "2026-11-29T10:41:21.280Z",
+  "artifactSha256": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+  "installedSha256": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+  "sourceSha256": {
+    "PdfPages.tsx": "c733f164e8f446898373f947e4fa161e693197ca35907f0eb4fa5c2e2f037306",
+    "pdf-runtime.ts": "557a566f6177c710590bda1f439cdf00d2154745775e1038e46584da38f129f9",
+    "page-blocks.ts": "122c184e7e3c099c6430b8cc74754cc6ff4d83895ca8808a17dd14562cd36e9b",
+    "use-pdf-reader.ts": "e8817c2e17f19acc0f39736e635f7b2fbbb1c3eae6793dcf7981d830b111d5c5",
+    "InPlaceLayer.tsx": "7e8326f3d8f64d2f6e9a6197c7c4f2c0fbf606c9cc6a9424ae4cfb096982a2a0",
+    "inplace-background.ts": "fe5df973d11fcfe0a20a9eb5655b55df77e15adcd3aca79e64f18dc19a6ce00c",
+    "inplace-fit.ts": "60d087e613a1e647518d01a363980f414a0e1acd5a442b2e63ab13bb82205912",
+    "inplace-projection.ts": "b89b48fc82c382fc3aee0d1e66b6f80f41ac4d38e68418c308dae14a6c82006b",
+    "translation.ts": "579c7f4c313235aae9d958817e01d87733a280b6a90d64523ba14dcc048d4fc2",
+    "ReadingView.tsx": "d3a656f74e262fcd729d14ae1acec35d269b25df6324c8dc2a43a359980b4ba9",
+    "styles.interaction.ts": "63f61c18a91ac764d22d45af2daf32abc18ba995aaf88f207024fbbb9896b42e",
+    "locales.interaction.ts": "68a05249b4c3e969f21606e3af46dabcee8d1c9ec7d618d1c5fcccb3f546248a"
+  },
+  "pixels": 3628800,
+  "medianMs": 107.79525000000001,
+  "p95Ms": 122.74025000000006,
+  "maxMs": 137.00425000000018,
+  "node": "v26.3.1",
+  "scope": "24 line classifications per round, quality=3, 400x42 raster; excludes PNG decode and getImageData",
+  "bundle": {
+    "path": "/tmp/bq-r52-probe/inplace-background-r52.mjs",
+    "bytes": 38449,
+    "sha256": "6d69a8c74170aad596cdb71d7420b283d7df704df25abdee1ff44a4b767e5c4c",
+    "mtime": "2026-11-27T20:26:44Z"
+  },
+  "command": "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r52-probe/bench-current-r52.mjs",
+  "buildCommand": "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r61-probe/build-bench-r61.mjs"
+}

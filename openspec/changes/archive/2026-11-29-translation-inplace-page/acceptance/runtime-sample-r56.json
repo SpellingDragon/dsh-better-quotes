@@ -1,0 +1,548 @@
+{
+  "runId": "r61-sample",
+  "generatedAt": "2026-11-29T10:41:21.280Z",
+  "mode": "desktop 9222 current app page after no-cache reload, current installed artifact, existing two-page translation, no model calls",
+  "sample": "/tmp/bq-w5-probe/seg-sample-r18.pdf",
+  "provenance": {
+    "artifact": {
+      "path": "/Users/pengweiye/Documents/codes/dsh-better-quotes/lib/client.js",
+      "bytes": 8286214,
+      "sha256": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+      "mtime": "2026-11-29T10:37:23Z"
+    },
+    "installed": {
+      "path": "/Users/pengweiye/Documents/codes/deepseek-harness/apps/desktop/.desktop-build/development/home/profiles/desktop/node_modules/dsh-better-quotes/lib/client.js",
+      "bytes": 8286214,
+      "sha256": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+      "mtime": "2026-11-27T20:12:13Z"
+    },
+    "sourceSha256": {
+      "PdfPages.tsx": "c733f164e8f446898373f947e4fa161e693197ca35907f0eb4fa5c2e2f037306",
+      "pdf-runtime.ts": "557a566f6177c710590bda1f439cdf00d2154745775e1038e46584da38f129f9",
+      "page-blocks.ts": "122c184e7e3c099c6430b8cc74754cc6ff4d83895ca8808a17dd14562cd36e9b",
+      "use-pdf-reader.ts": "e8817c2e17f19acc0f39736e635f7b2fbbb1c3eae6793dcf7981d830b111d5c5",
+      "InPlaceLayer.tsx": "7e8326f3d8f64d2f6e9a6197c7c4f2c0fbf606c9cc6a9424ae4cfb096982a2a0",
+      "inplace-background.ts": "fe5df973d11fcfe0a20a9eb5655b55df77e15adcd3aca79e64f18dc19a6ce00c",
+      "inplace-fit.ts": "60d087e613a1e647518d01a363980f414a0e1acd5a442b2e63ab13bb82205912",
+      "inplace-projection.ts": "b89b48fc82c382fc3aee0d1e66b6f80f41ac4d38e68418c308dae14a6c82006b",
+      "translation.ts": "579c7f4c313235aae9d958817e01d87733a280b6a90d64523ba14dcc048d4fc2",
+      "ReadingView.tsx": "d3a656f74e262fcd729d14ae1acec35d269b25df6324c8dc2a43a359980b4ba9",
+      "styles.interaction.ts": "63f61c18a91ac764d22d45af2daf32abc18ba995aaf88f207024fbbb9896b42e",
+      "locales.interaction.ts": "68a05249b4c3e969f21606e3af46dabcee8d1c9ec7d618d1c5fcccb3f546248a"
+    },
+    "emulation": "Emulation.setFocusEmulationEnabled + Page.setWebLifecycleState(active): an occluded desktop window throttles layout and raster work, which leaves every page at data-bq-pdf-status=\"idle\"",
+    "captures": {
+      "1": {
+        "original": {
+          "path": "/tmp/bq-r61-probe/r61-card1-original.png",
+          "bytes": 45205,
+          "sha256": "f699846e372b7b336d18870646cf6d74e5b62431ba54fd9d66957a57d28d9efc",
+          "mtime": "2026-11-27T20:23:47Z"
+        },
+        "translated": {
+          "path": "/tmp/bq-r61-probe/r61-card1-translated.png",
+          "bytes": 33203,
+          "sha256": "3e8c288f08be262c6b1f783133f8eacd9ca35b8e068be24538441fb91e4e57ac",
+          "mtime": "2026-11-27T20:23:50Z"
+        },
+        "patches-only": {
+          "path": "/tmp/bq-r61-probe/r61-card1-patches-only.png",
+          "bytes": 6680,
+          "sha256": "92707b6e3477496ef67478eaec107ff4b030bb813dd475d0ebdf9515edf28890",
+          "mtime": "2026-11-27T20:23:50Z"
+        },
+        "baseline": {
+          "path": "/tmp/bq-r61-probe/r61-card1-baseline.png",
+          "bytes": 45205,
+          "sha256": "f699846e372b7b336d18870646cf6d74e5b62431ba54fd9d66957a57d28d9efc",
+          "mtime": "2026-11-27T20:23:51Z"
+        },
+        "baseline2": {
+          "path": "/tmp/bq-r61-probe/r61-card1-baseline2.png",
+          "bytes": 45183,
+          "sha256": "a4a0dcc1a5d04f7247ed2321e3bb2e9fbf306c8cb42742f53426b1b9fbc7a0a7",
+          "mtime": "2026-11-27T20:23:51Z"
+        }
+      },
+      "2": {
+        "original": {
+          "path": "/tmp/bq-r61-probe/r61-card2-original.png",
+          "bytes": 34713,
+          "sha256": "7fb0caa4769d9d88bdab35895fc55506e10bf9f796801968c62cc675a859f047",
+          "mtime": "2026-11-27T20:23:48Z"
+        },
+        "translated": {
+          "path": "/tmp/bq-r61-probe/r61-card2-translated.png",
+          "bytes": 26406,
+          "sha256": "dcc65f4fadfb067553bb4926044b427d6e371b49221d15c25f9141fd28ec5d41",
+          "mtime": "2026-11-27T20:23:53Z"
+        },
+        "patches-only": {
+          "path": "/tmp/bq-r61-probe/r61-card2-patches-only.png",
+          "bytes": 6680,
+          "sha256": "92707b6e3477496ef67478eaec107ff4b030bb813dd475d0ebdf9515edf28890",
+          "mtime": "2026-11-27T20:23:53Z"
+        },
+        "baseline": {
+          "path": "/tmp/bq-r61-probe/r61-card2-baseline.png",
+          "bytes": 34713,
+          "sha256": "7fb0caa4769d9d88bdab35895fc55506e10bf9f796801968c62cc675a859f047",
+          "mtime": "2026-11-27T20:23:54Z"
+        },
+        "baseline2": {
+          "path": "/tmp/bq-r61-probe/r61-card2-baseline2.png",
+          "bytes": 34713,
+          "sha256": "386744d90f8548b947bdf280ffe5705a53b5de78ed4995fd64cfac379ed56350",
+          "mtime": "2026-11-27T20:23:54Z"
+        }
+      }
+    }
+  },
+  "artifactSha256": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+  "installedSha256": "a3f8fed82cced8708a88a9d74e98d50d7433554618b597e24e89d08fc982e67a",
+  "sourceSha256": {
+    "PdfPages.tsx": "c733f164e8f446898373f947e4fa161e693197ca35907f0eb4fa5c2e2f037306",
+    "pdf-runtime.ts": "557a566f6177c710590bda1f439cdf00d2154745775e1038e46584da38f129f9",
+    "page-blocks.ts": "122c184e7e3c099c6430b8cc74754cc6ff4d83895ca8808a17dd14562cd36e9b",
+    "use-pdf-reader.ts": "e8817c2e17f19acc0f39736e635f7b2fbbb1c3eae6793dcf7981d830b111d5c5",
+    "InPlaceLayer.tsx": "7e8326f3d8f64d2f6e9a6197c7c4f2c0fbf606c9cc6a9424ae4cfb096982a2a0",
+    "inplace-background.ts": "fe5df973d11fcfe0a20a9eb5655b55df77e15adcd3aca79e64f18dc19a6ce00c",
+    "inplace-fit.ts": "60d087e613a1e647518d01a363980f414a0e1acd5a442b2e63ab13bb82205912",
+    "inplace-projection.ts": "b89b48fc82c382fc3aee0d1e66b6f80f41ac4d38e68418c308dae14a6c82006b",
+    "translation.ts": "579c7f4c313235aae9d958817e01d87733a280b6a90d64523ba14dcc048d4fc2",
+    "ReadingView.tsx": "d3a656f74e262fcd729d14ae1acec35d269b25df6324c8dc2a43a359980b4ba9",
+    "styles.interaction.ts": "63f61c18a91ac764d22d45af2daf32abc18ba995aaf88f207024fbbb9896b42e",
+    "locales.interaction.ts": "68a05249b4c3e969f21606e3af46dabcee8d1c9ec7d618d1c5fcccb3f546248a"
+  },
+  "before": {
+    "identity": true,
+    "scrollTop": 0,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 105.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "preSwitch": {
+    "identity": true,
+    "scrollTop": 28,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 77.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "postSwitch": {
+    "identity": true,
+    "scrollTop": 28,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 77.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "translated1": {
+    "progress": "已译 4/4",
+    "text": "阅读札记\n读者可以在原文与译文之间来回切换，而不会丢失当前页面。无论显示哪种语言，每一页都保持同一宽度和同一页边距。选中的内容会标明其来自哪个层。\n札记（续）\n从译文摘录的引文挂在该译文之下。翻译进行期间可以切换模型；下一个批次会采用切换后的模型。",
+    "marks": [],
+    "overflow": [],
+    "units": [
+      {
+        "id": "page-1-block-1",
+        "text": "阅读札记",
+        "lines": [
+          {
+            "text": "阅读札记",
+            "fontFamily": "serif",
+            "fontSize": "28px"
+          }
+        ]
+      },
+      {
+        "id": "page-1-block-2",
+        "text": "读者可以在原文与译文之间来回切换，而不会丢失当前页面。无论显示哪种语言，每一页都保持同一宽度和同一页边距。选中的内容会标明其来自哪个层。",
+        "lines": [
+          {
+            "text": "读者可以在原文与译文之间来回切换，而不会丢失当前页面。无论",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          },
+          {
+            "text": "显示哪种语言，每一页都保持同一宽度和同一页边距。选",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          },
+          {
+            "text": "中的内容会标明其来自哪个层。",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "page-1-block-1",
+        "patches": 1,
+        "lines": 1
+      },
+      {
+        "id": "page-1-block-2",
+        "patches": 3,
+        "lines": 3
+      }
+    ],
+    "patches": [
+      {
+        "x": 61.69061279296875,
+        "y": 69.352294921875,
+        "width": 415.49908447265625,
+        "height": 52.07098388671875
+      },
+      {
+        "x": 64.745849609375,
+        "y": 146.0635986328125,
+        "width": 650.58935546875,
+        "height": 26.03076171875
+      },
+      {
+        "x": 64.745849609375,
+        "y": 189.64996337890625,
+        "width": 559.765380859375,
+        "height": 26.03076171875
+      },
+      {
+        "x": 64.745849609375,
+        "y": 233.23638916015625,
+        "width": 321.5347900390625,
+        "height": 26.030731201171875
+      }
+    ]
+  },
+  "translated2": {
+    "progress": "已译 4/4",
+    "text": "阅读札记\n读者可以在原文与译文之间来回切换，而不会丢失当前页面。无论显示哪种语言，每一页都保持同一宽度和同一页边距。选中的内容会标明其来自哪个层。\n札记（续）\n从译文摘录的引文挂在该译文之下。翻译进行期间可以切换模型；下一个批次会采用切换后的模型。",
+    "marks": [],
+    "overflow": [],
+    "units": [
+      {
+        "id": "page-2-block-1",
+        "text": "札记（续）",
+        "lines": [
+          {
+            "text": "札记（续）",
+            "fontFamily": "serif",
+            "fontSize": "28px"
+          }
+        ]
+      },
+      {
+        "id": "page-2-block-2",
+        "text": "从译文摘录的引文挂在该译文之下。翻译进行期间可以切换模型；下一个批次会采用切换后的模型。",
+        "lines": [
+          {
+            "text": "从译文摘录的引文挂在该译文之下。翻译进行期间可以切换模型；",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          },
+          {
+            "text": "下一个批次会采用切换后的模型。",
+            "fontFamily": "serif",
+            "fontSize": "14px"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "page-2-block-1",
+        "patches": 1,
+        "lines": 1
+      },
+      {
+        "id": "page-2-block-2",
+        "patches": 2,
+        "lines": 2
+      }
+    ],
+    "patches": [
+      {
+        "x": 61.69061279296875,
+        "y": 24.55517578125,
+        "width": 308.7747802734375,
+        "height": 52.07098388671875
+      },
+      {
+        "x": 64.745849609375,
+        "y": 100.05572509765625,
+        "width": 501.50830078125,
+        "height": 26.03076171875
+      },
+      {
+        "x": 64.745849609375,
+        "y": 144.85284423828125,
+        "width": 579.260009765625,
+        "height": 26.03076171875
+      }
+    ]
+  },
+  "after": {
+    "identity": true,
+    "scrollTop": 28,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 77.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "returned": {
+    "identity": true,
+    "scrollTop": 28,
+    "scrollHeight": 1479,
+    "card": {
+      "x": 304.5,
+      "y": 77.5,
+      "width": 481,
+      "height": 680.328125
+    },
+    "surfaceTransform": "matrix(0.605367, 0, 0, 0.605367, 0, 0)",
+    "raster": {
+      "srcLength": 62650,
+      "prefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxoAAARjCAYAAADoyl"
+    }
+  },
+  "pixelGate": [
+    {
+      "page": 1,
+      "mode": "none",
+      "size": [
+        954,
+        1352
+      ],
+      "patchCount": 4,
+      "seamCount": 0,
+      "unstablePixelCount": 399,
+      "originalDifference": 20750,
+      "patchDifference": 0,
+      "outsideDifference": 0,
+      "chromeDifference": 0,
+      "baselineRepeatDifference": 0,
+      "outsidePixels": [],
+      "verdict": "pass"
+    },
+    {
+      "page": 2,
+      "mode": "none",
+      "size": [
+        954,
+        1352
+      ],
+      "patchCount": 3,
+      "seamCount": 0,
+      "unstablePixelCount": 371,
+      "originalDifference": 14052,
+      "patchDifference": 0,
+      "outsideDifference": 0,
+      "chromeDifference": 0,
+      "baselineRepeatDifference": 0,
+      "outsidePixels": [],
+      "verdict": "pass"
+    }
+  ],
+  "pixelGateNegative": [
+    {
+      "id": "patch-only-border-band-(0,100)",
+      "page": 1,
+      "coordinate": [
+        0,
+        100
+      ],
+      "injectedRGBA": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "patchDifference": 0,
+      "outsideDifference": 1,
+      "chromeDifference": 0,
+      "outsidePixels": [
+        [
+          0,
+          100
+        ]
+      ],
+      "verdict": "fail",
+      "detected": true
+    },
+    {
+      "id": "patch-only-page-interior-(10,100)",
+      "page": 1,
+      "coordinate": [
+        10,
+        100
+      ],
+      "injectedRGBA": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "patchDifference": 0,
+      "outsideDifference": 1,
+      "chromeDifference": 0,
+      "outsidePixels": [
+        [
+          10,
+          100
+        ]
+      ],
+      "verdict": "fail",
+      "detected": true
+    },
+    {
+      "id": "patch-only-border-band-(0,100)",
+      "page": 2,
+      "coordinate": [
+        0,
+        100
+      ],
+      "injectedRGBA": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "patchDifference": 0,
+      "outsideDifference": 1,
+      "chromeDifference": 0,
+      "outsidePixels": [
+        [
+          0,
+          100
+        ]
+      ],
+      "verdict": "fail",
+      "detected": true
+    },
+    {
+      "id": "patch-only-page-interior-(10,100)",
+      "page": 2,
+      "coordinate": [
+        10,
+        100
+      ],
+      "injectedRGBA": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "patchDifference": 0,
+      "outsideDifference": 1,
+      "chromeDifference": 0,
+      "outsidePixels": [
+        [
+          10,
+          100
+        ]
+      ],
+      "verdict": "fail",
+      "detected": true
+    }
+  ],
+  "pixelGateRule": {
+    "exemptRegions": "patch rects only (this sample has no seam rects)",
+    "borderExemption": "removed: no 2px border band and no blanket band exemption",
+    "unstableSetSource": "whole-frame per-pixel baseline vs baseline2 difference, independent of the image under test",
+    "chromeDifference": "non-exempt pixels differing baseline-vs-patches that lie in the baseline unstable set; reported, not gated",
+    "outsideDifference": "non-exempt pixels differing baseline-vs-patches outside the unstable set, borders included; gated to 0",
+    "patchDifference": "non-ground pixels inside exempt rects; gated to 0",
+    "negativeAnchors": "in-memory blue pixel injected into patches-only; each must report outsideDifference > 0 and verdict fail",
+    "frameInset": "the card clip is inset by 2 CSS px so the rounded-corner antialias ring is outside the compared frame; nothing inside the frame is exempt",
+    "whyInset": "with the un-inset clip, the card corner antialias moved by 1/255 between runs (outsideDifference 2 at (1,0) and (0,1359) on page 1 twice, 0 on other runs), so the gate was reporting capture jitter rather than a page change",
+    "verdict": "pass"
+  },
+  "interaction": {
+    "translatedHit": {
+      "found": true,
+      "tag": "SPAN",
+      "className": "bq-inplace-line",
+      "text": "阅读札记",
+      "unit": "page-1-block-1",
+      "sourceSlice": null
+    },
+    "patchHit": {
+      "found": true,
+      "tag": "SPAN",
+      "className": "bq-inplace-line",
+      "text": "阅读札记",
+      "unit": "page-1-block-1",
+      "sourceSlice": null
+    },
+    "translatedSelection": {
+      "found": true,
+      "text": "阅读札记",
+      "popup": {
+        "layer": "译文",
+        "buttons": [
+          "取消",
+          "引用此段"
+        ],
+        "inViewport": true
+      },
+      "closed": true
+    },
+    "sourceSelector": null,
+    "sourceHit": {
+      "found": false
+    },
+    "sourceSelection": {
+      "found": false
+    }
+  },
+  "documentSwitch": {
+    "pageCount": 1,
+    "cardText": "Replacement text\nFresh document body.",
+    "hostText": "Replacement text\nFresh document body.",
+    "plainText": null,
+    "projection": "Replacement text\nFresh document body.",
+    "sameCard": false,
+    "oldHostConnected": false,
+    "oldText": "Field Notes on Reading\nA reader switches between the original text and its translation without losing the page.\nEach page keeps one width and one margin, whichever language is shown.\nSelections name the layer they came from."
+  },
+  "commands": [
+    "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r61-probe/final-sample-cdp-r61.mjs (no-cache reload, visibility emulation, 2 px inset frames)",
+    "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r61-probe/final-interaction-cdp-r61.mjs",
+    "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r61-probe/document-switch-cdp-r61.mjs",
+    "/opt/homebrew/opt/node@26/bin/node /tmp/bq-r61-probe/sample-pixel-gate-r61.mjs"
+  ]
+}

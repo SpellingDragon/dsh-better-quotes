@@ -57,6 +57,14 @@ Click the icon between Copy and Fork. The message enters the composer immediatel
 
 Sent bundle cards start folded. Expand one and click a same-Session item to scroll to the rendered original and briefly highlight it. Folded process groups are expanded first. Forwarded cards show **From another session** and hide source navigation.
 
+## Lineage data layer (quote-fork)
+
+Beyond whole-message quotes, the plugin grows a document-session lineage layer: a fragment quote can quote-fork an empty child session whose first message carries the quote and its source (document or session, anchor, parent chain). The lineage registry indexes these forks for navigation and exports a YAML lineage snapshot; the `/lineage-analyze` command opens an analysis session in the invoking session's workspace and on its current model route, with the snapshot attached as a visible user file and read-only tools over the indexed sessions.
+
+- The registry lives in a `storageDomain` unit (`better_quotes_lineage`); the storage backend must be available, and the entry fails loud without it.
+- The Host writes a derived bridge file `.better-quotes/lineage.json` per workspace for the browser half to read. It is a derivative, safe to delete (rewritten on the next registry change), and not a source of truth — the lineage metadata in each child session's first message is.
+- A quote-fork never inherits parent history (it is not a native fork). The reading view, lineage panel, and mindmap are included; nested forks from session fragments use the same first-message protocol.
+
 ## Bundle format
 
 One insert creates one envelope; the composer draft prefixes the summary line its quote chip shows, and once sent the card owns that line so the transcript shows only the card:

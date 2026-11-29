@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>原文/译文完整交互设计草图</title>
+<style>
+  :root{
+    --bg:#e8e4da; --card:#fffdf8; --ink:#232426; --muted:#6f7378; --faint:#9a9c9f;
+    --line:#d8d3c7; --soft:#e9e4d9; --accent:#2563eb; --accent-soft:#e7eefc;
+    --warn:#b45309; --warn-soft:#faf0e2; --paper:#f5f2ea; --green:#2f7d50;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;padding:36px 44px 30px}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:16px}
+  .eyebrow{font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  h1{margin:9px 0 7px;font-family:"Songti SC","Iowan Old Style",Georgia,serif;font-size:29px;font-weight:600;line-height:1.2}
+  .lede{margin:0;max-width:820px;color:var(--muted);font-size:12px;line-height:1.65}
+  .meta{text-align:right;color:var(--muted);font-size:9.5px;line-height:1.9;white-space:nowrap}
+  .meta b{color:var(--ink);font-weight:600}
+
+  .path{display:flex;align-items:center;gap:6px;margin:0 0 14px;flex-wrap:wrap;font-size:9px;color:var(--muted)}
+  .path .p{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px 9px;color:var(--ink)}
+  .path .p.key{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .path .a{color:var(--faint)}
+
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px;min-width:0;box-shadow:0 6px 16px rgba(44,40,31,.05)}
+  .step{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+  .step b{font-family:"Songti SC",Georgia,serif;font-size:13px;font-weight:600}
+  .step span{font-size:8.5px;color:var(--faint);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .frame{border:1px solid var(--soft);border-radius:7px;background:var(--paper);overflow:hidden;height:196px;position:relative;display:flex;flex-direction:column}
+  .hd{height:19px;background:var(--card);border-bottom:1px solid var(--soft);display:flex;align-items:center;gap:4px;padding:0 5px;font-size:6.5px;color:var(--muted);flex:none;min-width:0}
+  .hd .bk{color:var(--ink);font-size:8px}
+  .hd .tt{font-size:7px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:none}
+  .seg span{font-size:6px;padding:1px 4px;color:var(--muted);background:var(--card)}
+  .seg .on{background:var(--ink);color:#fff}
+  .st{font-size:6px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58px}
+  .st .w{color:var(--warn)}
+  .more{margin-left:auto;color:var(--faint);font-size:8px;flex:none}
+  .tb{height:16px;background:var(--card);border-bottom:1px solid var(--soft);display:flex;align-items:center;gap:3px;padding:0 5px;font-size:5.8px;color:var(--muted);flex:none;white-space:nowrap;overflow:hidden}
+  .c{border:1px solid var(--line);border-radius:3px;padding:0 3px;background:#fff;font-size:5.8px;color:var(--ink)}
+  .c.blue{background:var(--accent-soft);border-color:#b9cdf3;color:#1b4bb8}
+  .c.warn{color:var(--warn);border-color:#efd9bd;background:var(--warn-soft)}
+  .c.green{color:var(--green);border-color:#cbe3d5;background:#f0f8f3}
+  .mut{color:var(--faint)}
+  .body{flex:1;position:relative;overflow:hidden;display:flex;min-height:0}
+  .pw{flex:1;padding:5px 4px 5px 5px;min-width:0}
+  .page{height:100%;background:#fffefb;border:1px solid #ddd8cc;box-shadow:0 3px 8px rgba(40,36,28,.09);padding:10px 11px 8px;font-family:"Iowan Old Style",Georgia,"Songti SC",serif;font-size:5.8px;line-height:1.5;color:#2b2c2e;position:relative;overflow:hidden}
+  .page h4{margin:0 0 4px;font-size:8px;font-family:"Songti SC",Georgia,serif}
+  .page .sub{font-size:5px;color:#777a7e;margin-bottom:5px}
+  .page .q{background:#f4effa;border:1px solid #d7c8e8;padding:4px 5px;margin-bottom:4px;font-size:5.4px;line-height:1.4}
+  .page .q b{font-size:6px;display:block;margin-bottom:2px}
+  .page .tr{color:#2b2c2e}
+  .page .src{color:#6f7276;border-left:1px solid var(--line);padding-left:4px;margin-top:4px;font-size:5.4px}
+  .page .mark{font-size:4.6px;border:1px solid var(--line);border-radius:2px;padding:0 1px;color:var(--faint);margin-right:2px;vertical-align:1px}
+  .page .num{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:5px;color:#85878a}
+  .page .sel{background:#dfe7fb;color:#1b3f8f}
+  .tree{width:58px;flex:none;border-left:1px solid var(--soft);background:#fbf8f1;padding:4px 3px;font-size:5.2px;color:#64676b;overflow:hidden}
+  .tree .th{font-size:4.8px;letter-spacing:.06em;color:var(--faint);margin-bottom:2px}
+  .tree .r{padding:1px 2px;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tree .r.on{background:var(--accent-soft);color:#1b4bb8;font-weight:600}
+  .tree .r.child{padding-left:6px}
+  .tree .r.dim{color:#8a8c8f}
+  .notice{position:absolute;left:5px;right:5px;top:4px;background:var(--warn-soft);border:1px solid #efd9bd;border-radius:3px;padding:2px 4px;font-size:5.2px;color:#8a4b0d;line-height:1.35;z-index:2}
+  .modal{position:absolute;left:16px;right:16px;top:34px;background:var(--card);border:1px solid var(--line);border-radius:5px;box-shadow:0 6px 14px rgba(0,0,0,.14);padding:6px;font-size:5.5px;z-index:2}
+  .modal .row{display:flex;align-items:center;gap:3px;margin-bottom:4px;color:var(--muted)}
+  .modal .lab{width:26px;color:var(--faint);font-size:5px}
+  .modal .ctl{flex:1;border:1px solid var(--line);border-radius:3px;background:#fff;padding:1px 3px;color:var(--ink);display:flex;justify-content:space-between}
+  .modal .acts{display:flex;justify-content:flex-end;gap:3px}
+  .modal .acts span{font-size:5px;padding:1px 4px;border:1px solid var(--line);border-radius:2px;color:var(--muted)}
+  .modal .acts .primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .popup{position:absolute;left:10px;right:10px;top:40px;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 5px 12px rgba(0,0,0,.12);padding:4px;font-size:5.2px;z-index:2}
+  .popup .q{font-style:italic;color:#666;border-left:2px solid var(--line);padding-left:4px;margin-bottom:3px}
+  .popup .in{border:1px solid var(--line);border-radius:2px;padding:1px 3px;color:var(--faint);background:#fff}
+  .popup .acts{display:flex;justify-content:flex-end;gap:3px;margin-top:3px}
+  .popup .acts span{font-size:5px;padding:1px 4px;border:1px solid var(--line);border-radius:2px;color:var(--muted)}
+  .popup .acts .primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .popup .tag{position:absolute;left:4px;top:-6px;background:var(--accent);color:#fff;font-size:4.8px;padding:1px 3px;border-radius:2px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:196px}
+  .split .frame{height:196px}
+  .cap{font-size:7px;line-height:1.5;color:#55585c;margin:6px 1px 0;min-height:46px}
+  .cap b{color:var(--ink)}
+  .cap .ret{display:block;color:var(--faint);font-size:6.5px;margin-top:1px}
+  .cap .ok{color:var(--green)}
+
+  .state{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .state h3{margin:0 8px 0 0;font-size:9px;letter-spacing:.14em;color:var(--faint);font-weight:600;text-transform:uppercase}
+  .sc{border:1px solid var(--line);border-radius:999px;background:#fff;padding:2px 8px;font-size:7.5px;color:var(--ink);white-space:nowrap}
+  .sc.key{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sc.warn{background:var(--warn-soft);border-color:#efd9bd;color:#8a4b0d}
+  .sc.green{background:#f0f8f3;border-color:#cbe3d5;color:var(--green)}
+  .sa{color:var(--faint);font-size:7px}
+  .rules{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:12px}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 9px;font-size:6.8px;line-height:1.5;color:#55585c}
+  .rule b{display:block;color:var(--ink);font-size:7.2px;margin-bottom:2px}
+  .loops{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+  .loop{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px 8px;font-size:6.8px;color:var(--muted)}
+  .loop b{color:var(--ink)}
+  .foot{display:flex;justify-content:space-between;color:var(--faint);font-size:6.8px;margin-top:7px}
+</style>
+</head>
+<body>
+  <header class="head">
+    <div>
+      <div class="eyebrow">Complete interaction design · one surface, two language layers</div>
+      <h1>同一阅读面，两个语言层</h1>
+      <p class="lede">译文不是第二个阅读器。原文与译文共用页宽、页边距、页码、缩放与位置；工具栏只切换语言层。下面 10 步覆盖首次翻译、进行中、暂停、失败、模型切换、两种划线、位置往返与完成态。</p>
+    </div>
+    <div class="meta"><div><b>Desktop 9222</b> · 1280 × 820</div><div>P = 286 · Q = 286</div><div>2026-11-23 · 设计基线</div></div>
+  </header>
+
+  <div class="path">
+    <span class="p key">1 原文 286</span><span class="a">→</span><span class="p">2 首次翻译</span><span class="a">→</span><span class="p key">3 译文 286</span><span class="a">→</span><span class="p">4 中/暂停</span><span class="a">→</span><span class="p">5 失败/重试</span><span class="a">→</span><span class="p">6 换模型</span><span class="a">→</span><span class="p">7 原文引用</span><span class="a">→</span><span class="p">8 译文引用</span><span class="a">→</span><span class="p key">9 往返 286</span><span class="a">→</span><span class="p">10 完成/树</span>
+  </div>
+
+  <main class="grid">
+    <article class="panel">
+      <div class="step"><b>1</b><span>原文层 · 页 286</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span class="on">原文</span><span>译文</span></span><span class="st">译文 185/733 <span class="w">· 12失败</span></span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span></div>
+        <div class="body"><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI Framework Questions</h4><div class="sub">The Hitchhiker’s Guide to Agentic AI · Haggai Roitman</div><div class="q"><b>Q: Compare chat-based vs canvas-based UI paradigms for agents.</b>Chat-based: linear message stream; Canvas/Artifact: persistent artifacts; direct editing.</div><div class="q"><b>Q: How do you design approval gates for agents?</b>Auto-approve safe actions; notify recoverable; block irreversible. Minimize interruptions.</div><div class="num">286</div></div></div><aside class="tree"><div class="th">节点</div><div class="r on">▾ 文档根</div><div class="r child">译文·中文 185/733</div><div class="r child dim">引用…</div></aside></div>
+      </div>
+      <p class="cap"><b>一个工具栏、一个 ⋯</b>；原文层也显示译文进度与失败。<span class="ret">回退：切换语言层 → 仍 286；关文档再开 → 按位置恢复。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>2</b><span>首次翻译 · 同页对话框</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span class="on">原文</span><span>译文</span></span><span class="st">尚未翻译</span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span></div>
+        <div class="body"><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI Framework Questions</h4><div class="q"><b>Q: Compare chat-based vs canvas-based UI paradigms.</b>Chat-based … Canvas/Artifact …</div></div><div class="modal"><div class="row"><span class="lab">语言</span><span class="ctl">中文 <i>▾</i></span></div><div class="row"><span class="lab">模型</span><span class="ctl">DeepSeek-V4.1-Flash <i>▾</i></span></div><div class="acts"><span>取消</span><span class="primary">开始翻译</span></div></div></div><aside class="tree"><div class="th">节点</div><div class="r on">▾ 文档根</div><div class="r child dim">尚无译文层</div></aside></div>
+      </div>
+      <p class="cap"><b>取消回原文同页</b>；开始后在同一页建立译文层，不另开阅读器。<span class="ret">循环：取消/开始 ×3 不产生第二个译文层。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>3</b><span>译文层 · 首屏/部分</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span>原文</span><span class="on">译文</span></span><span class="st">12/733</span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span><span class="c">DeepSeek-V4.1-Flash ▾</span><span class="mut">在译 2 批</span><span class="c">暂停</span></div>
+        <div class="body"><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI 框架问题</h4><div class="q"><b>问：比较面向对话与面向画布的 UI 范式。</b>对话式：线性消息流；画布/制品式：持久制品；直接编辑。</div><div class="src"><span class="mark">待译</span>Q: How do you design approval gates for agents?<br>Three-tier model: auto-approve safe actions…</div><div class="num">286</div></div></div><aside class="tree"><div class="th">节点</div><div class="r">▾ 文档根</div><div class="r child on">译文·中文 12/733</div><div class="r child dim">引用…</div></aside></div>
+      </div>
+      <p class="cap"><b>同页切换、原文先行</b>；未译段保留原文并标“待译”，已译段原位替换。<span class="ret">回退：原文层 → 同一页；再进译文 → 同段。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>4</b><span>翻译中 / 暂停</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span>原文</span><span class="on">译文</span></span><span class="st">185/733</span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span><span class="c">DeepSeek-V4.1-Flash ▾</span><span class="mut">上批 5s · 暂停中 · 在飞 1 批</span><span class="c">继续</span></div>
+        <div class="body"><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI 框架问题</h4><div class="q"><b>问：比较面向对话与面向画布的 UI 范式。</b>对话式：线性消息流；画布/制品式：持久制品。</div><div class="src"><span class="mark">待译</span>Q: How do you design approval gates for agents?<br>Three-tier model…</div><div class="num">286</div></div></div><aside class="tree"><div class="th">节点</div><div class="r">▾ 文档根</div><div class="r child on">译文·中文 185/733</div><div class="r child dim">引用…</div></aside></div>
+      </div>
+      <p class="cap"><b>暂停只停新批</b>；在飞批完成，按钮变“继续”，状态含“暂停中”。<span class="ret">循环：暂停↔继续 ×2，进度不回退、位置不跳。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>5</b><span>配额失败 / 重试</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span>原文</span><span on class="on">译文</span></span><span class="st">185/733 <span class="w">· 12失败</span></span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span><span class="c">DeepSeek-V4.1-Flash ▾</span><span class="mut">上批 0.3s · 暂停中</span><span class="c">继续</span><span class="c warn">12失败</span><span class="c">重试</span></div>
+        <div class="body"><div class="notice"><b>12 段失败</b>：模型配额已用尽，稍后重试 · 自动暂停</div><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI 框架问题</h4><div class="q"><b>问：比较面向对话与面向画布的 UI 范式。</b>对话式：线性消息流。</div><div class="src"><span class="mark">待译</span>Q: How do you design approval gates for agents?<br>Three-tier model…</div><div class="num">286</div></div></div><aside class="tree"><div class="th">节点</div><div class="r">▾ 文档根</div><div class="r child on">译文·中文 185/733</div><div class="r child dim">引用…</div></aside></div>
+      </div>
+      <p class="cap"><b>配额自动暂停</b>，原因可读、失败可重试；不静默继续刷失败。<span class="ret">回退：重试→恢复调度；未恢复配额不无限重试。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>6</b><span>模型切换 · 同一工具栏</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span>原文</span><span class="on">译文</span></span><span class="st">185/733</span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span><span class="c">GLM-5.3 ▾</span><span class="mut">下一批生效</span><span class="c">继续</span></div>
+        <div class="body"><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI 框架问题</h4><div class="q"><b>问：比较面向对话与面向画布的 UI 范式。</b>对话式：线性消息流；画布/制品式：持久制品。</div><div class="src"><span class="mark">待译</span>Q: How do you design approval gates for agents?<br>Three-tier model…</div><div class="num">286</div></div></div><aside class="tree"><div class="th">节点</div><div class="r">▾ 文档根</div><div class="r child on">译文·中文 185/733</div><div class="r child dim">引用…</div></aside></div>
+      </div>
+      <p class="cap"><b>节点身份不变</b>；模型只作当前层副信息，下一批生效，在飞批不换。<span class="ret">循环：模型 A→B→A，译文层与位置不变。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>7</b><span>划线引用 · 原文层</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span class="on">原文</span><span>译文</span></span><span class="st">译文 185/733</span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span></div>
+        <div class="body"><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI Framework Questions</h4><div class="q"><b>Q: Compare <span class="sel">chat-based</span> vs canvas-based UI paradigms.</b>Chat-based: linear message stream.</div><div class="num">286</div></div><div class="popup"><span class="tag">原文</span><div class="q">Q: Compare chat-based</div><div class="in">可选问题…</div><div class="acts"><span>取消</span><span class="primary">引用此段</span></div></div></div><aside class="tree"><div class="th">节点</div><div class="r on">▾ 文档根</div><div class="r child">引用子节点</div><div class="r child dim">译文·中文</div></aside></div>
+      </div>
+      <p class="cap"><b>原文引用挂文档根</b>；浮层带层标签，Esc/取消关闭，跨段有提示。<span class="ret">循环：取消/Esc/跨段 ×3，不建子会话、不挡返回。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>8</b><span>划线引用 · 译文层</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span>原文</span><span class="on">译文</span></span><span class="st">185/733</span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span><span class="c">DeepSeek-V4.1-Flash ▾</span><span class="mut">上批 5s · 暂停中</span><span class="c">继续</span></div>
+        <div class="body"><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI 框架问题</h4><div class="q"><b>问：比较<span class="sel">面向对话</span>与面向画布的 UI 范式。</b>对话式：线性消息流；画布/制品式：持久制品。</div><div class="num">286</div></div><div class="popup"><span class="tag">译文</span><div class="q">比较面向对话</div><div class="in">可选问题…</div><div class="acts"><span>取消</span><span class="primary">引用此段</span></div></div></div><aside class="tree"><div class="th">节点</div><div class="r">▾ 文档根</div><div class="r child on">译文·中文 185/733</div><div class="r child">引用子节点</div></aside></div>
+      </div>
+      <p class="cap"><b>译文引用挂译文层</b>；同一页、同一浮层规则；层标签区分来源。<span class="ret">循环：取消/Esc/跨段 ×3；两种引用不混层。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>9</b><span>位置往返 · 286 ↔ 286</span></div>
+      <div class="split">
+        <div class="frame"><div class="hd"><span class="tt">原文层</span><span class="more">⋯</span></div><div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">100%</span></div><div class="body"><div class="pw"><div class="page"><h4>29.29 Agentic UI Framework Questions</h4><div class="q"><b>Q: Compare chat-based …</b>Chat-based … Canvas/Artifact …</div><div class="num">286</div></div></div></div></div>
+        <div class="frame"><div class="hd"><span class="tt">译文层</span><span class="more">⋯</span></div><div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">100%</span></div><div class="body"><div class="pw"><div class="page"><h4>29.29 Agentic UI 框架问题</h4><div class="q"><b>问：比较面向对话与面向画布…</b>对话式：线性消息流；画布/制品式：持久制品。</div><div class="num">286</div></div></div></div></div>
+      </div>
+      <p class="cap"><b>语言层切换不换页</b>：P=Q=286；页宽、缩放、滚动位置共享，不重载 PDF、不开会话。<span class="ret">循环：原文↔译文 ×3，每次记录页码+锚点。</span></p>
+    </article>
+
+    <article class="panel">
+      <div class="step"><b>10</b><span>完成态 · 树身份</span></div>
+      <div class="frame">
+        <div class="hd"><span class="bk">←</span><span class="tt">Agentic AI漫游者指南.24937</span><span class="seg"><span>原文</span><span class="on">译文</span></span><span class="st green">已译 733/733</span><span class="more">⋯</span></div>
+        <div class="tb"><span class="c">‹ 286 / 733 ›</span><span class="c">− 100% +</span><span class="c blue">T</span><span class="c">DeepSeek-V4.1-Flash ▾</span></div>
+        <div class="body"><div class="pw"><div class="page"><h4>29.29&nbsp; Agentic UI 框架问题</h4><div class="q"><b>问：比较面向对话与面向画布的 UI 范式。</b>对话式：线性消息流；画布/制品式：持久制品；直接编辑；版本历史。</div><div class="q"><b>问：如何设计 Agent 的审批门？</b>自动批准安全动作；通知可恢复变更；阻断不可逆动作。</div><div class="num">286</div></div></div><aside class="tree"><div class="th">节点</div><div class="r">▾ 文档根</div><div class="r child on">译文·中文 733/733</div><div class="r child">引用子节点</div></aside></div>
+      </div>
+      <p class="cap"><b>一个译文层</b>：文档 → 译文·中文 → 引用；模型只在头部，引擎会话只留侧栏。<span class="ret">循环：完成态仍可切原文、换模型、引用；层身份不变。</span></p>
+    </article>
+  </main>
+
+  <section class="state">
+    <h3>State map</h3>
+    <span class="sc key">原文层</span><span class="sa">⇄ 语言层切换（同页）</span><span class="sc key">译文层</span><span class="sa">·</span>
+    <span class="sc">准备</span><span class="sa">→</span><span class="sc key">翻译中</span><span class="sa">⇄</span><span class="sc">暂停</span><span class="sa">→</span><span class="sc warn">失败/重试</span><span class="sa">→</span><span class="sc green">完成</span>
+    <span class="sa">·</span><span class="sc">模型 A→B</span><span class="sa">·</span><span class="sc">原文引用</span><span class="sa">/</span><span class="sc">译文引用</span><span class="sa">·</span><span class="sc">P = Q</span>
+  </section>
+
+  <section class="rules">
+    <div class="rule"><b>一个阅读面</b>同一页宽、页边距、页码、缩放；译文不是另一套连续流。</div>
+    <div class="rule"><b>一个工具栏</b>标题行 + 工具行 + 一个 ⋯；语言切换是唯一模式控制；T/页码/缩放有 aria/tooltip。</div>
+    <div class="rule"><b>一个译文层</b>文档+语言唯一；模型只在头部；引擎会话不进树；引用挂所在层。</div>
+    <div class="rule"><b>位置共享</b>P=Q；切换、树入口、返回都保留页码与锚点；不重载 PDF。</div>
+    <div class="rule"><b>状态跨层</b>进度、失败、自动暂停在两层可见；原因可读、重试有界。</div>
+    <div class="rule"><b>干净首屏</b>一个译文层、零测试残渣；全中文文案；“引用此段”而非 quote-fork。</div>
+  </section>
+
+  <div class="loops">
+    <span class="loop"><b>L1</b> 原文 ↔ 译文 ×3 · 286 不变</span>
+    <span class="loop"><b>L2</b> 暂停 ↔ 继续 ×2 · 在飞完成</span>
+    <span class="loop"><b>L3</b> 模型 A→B→A · 层身份不变</span>
+    <span class="loop"><b>L4</b> 引用取消/Esc/跨段 ×3</span>
+    <span class="loop"><b>L5</b> 重启/重开 · 索引采纳、原页可读</span>
+  </div>
+  <div class="foot"><span>每步断言：页码 + 可见正文 + 层标识 + 一个工具栏/一个译文层；不用布尔状态、测试绿或堆数字代替。</span><span>设计基线 · 非当前实现复刻</span></div>
+</body>
+</html>

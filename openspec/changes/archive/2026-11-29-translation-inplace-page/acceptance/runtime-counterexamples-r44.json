@@ -1,0 +1,11 @@
+{
+  "artifactSha256": "d79dbaad7861ba18eef749222b7da9e4de56a7393995c8b243c9d15bb6815c4a",
+  "smallSolid": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"three-by-three solid graphic\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "hollowSquare": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"small hollow square\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "smallTriangle": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"small solid right triangle\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "ordinaryGlyphControls": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"ordinary horizontal glyph stroke|grayscale antialiasing\" --reporter=verbose", "exit": 0},
+  "throwingCanvas": {"command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"throwing canvas context\" --reporter=verbose", "exit": 0, "placed": false},
+  "patchEndpointSelection": {"command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"patch endpoint stays\" --reporter=verbose", "exit": 0, "kind": "unit", "text": "译文"},
+  "fullbook": {"page286Blocks": 2, "page286Patches": 2, "page500Blocks": 7, "page500Patches": 27, "badPixelsInsidePatches": 0, "complexPagesWithPatches": 0},
+  "claims": "31 green claims; 31 mutation patches killed"
+}

@@ -1,0 +1,11 @@
+--- a/src/client/pdf/page-blocks.ts
++++ b/src/client/pdf/page-blocks.ts
+@@ -927,7 +927,7 @@
+     const previous = segments[index - 1]
+     const current = segments[index]
+     if (previous === undefined || current === undefined || current.start < previous.end) {
+-      return { segments: [], layout: 'fragmented' }
++      return { segments, layout: 'prose' }
+     }
+   }
+   return { segments, layout: 'prose' }

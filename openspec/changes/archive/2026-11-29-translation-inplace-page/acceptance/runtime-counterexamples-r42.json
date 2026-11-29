@@ -1,0 +1,12 @@
+{
+  "artifactSha256": "b68d6caa5c5b9f221416858696106d3ae0c29b7aa3c908a27636afc38fed7a31",
+  "round31Probe": {"command": "/Users/pengweiye/Documents/codes/dsh-better-quotes/node_modules/.bin/vitest run --config /tmp/bq-r31/vitest.config.ts r31-probe.spec.ts --reporter=dot", "exit": 0, "tests": 5},
+  "grayscaleCheckerboard": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"two-dimensional grayscale checkerboard\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "smallSolidTriangle": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"small solid triangle\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "shortHorizontalBar": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"detached short horizontal bar\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "smallRectangle": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"small near-square solid rectangle\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "unnamedFont": {"command": "node /tmp/bq-r31/font-probe-fixed.mjs", "exit": 0, "placed": false, "line": null, "mark": "待译"},
+  "indentedCallout": {"command": "npx vitest run tests/inplace-geometry.spec.ts -t \"sustained indented block|one-line first-line indent\" --reporter=verbose", "exit": 0, "segments": 3, "firstLineIndentSegments": 1},
+  "fullbook": {"page500Blocks": 8, "page500Patches": 30, "badPixelsInsidePatches": 0, "calloutLinesRetained": 3, "complexPagesWithPatches": 0},
+  "claims": "31 green claims; 31 mutation patches killed"
+}

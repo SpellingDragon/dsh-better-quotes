@@ -1,0 +1,83 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/pengweiye/Documents/codes/dsh-better-quotes[39m
+
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mcover: one patch per original line, and the translation set in those line boxes
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: words are poured into the line boxes, shrinking toward the floor only when they overflow
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: a short translation uses every source line
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: uneven source line widths still fill every source line
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin glyphs reserve enough width
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin glyphs stay inside the line box their face paints
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation never starts a line
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation finds a feasible break
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit render: each translation line keeps its original line box and type size
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit render: a translated line keeps its source font family
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: waiting, failed, blocked and unplaced units keep the original and carry a mark[32m 17[2mms[22m[39m
+[31m   → expected [ [ 'page-1-block-1', '' ], …(3) ] to deeply equal [ [ 'page-1-block-1', '待译' ], …(3) ][39m
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: a translation that cannot fill every line keeps the original[32m 7[2mms[22m[39m
+[31m   → expected '' to be '未译（放不下）' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: waiting, failed, blocked and unplaced units keep the original and carry a mark
+[31m[1mAssertionError[22m: expected [ [ 'page-1-block-1', '' ], …(3) ] to deeply equal [ [ 'page-1-block-1', '待译' ], …(3) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[2m      "page-1-block-1",[22m
+[32m-     "待译",[39m
+[31m+     "",[39m
+[2m    ],[22m
+[2m    [[22m
+[2m      "page-1-block-2",[22m
+[32m-     "翻译失败",[39m
+[31m+     "",[39m
+[2m    ],[22m
+[2m    [[22m
+[2m      "page-1-block-3",[22m
+[32m-     "未译（放不下）",[39m
+[31m+     "",[39m
+[2m    ],[22m
+[2m    [[22m
+[2m      "page-1-block-4",[22m
+[32m-     "待译",[39m
+[31m+     "",[39m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m723:8[22m[39m
+    [90m721|[39m     const waiting = [...ui.container.querySelectorAll<HTMLElement>('[d…
+    [90m722|[39m     expect(waiting.map(element => [element.getAttribute('data-bq-inpla…
+    [90m723|[39m       [33m.[39m[34mtoEqual[39m([
+    [90m   |[39m        [31m^[39m
+    [90m724|[39m         [[32m'page-1-block-1'[39m[33m,[39m interactionZh[[32m'translation.pendingMark'[39m]][33m,[39m
+    [90m725|[39m         [[32m'page-1-block-2'[39m[33m,[39m interactionZh[[32m'translation.failedMark'[39m]][33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: a translation that cannot fill every line keeps the original
+[31m[1mAssertionError[22m: expected '' to be '未译（放不下）' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 未译（放不下）[39m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m804:8[22m[39m
+    [90m802|[39m     expect(ui.container.querySelector('[data-bq-inplace-patch]')).toBe…
+    [90m803|[39m     expect(ui.container.querySelector('[data-bq-inplace-waiting]')?.ge…
+    [90m804|[39m       [33m.[39m[34mtoBe[39m(interactionZh[[32m'translation.blockedMark'[39m])
+    [90m   |[39m        [31m^[39m
+    [90m805|[39m     [34mexpect[39m(ui[33m.[39mcontainer[33m.[39mtextContent)[33m.[39m[34mtoBe[39m([32m''[39m)
+    [90m806|[39m   })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[33m10 skipped[39m[90m (12)[39m
+[2m   Start at [22m 02:34:32
+[2m   Duration [22m 388ms[2m (transform 75ms, setup 0ms, import 141ms, tests 25ms, environment 156ms)[22m
+

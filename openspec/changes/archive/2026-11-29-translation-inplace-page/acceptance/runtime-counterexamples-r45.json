@@ -1,0 +1,12 @@
+{
+  "artifactSha256": "3754d1d3d2e92d8e5f83e563fc4d8d4fb9e8e3be8c45a367ecb777aca4b6040d",
+  "twoByTwoGraphic": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"two-by-two colored graphic\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "hollowFrame": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"three-by-three hollow frame\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "shortBar": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"five-pixel colored bar\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "largeSmallGraphic": {"command": "npx vitest run tests/inplace-background.spec.ts -t \"nine-by-nine solid graphic\" --reporter=verbose", "exit": 0, "kind": "refuse"},
+  "throwingGetContext": {"command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"throwing canvas getContext\" --reporter=verbose", "exit": 0, "placed": false},
+  "sourceHitAreas": {"command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"uncovered source slices\" --reporter=verbose", "exit": 0, "chromeHits": ["译文", "BBBB", "CCCC", "DDDD"]},
+  "layoutRetry": {"command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"nearby shares find\" --reporter=verbose", "exit": 0, "fits": true},
+  "fullbook": {"page286Blocks": 2, "page286Patches": 2, "page500Blocks": 7, "page500Patches": 27, "badPixelsInsidePatches": 0, "complexPagesWithPatches": 0},
+  "claims": "31 green claims; 31 mutation patches killed"
+}

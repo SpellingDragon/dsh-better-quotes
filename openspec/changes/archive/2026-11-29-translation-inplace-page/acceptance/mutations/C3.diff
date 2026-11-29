@@ -1,0 +1,10 @@
+--- a/src/client/reading/InPlaceLayer.tsx
++++ b/src/client/reading/InPlaceLayer.tsx
+@@ -577,6 +577,7 @@
+       ? prepared.map((entry, index) => unitOverlay(entry, index, scale, t))
+       : projection.map((part, index) => {
+         if (part.kind === 'source') {
++          return null
+           return (sourceSlices.get(index) ?? []).map((slice, sliceIndex) => {
+             const holes = slice.holes ?? []
+             const clipPath = holes.length === 0 ? undefined : `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, ${holes.map(hole => (

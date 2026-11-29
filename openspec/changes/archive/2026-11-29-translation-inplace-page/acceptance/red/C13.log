@@ -1,0 +1,47 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/bq-f9/repo[39m
+
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplans one unit per paragraph inside each PDF page, offset by the joined projection
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: a PDF plans one unit per layout segment, each with its own source range
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: many small clean segments
+ [31m×[39m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: a page that does not segment cleanly keeps its whole-page blocks[32m 6[2mms[22m[39m
+[31m   → expected [ 'page-1-block-1', 'page-1-block-2' ] to deeply equal [ 'page-1-block-1' ][39m
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: a page's fallback blocks subtract its margins
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: an overlapping page falls back to one body unit
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: layout segments subtract interleaved margins
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: large-type word space stays prose
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: large-type word space after a middle run stays prose
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: a page that is not prose plans no units
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mcaps one PDF block at the unit limit and skips pages without text
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mflattens the catalog into header options keyed by the route a switch sends
+ [2m[90m↓[39m[22m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mmaps provider groups without changing their order or names
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/translation-model.spec.ts[2m > [22mtranslation units[2m > [22mplan: a page that does not segment cleanly keeps its whole-page blocks
+[31m[1mAssertionError[22m: expected [ 'page-1-block-1', 'page-1-block-2' ] to deeply equal [ 'page-1-block-1' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "page-1-block-1",[22m
+[31m+   "page-1-block-2",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/translation-model.spec.ts:[2m133:40[22m[39m
+    [90m131|[39m     }
+    [90m132|[39m     const units = await planPdfDocumentUnits([{ kind: 'text', pageNumb…
+    [90m133|[39m     [34mexpect[39m(units[33m.[39m[34mmap[39m(unit [33m=>[39m unit[33m.[39mid))[33m.[39m[34mtoEqual[39m([[32m'page-1-block-1'[39m])
+    [90m   |[39m                                        [31m^[39m
+    [90m134|[39m     // The page's printed head and folio are not in its unit: the fall…
+    [90m135|[39m     [34mexpect[39m(units[[34m0[39m][33m?.[39msourceText[33m.[39m[34mtrim[39m())[33m.[39m[34mtoBe[39m([32m'aabbcc'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m12 skipped[39m[90m (13)[39m
+[2m   Start at [22m 23:25:47
+[2m   Duration [22m 124ms[2m (transform 42ms, setup 0ms, import 54ms, tests 6ms, environment 0ms)[22m
+

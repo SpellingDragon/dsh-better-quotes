@@ -1,0 +1,20 @@
+--- a/src/client/pdf/page-blocks.ts
++++ b/src/client/pdf/page-blocks.ts
+@@ -139,7 +139,7 @@ const SHORT_CELL_PATTERN = /^[A-Z][a-z]{0,2}$/
+  * two pieces of text that a single poured paragraph would run together. A page holding such a row therefore
+  * keeps its pixels.
+  */
+-const COLUMN_MIN_LINES = 1
++const COLUMN_MIN_LINES = 3
+ const CODE_SHARE = 0.35
+ 
+ /** One layout segment of a page: the lines a translation unit is planned over. */
+@@ -467,7 +467,7 @@ function linesWithItems(items: readonly PlacedItem[], contiguousSource = false):
+ function secondCell(cell: readonly PlacedItem[], cellRight: number, run: PlacedItem, gutter: number): boolean {
+   const gap = run.left - cellRight
+   if (gap < COLUMN_CELL_GAP || gap >= gutter) return false
+-  return twoLongCells(cell[0], cellRight, run) || twoShortCells(cell, run)
++  return twoLongCells(cell[0], cellRight, run)
+ }
+ 
+ /**

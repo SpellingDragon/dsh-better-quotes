@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "src/client",
+    "src/lineage/types.ts",
+    "src/lineage/transport.ts",
+    "tests/*.spec.ts",
+    "tests/*.spec.tsx",
+    "tests/fixtures.client.ts",
+    "tests/lineage/metadata.spec.ts",
+    "tests/lineage/symptom-lineage.spec.ts"
+  ],
+  "exclude": ["tests/entry.host.spec.ts"]
+}

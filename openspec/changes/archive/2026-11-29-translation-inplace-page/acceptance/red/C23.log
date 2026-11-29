@@ -1,0 +1,85 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/bq-mut-r57[39m
+
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mblocks: places one unit of one line at the run it covers
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a two-line unit keeps one rectangle per line and unions them
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: interleaved source runs on one baseline keep separate line ranges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a font box covers the descenders, and neighbouring lines of one paragraph meet
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: line boxes that nearly touch keep both patches whole
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a bottom pad that reaches a neighbouring unit keeps both originals
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a unit that reached the page's printed matter keeps its original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a unit holding a line too narrow for a slot keeps its original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a truncated unit keeps its original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: far-apart lines of one unit take normal leading instead of the page-wide gap
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mgeometry: line boxes carry source ranges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: explicit line ends stay separate at small type sizes
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: cross-unit patch overlap keeps both originals
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22munit: a rejected narrow unit also makes its overlapping neighbour unsafe
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mgeometry: line boxes carry source ranges and reach past the glyph edges
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a code listing keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: two columns of text keep their original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: running heads sharing a baseline do not make the page a table
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table keeps its original pixels when its right column drifts
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table with a narrow gutter keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table with a narrow gutter keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table tighter than a gutter keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table tighter than a gutter keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single-row table of short cells keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table of short cells keeps its original pixels
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: short cells that touch are prose
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: short runs set in lowercase are prose
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in that touches the text after it is not a table
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in a fraction of a unit from its text is not a table
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in one unit from its text is a table row
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a lead-in two units from its text is a table row
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a two-by-two table plans no units
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: one code paragraph keeps the whole page original
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a single column of prose is placed
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mlayout: a prose line split at word spaces is not a table with cells
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a page splits into its layout paragraphs, each with its own range
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a sustained indented block splits from the body around it
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a one-line first-line indent stays in its paragraph
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a first-line indent does not hide a later sustained callout
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large heading inside the top margin band
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large numeric title inside the top margin band stays content
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large roman numeral title inside the top margin band stays content
+ [31m×[39m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a roman folio stays in the margin of a page with no body[32m 7[2mms[22m[39m
+[31m   → xii: expected [ 'Title Page', 'xii' ] to deeply equal [ 'Title Page' ][39m
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a page with no body keeps its title and drops only the folio
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a large numeric title of a page with no body stays content
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: small lowercase words of a page with no body are not titles
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mfallback: runs that do not reproduce the page text yield no blocks
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22mfallback: a unit outside every run has no block
+ [2m[90m↓[39m[22m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22moffsets: each page starts after the previous page and its one joining newline
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m50 skipped[39m[90m (51)[39m
+[2m   Start at [22m 22:10:40
+[2m   Duration [22m 140ms[2m (transform 51ms, setup 0ms, import 61ms, tests 8ms, environment 0ms)[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-geometry.spec.ts[2m > [22mparagraph geometry[2m > [22msegments: a roman folio stays in the margin of a page with no body
+[31m[1mAssertionError[22m: xii: expected [ 'Title Page', 'xii' ] to deeply equal [ 'Title Page' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "Title Page",[22m
+[31m+   "xii",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/inplace-geometry.spec.ts:[2m1027:93[22m[39m
+    [90m1025|[39m       [35mconst[39m text [33m=[39m [32m`Title Page\n[39m[36m${[39mfolio[36m}[39m[32m`[39m
+    [90m1026|[39m       const result = pageSegments({ text, items: titlePage, pageHeight…
+    [90m1027|[39m       expect(result.segments.map(segment => text.slice(segment.start, …
+    [90m   |[39m                                                                                             [31m^[39m
+    [90m1028|[39m       expect(pageMarginRanges({ text, items: titlePage, pageHeight: LE…
+    [90m1029|[39m         [33m.[39m[34mtoEqual[39m([{ start[33m:[39m [34m11[39m[33m,[39m end[33m:[39m [34m11[39m [33m+[39m folio[33m.[39mlength }])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

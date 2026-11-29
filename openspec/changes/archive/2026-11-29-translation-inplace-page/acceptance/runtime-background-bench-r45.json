@@ -1,0 +1,9 @@
+{
+  "artifactSha256": "3754d1d3d2e92d8e5f83e563fc4d8d4fb9e8e3be8c45a367ecb777aca4b6040d",
+  "node": "v20.20.0",
+  "pixels": 3628800,
+  "medianMs": 36.06929200000002,
+  "p95Ms": 36.29904099999999,
+  "maxMs": 36.705834,
+  "scope": "24 line classifications per round, quality=3, 400x42 raster; excludes PNG decode and getImageData"
+}

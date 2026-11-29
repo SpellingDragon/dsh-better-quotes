@@ -1,0 +1,248 @@
+{
+  "artifactSha256": "cec03193b719e2b5e1c05d78d6f235d26f9c8b3d601e241a8760f5ed3d2c5a1e",
+  "twelveByTwelveGraphic": {
+    "command": "npx vitest run tests/inplace-background.spec.ts -t \"twelve-by-twelve\" --reporter=verbose",
+    "exit": 0,
+    "kind": "refuse"
+  },
+  "grayscaleHollowRectangles": {
+    "command": "npx vitest run tests/inplace-background.spec.ts -t \"grayscale hollow rectangle\" --reporter=verbose",
+    "exit": 0,
+    "kind": "refuse"
+  },
+  "crossParagraphSpareSlots": {
+    "command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"spare slots move\" --reporter=verbose",
+    "exit": 0,
+    "fits": true
+  },
+  "unplacedAndPrefixSlices": {
+    "command": "npx vitest run tests/inplace-render.client.spec.tsx -t \"no unit is placed|source prefix stops\" --reporter=verbose",
+    "exit": 0,
+    "chromeHits": {
+      "noPlaced": {
+        "slices": [
+          {
+            "text": "AAAA",
+            "x": 1,
+            "y": 101,
+            "width": 200,
+            "height": 20,
+            "pointerEvents": "auto"
+          },
+          {
+            "text": "\n\n",
+            "x": 1,
+            "y": 121,
+            "width": 300,
+            "height": 80,
+            "pointerEvents": "none"
+          },
+          {
+            "text": "BBBB",
+            "x": 1,
+            "y": 201,
+            "width": 200,
+            "height": 20,
+            "pointerEvents": "auto"
+          }
+        ],
+        "firstUnitHit": {
+          "tag": "PRE",
+          "className": "bq-pdf-text-plain",
+          "text": "AAAA",
+          "slice": "AAAA",
+          "unit": null
+        },
+        "secondUnitHit": {
+          "tag": "PRE",
+          "className": "bq-pdf-text-plain",
+          "text": "BBBB",
+          "slice": "BBBB",
+          "unit": null
+        },
+        "lowerPageHit": {
+          "tag": "DIV",
+          "className": "",
+          "text": "AAAA\n\nBBBB",
+          "slice": null,
+          "unit": null
+        }
+      },
+      "prefixOverlap": {
+        "slices": [
+          {
+            "text": "HEAD\n",
+            "x": 1,
+            "y": 303,
+            "width": 300,
+            "height": 100,
+            "pointerEvents": "auto"
+          },
+          {
+            "text": "AAAA",
+            "x": 1,
+            "y": 403,
+            "width": 200,
+            "height": 20,
+            "pointerEvents": "auto"
+          },
+          {
+            "text": "\n",
+            "x": 1,
+            "y": 423,
+            "width": 300,
+            "height": 80,
+            "pointerEvents": "none"
+          }
+        ],
+        "bodyHit": {
+          "tag": "PRE",
+          "className": "bq-pdf-text-plain",
+          "text": "AAAA",
+          "slice": "AAAA",
+          "unit": null
+        }
+      },
+      "control": {
+        "slices": [
+          {
+            "text": "\n\n",
+            "x": 1,
+            "y": 685,
+            "width": 300,
+            "height": 73.328125,
+            "pointerEvents": "none"
+          },
+          {
+            "text": "BBBB",
+            "x": 1,
+            "y": 685,
+            "width": 300,
+            "height": 73.328125,
+            "pointerEvents": "auto"
+          },
+          {
+            "text": "\n\n",
+            "x": 1,
+            "y": 685,
+            "width": 300,
+            "height": 73.328125,
+            "pointerEvents": "none"
+          },
+          {
+            "text": "CCCC",
+            "x": 1,
+            "y": 758.328125,
+            "width": 300,
+            "height": 73.328125,
+            "pointerEvents": "auto"
+          },
+          {
+            "text": "\n\n",
+            "x": 1,
+            "y": 685,
+            "width": 300,
+            "height": 73.328125,
+            "pointerEvents": "none"
+          },
+          {
+            "text": "DDDD",
+            "x": 1,
+            "y": 831.65625,
+            "width": 300,
+            "height": 73.328125,
+            "pointerEvents": "auto"
+          }
+        ],
+        "translationHit": {
+          "tag": "SPAN",
+          "className": "bq-inplace-line",
+          "text": "译",
+          "slice": null,
+          "unit": "u1"
+        },
+        "translationLineHit": {
+          "tag": "SPAN",
+          "className": "bq-inplace-line",
+          "text": "译",
+          "slice": null,
+          "unit": "u1"
+        },
+        "bHit": {
+          "tag": "PRE",
+          "className": "bq-pdf-text-plain",
+          "text": "BBBB",
+          "slice": "BBBB",
+          "unit": null
+        },
+        "cHit": {
+          "tag": "PRE",
+          "className": "bq-pdf-text-plain",
+          "text": "CCCC",
+          "slice": "CCCC",
+          "unit": null
+        },
+        "dHit": {
+          "tag": "PRE",
+          "className": "bq-pdf-text-plain",
+          "text": "DDDD",
+          "slice": "DDDD",
+          "unit": null
+        }
+      }
+    }
+  },
+  "throwingRaster": {
+    "command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"throwing raster\" --reporter=verbose",
+    "exit": 0,
+    "unhandledRejections": 0
+  },
+  "fullbook": {
+    "page286Blocks": 2,
+    "page286Patches": 2,
+    "page500Blocks": 7,
+    "page500Patches": 27,
+    "badPixelsInsidePatches": 0,
+    "complexPagesWithPatches": 0
+  },
+  "claims": "31 green claims; 31 mutation patches killed",
+  "desktopInteraction": {
+    "translatedHit": {
+      "found": true,
+      "tag": "SPAN",
+      "className": "bq-inplace-line",
+      "text": "阅读札记",
+      "unit": "page-1-block-1",
+      "sourceSlice": null
+    },
+    "patchHit": {
+      "found": true,
+      "tag": "SPAN",
+      "className": "bq-inplace-line",
+      "text": "阅读札记",
+      "unit": "page-1-block-1",
+      "sourceSlice": null
+    },
+    "translatedSelection": {
+      "found": true,
+      "text": "阅读札记",
+      "popup": {
+        "layer": "译文",
+        "buttons": [
+          "取消",
+          "引用此段"
+        ],
+        "inViewport": true
+      },
+      "closed": true
+    },
+    "sourceSelector": null,
+    "sourceHit": {
+      "found": false
+    },
+    "sourceSelection": {
+      "found": false
+    }
+  },
+  "desktopInteractionNote": "当前两页小样没有未覆盖 source slice；未覆盖命中由同一构建源码的独立 Chrome 探针覆盖。桌面译文与补丁均命中同一译文 unit，译文引用浮层在视口内且 Esc 关闭。"
+}

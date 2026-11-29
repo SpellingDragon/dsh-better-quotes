@@ -1,0 +1,14 @@
+--- a/src/client/pdf/PdfPages.tsx
++++ b/src/client/pdf/PdfPages.tsx
+@@ -401,10 +401,9 @@
+ 
+   const text = page.kind === 'text' ? page.text : ''
+   const layerIdentity = useMemo(() => ({
+-    pdfDocument,
+     pageNumber: page.pageNumber,
+     text,
+-  }), [pdfDocument, page.pageNumber, text])
++  }), [page.pageNumber, text])
+   const staged = useRef<{
+     readonly identity: typeof layerIdentity
+     readonly nodes: readonly Node[]

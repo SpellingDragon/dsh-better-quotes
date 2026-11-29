@@ -1,0 +1,273 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/private/tmp/bq-anchor-fix/repo[39m
+
+ [32m✓[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin and unnamed glyphs refuse a page without measurable canvas[32m 3[2mms[22m[39m
+ [32m✓[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin and unnamed glyphs refuse a throwing canvas context[32m 2[2mms[22m[39m
+ [32m✓[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin and unnamed glyphs refuse a throwing canvas getContext[32m 1[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mcover: one patch per original line, and the translation set in those line boxes
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mcover: a lone classified rectangle paints no rim outside its edges
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mcover: a seam joins same-color rows that meet within the tolerance, over their shared span
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: translated blocks stay above later source slices
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a patch endpoint stays in the translated unit selection
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: uncovered source slices get disjoint hit areas
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: spare slots move to a later paragraph when the first cannot spread[32m 8[2mms[22m[39m
+[31m   → expected { slots: [ undefined, …(3) ], …(1) } to deeply equal { fits: true, …(1) }[39m
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: an invisible-only share retries a visible distribution[32m 1[2mms[22m[39m
+[31m   → expected { slots: [ undefined, …(2) ], …(1) } to deeply equal { fits: true, …(1) }[39m
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: source slices keep their own boxes when no unit is placed
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a cross-band unit uses each line box instead of its union
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: an ununitized source line uses its own geometry in an inverted layout
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a later overlapping source slice stays selectable
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a partial overlap clips the earlier hit area without hiding its text
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a source prefix stops at the following unit box
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: overlap-rejected source slices split their shared gap
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mpointer: a repeated tail starts after the covered unit range
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: nearby shares find a legal closing-mark break[32m 1[2mms[22m[39m
+[31m   → expected { slots: [ undefined, …(3) ], …(1) } to deeply equal { fits: true, …(1) }[39m
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: words are poured into the line boxes, shrinking toward the floor only when they overflow[32m 1[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: a short translation uses every source line[32m 0[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: uneven source line widths still fill every source line[32m 0[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [32m✓[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin and unnamed glyphs reserve enough width[32m 20[2mms[22m[39m
+ [32m✓[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: horizontal ink overhang keeps the original[32m 0[2mms[22m[39m
+ [32m✓[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: wide Latin glyphs stay inside the line box their face paints[32m 6[2mms[22m[39m
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation never starts a line[32m 1[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [31m×[39m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation finds a feasible break[32m 0[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit render: each translation line keeps its original line box and type size
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit render: a translated line keeps its source font family
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: overlap-rejected ready units carry blocked marks
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: waiting, failed, blocked and unplaced units keep the original and carry a mark
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: a translation that cannot fill every line keeps the original
+ [2m[90m↓[39m[22m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mstates: a whitespace-only slot keeps the original unit
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[2m | [22m[33m20 skipped[39m[90m (34)[39m
+[2m   Start at [22m 01:24:11
+[2m   Duration [22m 591ms[2m (transform 130ms, setup 0ms, import 227ms, tests 47ms, environment 229ms)[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: spare slots move to a later paragraph when the first cannot spread
+[31m[1mAssertionError[22m: expected { slots: [ undefined, …(3) ], …(1) } to deeply equal { fits: true, …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "fits": true,[39m
+[31m+   "fits": false,[39m
+[2m    "slots": [[22m
+[32m-     {[39m
+[32m-       "size": 10,[39m
+[32m-       "text": "中，。",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "size": 10,[39m
+[32m-       "text": "甲",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "size": 10,[39m
+[32m-       "text": "乙",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "size": 10,[39m
+[32m-       "text": "丙",[39m
+[32m-     },[39m
+[31m+     undefined,[39m
+[31m+     undefined,[39m
+[31m+     undefined,[39m
+[31m+     undefined,[39m
+[2m    ],[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m437:106[22m[39m
+    [90m435|[39m
+    [90m436|[39m   it('fit: spare slots move to a later paragraph when the first cannot…
+    [90m437|[39m     expect(layoutInSlots(Array.from({ length: 4 }, () => ({ width: 100…
+    [90m   |[39m                                                                                                          [31m^[39m
+    [90m438|[39m       fits[33m:[39m [35mtrue[39m[33m,[39m
+    [90m439|[39m       slots[33m:[39m [
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: an invisible-only share retries a visible distribution
+[31m[1mAssertionError[22m: expected { slots: [ undefined, …(2) ], …(1) } to deeply equal { fits: true, …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "fits": true,[39m
+[31m+   "fits": false,[39m
+[2m    "slots": [[22m
+[32m-     {[39m
+[32m-       "size": 1,[39m
+[32m-       "text": "​A",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "size": 1,[39m
+[32m-       "text": "B",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "size": 1,[39m
+[32m-       "text": "CD",[39m
+[32m-     },[39m
+[31m+     undefined,[39m
+[31m+     undefined,[39m
+[31m+     undefined,[39m
+[2m    ],[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m453:23[22m[39m
+    [90m451|[39m       { width[33m:[39m [34m4[39m[33m,[39m fontSize[33m:[39m [34m1[39m }[33m,[39m
+    [90m452|[39m       { width[33m:[39m [34m4[39m[33m,[39m fontSize[33m:[39m [34m1[39m }[33m,[39m
+    [90m453|[39m     ][33m,[39m [32m'\u200BABCD'[39m))[33m.[39m[34mtoEqual[39m({
+    [90m   |[39m                       [31m^[39m
+    [90m454|[39m       fits[33m:[39m [35mtrue[39m[33m,[39m
+    [90m455|[39m       slots[33m:[39m [
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: nearby shares find a legal closing-mark break
+[31m[1mAssertionError[22m: expected { slots: [ undefined, …(3) ], …(1) } to deeply equal { fits: true, …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "fits": true,[39m
+[31m+   "fits": false,[39m
+[2m    "slots": [[22m
+[32m-     {[39m
+[32m-       "size": 8.5,[39m
+[32m-       "text": "文A，",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "size": 8.5,[39m
+[32m-       "text": "中",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "size": 8.5,[39m
+[32m-       "text": "A，",[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "size": 8.5,[39m
+[32m-       "text": "文",[39m
+[32m-     },[39m
+[31m+     undefined,[39m
+[31m+     undefined,[39m
+[31m+     undefined,[39m
+[31m+     undefined,[39m
+[2m    ],[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m674:20[22m[39m
+    [90m672|[39m       { width[33m:[39m [34m40[39m[33m,[39m fontSize[33m:[39m [34m10[39m }[33m,[39m
+    [90m673|[39m       { width[33m:[39m [34m19[39m[33m,[39m fontSize[33m:[39m [34m10[39m }[33m,[39m
+    [90m674|[39m     ][33m,[39m [32m'文A，中A，文'[39m))[33m.[39m[34mtoEqual[39m({
+    [90m   |[39m                    [31m^[39m
+    [90m675|[39m       fits[33m:[39m [35mtrue[39m[33m,[39m
+    [90m676|[39m       slots[33m:[39m [
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: words are poured into the line boxes, shrinking toward the floor only when they overflow
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m688:24[22m[39m
+    [90m686|[39m     [90m// Two boxes share the words at the original size.[39m
+    [90m687|[39m     [35mconst[39m roomy [33m=[39m [34mlayoutInSlots[39m([33mSLOTS[39m[33m,[39m [32m'第一段'[39m)
+    [90m688|[39m     [34mexpect[39m(roomy[33m.[39mfits)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   |[39m                        [31m^[39m
+    [90m689|[39m     [34mexpect[39m(roomy[33m.[39mslots[33m.[39m[34mmap[39m(slot [33m=>[39m slot[33m?.[39mtext))[33m.[39m[34mtoEqual[39m([[32m'第一'[39m[33m,[39m [32m'段'[39m])
+    [90m690|[39m     [34mexpect[39m(roomy[33m.[39mslots[33m.[39m[34mmap[39m(slot [33m=>[39m slot[33m?.[39msize))[33m.[39m[34mtoEqual[39m([[34m8[39m[33m,[39m [34m8[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: a short translation uses every source line
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m738:24[22m[39m
+    [90m736|[39m     ]
+    [90m737|[39m     [35mconst[39m short [33m=[39m [34mlayoutInSlots[39m(lines[33m,[39m [32m'这一段的译文很短。'[39m)
+    [90m738|[39m     [34mexpect[39m(short[33m.[39mfits)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   |[39m                        [31m^[39m
+    [90m739|[39m     // Every box carries a share of the words: the paragraph's tail is…
+    [90m740|[39m     expect(short.slots.map(slot => slot?.text)).toEqual(['这一段', '的译文',…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: uneven source line widths still fill every source line
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m780:23[22m[39m
+    [90m778|[39m     [34mexpect[39m([[33m...[39mtranslation][33m.[39mlength)[33m.[39m[34mtoBe[39m([34m57[39m)
+    [90m779|[39m     [35mconst[39m laid [33m=[39m [34mlayoutInSlots[39m(lines[33m,[39m translation)
+    [90m780|[39m     [34mexpect[39m(laid[33m.[39mfits)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   |[39m                       [31m^[39m
+    [90m781|[39m     [34mexpect[39m(laid[33m.[39mslots)[33m.[39m[34mtoHaveLength[39m([34m3[39m)
+    [90m782|[39m     [35mconst[39m drawn [33m=[39m laid[33m.[39mslots[33m.[39m[34mmap[39m(slot [33m=>[39m slot[33m?.[39mtext [33m??[39m [32m''[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation never starts a line
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m1046:25[22m[39m
+    [90m1044|[39m     ]
+    [90m1045|[39m     [35mconst[39m spread [33m=[39m [34mlayoutInSlots[39m(spaced[33m,[39m [32m'中文译，文，继续'[39m)
+    [90m1046|[39m     [34mexpect[39m(spread[33m.[39mfits)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   |[39m                         [31m^[39m
+    [90m1047|[39m     expect(spread.slots.map(slot => slot?.text)).toEqual(['中文', '译，文，'…
+    [90m1048|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/inplace-render.client.spec.tsx[2m > [22min-place render[2m > [22mfit: closing punctuation finds a feasible break
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/inplace-render.client.spec.tsx:[2m1072:23[22m[39m
+    [90m1070|[39m     ]
+    [90m1071|[39m     [35mconst[39m laid [33m=[39m [34mlayoutInSlots[39m(lines[33m,[39m [32m'中中中，'[39m)
+    [90m1072|[39m     [34mexpect[39m(laid[33m.[39mfits)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   |[39m                       [31m^[39m
+    [90m1073|[39m     expect(laid.slots.map(slot => slot?.text)).toEqual(['中', '中', '中，'…
+    [90m1074|[39m     // Nothing is dropped, no line opens on a closing mark, and no lin…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
