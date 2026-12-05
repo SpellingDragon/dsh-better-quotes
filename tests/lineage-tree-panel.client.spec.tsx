@@ -16,7 +16,7 @@ function node(fields: {
   readonly id: string
   readonly title: string
   readonly depth: number
-  readonly kind?: 'document' | 'session' | 'translation'
+  readonly kind?: 'document' | 'session'
   readonly quote?: string
   readonly current?: boolean
   readonly stale?: boolean
@@ -41,7 +41,6 @@ function node(fields: {
     discussable: fields.discussable ?? false,
     hasChildren: fields.hasChildren ?? false,
     defaultCollapsed: fields.defaultCollapsed ?? false,
-    translationBadge: undefined,
   }
 }
 
@@ -297,19 +296,6 @@ describe('LineagePanel', () => {
       />,
     )
   }
-
-  it('treats a translation as the top of its own tree instead of an unavailable parent', () => {
-    // A translated variant hangs under the document root and has no lineage parent of its own: the header's
-    // return-to-original control is the way back, so the panel offers no back control and says nothing
-    // about a parent being unavailable.
-    const ui = mountPanel([
-      node({ id: '/docs/guide.md', title: 'Guide', depth: 0, kind: 'document', hasChildren: true }),
-      node({ id: 'tr-x', title: '译文 · 中文', depth: 1, kind: 'translation', current: true }),
-    ])
-
-    expect(ui.queryByRole('button', { name: interactionZh['lineage.back'] })).toBeNull()
-    expect(ui.queryByText(interactionZh['lineage.backUnavailable'])).toBeNull()
-  })
 
   it('still says why a chainless session has no parent to go back to', () => {
     const ui = mountPanel([node({ id: 'session-1', title: 'Session', depth: 0, current: true })])

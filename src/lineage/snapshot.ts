@@ -62,7 +62,6 @@ function documentEdge(edge: LineageEdge): LineageDocumentTree['edges'][number] {
     to: edge.childSessionId,
     quote: edge.quote,
     anchor: { ...edge.anchor },
-    ...(edge.translation === undefined ? {} : { translation: { ...edge.translation } }),
     ...(edge.stale === undefined ? {} : { stale: edge.stale }),
   }
 }

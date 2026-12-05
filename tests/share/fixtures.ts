@@ -193,6 +193,13 @@ export interface ExportHostStub {
 export interface ExportHostOptions {
   /** Sessions whose stored log is absent, as a deleted or never-persisted session is. */
   readonly missingSessions?: readonly string[]
+  /**
+   * Sessions whose open throws a not-found error from another module graph.
+   *
+   * The Host and this package can each hold a copy of the persistence package, so a thrown not-found is not
+   * an instance of the class this side imports; the export must read the error's name instead.
+   */
+  readonly foreignMissingSessions?: readonly string[]
   /** Sessions whose stored log is present but fails to read. */
   readonly corruptSessions?: readonly string[]
   /** Document paths the filesystem reports as absent. */
@@ -232,6 +239,9 @@ export function createExportHost(options: ExportHostOptions = {}): ExportHostStu
       recordings.opens.push({ id, access })
       if (options.missingSessions?.includes(id) === true) {
         throw new SessionPersistenceNotFoundError(SessionId(id))
+      }
+      if (options.foreignMissingSessions?.includes(id) === true) {
+        throw Object.assign(new Error(`session "${id}" not found`), { name: 'SessionPersistenceNotFoundError' })
       }
       if (options.corruptSessions?.includes(id) === true) throw new Error(`corrupt log for ${id}`)
       const log = logs.get(id)

@@ -1,5 +1,7 @@
 # refine-lineage-ux 编排文档
 
+> 勘误（2026-12-05）：本台账中翻译/译文节点（W5 等）相关内容已随翻译功能整体移除，仅作历史记录。
+
 ## 一、结论：抵达 DoD 的唯一路径 + 当前最大风险/瓶颈（各一句）
 
 唯一路径：W0 先写四条症状/入口测试并记录红 → W1 三个新文件叶并行（树模型+组件、单行头部、脑图画布）→ W2 编排者单写共享装配面（ReadingView/DiscussionPane/LineagePanel/interaction/index/locale/styles/fixture）并完成 fork 分流 → W3 全量门禁 + 真机四场景 + 独立只读审问 + DoD。

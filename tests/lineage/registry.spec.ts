@@ -292,37 +292,6 @@ describe('lineage registry', () => {
     expect(registry.parentOf('session-2')?.parentNode.id).toBe('session-1')
   })
 
-  it('rebuild carries a translation marker from the logged message onto the edge', async () => {
-    const stub = createHostStub()
-    const translation = { translationId: 'tr-abcd1234', unitId: 'block-1', unitTextHash: 'body-hash' }
-    stub.persistSession('session-1', [loggedForkEvent(
-      metadataOf('session-1', {
-        source: { kind: 'session', sessionId: 'engine-1', messageId: 'message-3', seq: 3 },
-        anchor: { messageId: 'message-3', seq: 3, exact: '第一段', offsetHint: 1 },
-        quote: '第一段',
-        translation,
-      }),
-      Date.parse('2026-02-01T00:00:00.000Z'),
-    )])
-
-    const registry = await openLineageRegistry(stub.services)
-    await registry.rebuild()
-
-    // The marker is edge state: the tree re-hangs the quote under its translation from it, and the quoted
-    // text, the anchor, and the parent chain stay exactly as the message logged them.
-    expect(registry.parentOf('session-1')).toMatchObject({
-      childSessionId: 'session-1',
-      quote: '第一段',
-      translation,
-      parentNode: { kind: 'document', id: ROOT },
-    })
-
-    // A reopened domain reads the record back through the table's schema, marker included.
-    await stub.dispose()
-    const reopened = await openLineageRegistry(stub.services)
-    expect(reopened.parentOf('session-1')?.translation).toEqual(translation)
-  })
-
   it('rebuild ignores sessions without lineage envelope', async () => {
     const stub = createHostStub()
     stub.persistSession('session-plain', [{

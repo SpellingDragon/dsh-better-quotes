@@ -115,11 +115,6 @@ const sessionAnchorSchema = z.object({
 })
 const nodeIdSchema = z.custom<NodeId>(value => typeof value === 'string', 'a node id is a string')
 const rootDocumentIdSchema = z.custom<RootDocumentId>(value => typeof value === 'string', 'a root document id is a string')
-const translationQuoteSchema = z.object({
-  translationId: z.string(),
-  unitId: z.string(),
-  unitTextHash: z.string(),
-})
 const nodeSchema = z.object({
   id: nodeIdSchema,
   kind: z.enum(['document', 'session']),
@@ -132,7 +127,6 @@ const edgeSchema = z.object({
   parentNode: z.object({ kind: z.enum(['document', 'session']), id: nodeIdSchema }),
   quote: z.string(),
   anchor: z.union([documentAnchorSchema, sessionAnchorSchema]),
-  translation: translationQuoteSchema.optional(),
   stale: z.boolean().optional(),
   createdAt: z.string(),
 })

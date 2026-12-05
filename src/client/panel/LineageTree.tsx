@@ -147,9 +147,7 @@ function LineageTreeRow({
   }
   const openTitle = node.kind === 'document'
     ? (currentDocument ? t('lineage.currentDocument') : t('lineage.openDocument'))
-    : node.kind === 'translation'
-      ? (node.current ? t('lineage.currentDocument') : t('translation.openNode'))
-      : (node.openable ? t('lineage.jump') : t('lineage.tombstone'))
+    : (node.openable ? t('lineage.jump') : t('lineage.tombstone'))
   // The disclosure slot exists on every row, so a leaf's title aligns under its parent's title instead
   // of sitting to the left of it. The disclosure names its own node, distinct from the header's 展开.
   return (
@@ -189,9 +187,6 @@ function LineageTreeRow({
         </button>
         {node.current && <span className="bq-lineage-hint">{t('lineage.current')}</span>}
         {node.kind === 'document' && <span className="bq-lineage-hint">{t('lineage.documentRoot')}</span>}
-        {node.kind === 'translation' && node.translationBadge !== undefined && (
-          <span className="bq-lineage-hint bq-lineage-progress">{node.translationBadge}</span>
-        )}
         {node.tombstone && <span className="bq-lineage-hint">{t('lineage.tombstone')}</span>}
         {node.stale && !staleControl && <span className="bq-lineage-hint">{t('lineage.stale')}</span>}
       </span>

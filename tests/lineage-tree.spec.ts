@@ -1,8 +1,8 @@
 /** Lineage tree model: the chain to the current node, the current subtree, and what each row allows. */
 import { describe, expect, it } from 'vitest'
 import { bridgeView } from '../src/client/lineage-bridge.ts'
-import { lineageTree, type LineageTreeNode, type LineageTreeResult, type TranslationTreeEntry } from '../src/client/panel/lineage-tree.ts'
-import { RootDocumentId, type LineageBridge, type TranslationQuote } from '../src/lineage/types.ts'
+import { lineageTree, type LineageTreeNode, type LineageTreeResult } from '../src/client/panel/lineage-tree.ts'
+import { RootDocumentId, type LineageBridge } from '../src/lineage/types.ts'
 
 const ROOT_PATH = '/docs/guide.md'
 const ROOT = RootDocumentId(ROOT_PATH)
@@ -15,7 +15,6 @@ interface EdgeInput {
   readonly title?: string
   readonly tombstone?: boolean
   readonly stale?: boolean
-  readonly translation?: TranslationQuote
 }
 
 /** One bridge over one document root whose edges keep the order given: the Host write order. */
@@ -41,7 +40,6 @@ function bridgeOf(edges: readonly EdgeInput[]): LineageBridge {
         to: edge.to,
         quote: edge.quote,
         anchor: { exact: edge.quote, prefix: '', suffix: '', offsetHint: edge.offsetHint },
-        ...(edge.translation === undefined ? {} : { translation: edge.translation }),
         ...(edge.stale === undefined ? {} : { stale: edge.stale }),
       })),
     }],
@@ -225,181 +223,4 @@ describe('lineage tree', () => {
     expect(quiet.nodes.every(node => !node.discussable)).toBe(true)
   })
 
-  it('hangs a translated fragment quote under its translation row', () => {
-    const translation: TranslationTreeEntry = {
-      translationId: 'tr-abcd1234',
-      language: 'zh',
-      title: '译文 · 中文',
-      state: 'complete',
-      ready: 2,
-      total: 2,
-      unitHashes: { 'block-1': 'body-hash' },
-    }
-    const reads = bridgeView(bridgeOf([
-      { from: ROOT_PATH, to: 'plain-child', quote: 'document fragment', offsetHint: 5, title: 'Plain' },
-      {
-        from: ROOT_PATH,
-        to: 'translated-child',
-        quote: '第一段',
-        offsetHint: 1,
-        title: 'Translated',
-        translation: { translationId: 'tr-abcd1234', unitId: 'block-1', unitTextHash: 'body-hash' },
-      },
-      { from: 'translated-child', to: 'nested-child', quote: '追问片段', offsetHint: 2, title: 'Nested' },
-    ]))
-
-    const tree = lineageTree({
-      rootDocumentId: ROOT,
-      currentNodeId: 'tr-abcd1234',
-      context: 'document',
-      reads,
-      translations: [translation],
-    })
-
-    // The quote of a translated unit is a child of the translation, not of the document: the document's own
-    // children stay beside the translation row, and the quote keeps its own descendants beneath it.
-    expect(ids(tree.nodes)).toEqual([
-      ROOT_PATH, 'tr-abcd1234', 'translated-child', 'nested-child', 'plain-child',
-    ])
-    expect(tree.nodes.map(node => node.depth)).toEqual([0, 1, 2, 3, 1])
-    const translated = tree.nodes.find(node => String(node.id) === 'translated-child')
-    expect(translated).toMatchObject({
-      kind: 'session',
-      quote: '第一段',
-      depth: 2,
-      stale: false,
-      openable: true,
-      // The translation is what the surface shows, so its own quotes are the ones this panel can locate.
-      locatable: true,
-    })
-    // The translation row itself still offers neither locating nor discussing: it is a view, not a fragment.
-    const row = tree.nodes.find(node => String(node.id) === 'tr-abcd1234')
-    expect(row).toMatchObject({ kind: 'translation', locatable: false, discussable: false, hasChildren: true })
-  })
-
-  it('marks a translated quote stale when its unit body moved', () => {
-    const quote = { translationId: 'tr-abcd1234', unitId: 'block-1', unitTextHash: 'body-hash' }
-    const reads = bridgeView(bridgeOf([
-      { from: ROOT_PATH, to: 'moved', quote: '旧译文', offsetHint: 1, translation: quote },
-      { from: ROOT_PATH, to: 'gone', quote: '未收录的段', offsetHint: 2, translation: { ...quote, unitId: 'block-9' } },
-    ]))
-    const translation: TranslationTreeEntry = {
-      translationId: 'tr-abcd1234',
-      language: 'zh',
-      title: '译文 · 中文',
-      state: 'complete',
-      ready: 1,
-      total: 2,
-      // The catalog translated block-1 again: the quoted body is no longer the one the reader selected.
-      unitHashes: { 'block-1': 'new-body-hash' },
-    }
-
-    const tree = lineageTree({
-      rootDocumentId: ROOT,
-      currentNodeId: 'tr-abcd1234',
-      context: 'document',
-      reads,
-      translations: [translation],
-    })
-    const row = (id: string): LineageTreeNode => {
-      const found = tree.nodes.find(node => String(node.id) === id)
-      if (found === undefined) throw new Error(`no listed row for ${id}`)
-      return found
-    }
-
-    // The relation and the quoted text survive; only the position is unknown, so locating is refused.
-    expect(row('moved')).toMatchObject({ stale: true, locatable: false, openable: true, quote: '旧译文' })
-    // A unit the catalog does not list says nothing about the quote: silence is not a mismatch.
-    expect(row('gone')).toMatchObject({ stale: false, locatable: true })
-
-    // Without the catalog's hashes at all, no quote is claimed stale either.
-    const unhashed = lineageTree({
-      rootDocumentId: ROOT,
-      currentNodeId: 'tr-abcd1234',
-      context: 'document',
-      reads,
-      translations: [{ ...translation, unitHashes: undefined }],
-    })
-    expect(unhashed.nodes.filter(node => node.kind === 'session').every(node => !node.stale)).toBe(true)
-  })
-
-  it('lists one translation layer per document and language', () => {
-    // A catalog can list a language twice: a document re-read under a new content hash leaves its earlier
-    // translation node behind. One document and language is one layer, so the tree lists the one the
-    // surface shows — a second node of the same language would be a second identity for one layer.
-    const shown: TranslationTreeEntry = {
-      translationId: 'tr-shown',
-      language: 'zh',
-      title: '译文 · 中文',
-      state: 'translating',
-      ready: 1,
-      total: 2,
-    }
-    const superseded: TranslationTreeEntry = { ...shown, translationId: 'tr-superseded', state: 'complete', ready: 2 }
-    const english: TranslationTreeEntry = { ...shown, translationId: 'tr-en', language: 'en', title: '译文 · English' }
-    const reads = bridgeView(bridgeOf([]))
-
-    // The translation the surface shows is the layer listed, whatever order the catalog holds it in.
-    const open = lineageTree({
-      rootDocumentId: ROOT,
-      currentNodeId: 'tr-shown',
-      context: 'document',
-      reads,
-      translations: [superseded, shown, english],
-      documentTitle: 'Guide',
-    })
-    expect(ids(open.nodes)).toEqual([ROOT_PATH, 'tr-shown', 'tr-en'])
-    // A second language is a layer of its own, not a duplicate: only the same language collapses.
-    expect(titles(open.nodes)).toEqual(['Guide', '译文 · 中文', '译文 · English'])
-    // The row title is the layer's own name: no model, no translation id, no document path.
-    expect(titles(open.nodes).some(title => /glm|model|tr-|docs/i.test(title))).toBe(false)
-
-    // On the original layer the tree lists the catalog's first entry, which is the layer the switch opens.
-    const original = lineageTree({
-      rootDocumentId: ROOT,
-      currentNodeId: ROOT_PATH,
-      context: 'document',
-      reads,
-      translations: [superseded, shown, english],
-      documentTitle: 'Guide',
-    })
-    expect(ids(original.nodes)).toEqual([ROOT_PATH, 'tr-superseded', 'tr-en'])
-  })
-
-  it('hangs an original quotation under the document root and a translated one under its layer', () => {
-    const translation: TranslationTreeEntry = {
-      translationId: 'tr-zh',
-      language: 'zh',
-      title: '译文 · 中文',
-      state: 'complete',
-      ready: 1,
-      total: 1,
-      unitHashes: { 'block-1': 'body-hash' },
-    }
-    const reads = bridgeView(bridgeOf([
-      { from: ROOT_PATH, to: 'original-child', quote: '原文片段', offsetHint: 3, title: 'Original quote' },
-      {
-        from: ROOT_PATH,
-        to: 'translated-child',
-        quote: '译文片段',
-        offsetHint: 1,
-        title: 'Translated quote',
-        translation: { translationId: 'tr-zh', unitId: 'block-1', unitTextHash: 'body-hash' },
-      },
-    ]))
-
-    const tree = lineageTree({
-      rootDocumentId: ROOT,
-      currentNodeId: ROOT_PATH,
-      context: 'document',
-      reads,
-      translations: [translation],
-      documentTitle: 'Guide',
-    })
-
-    // The original quotation is a child of the document root (depth 1); the translated one is a child of
-    // the layer it was quoted from (depth 2), never of the document beside it.
-    expect(ids(tree.nodes)).toEqual([ROOT_PATH, 'tr-zh', 'translated-child', 'original-child'])
-    expect(tree.nodes.map(node => node.depth)).toEqual([0, 1, 2, 1])
-  })
 })

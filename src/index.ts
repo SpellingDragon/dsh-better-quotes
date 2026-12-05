@@ -27,11 +27,6 @@ import { registerLineageAnalysis } from './lineage/analysis.ts'
 import { writeLineageBridge, type LineageBridgePolicy } from './lineage/bridge.ts'
 import { createQuoteFork, type QuoteForkRequest, type QuoteForkResult } from './lineage/fork.ts'
 import { observeQuoteForks } from './lineage/observe.ts'
-import {
-  createTranslationProjectionStore,
-  observeTranslations,
-  rebuildFromSessions,
-} from './lineage/translation-store.ts'
 import { openLineageRegistry, type LineageRegistry } from './lineage/registry.ts'
 
 /** Host plugin name. */
@@ -196,21 +191,6 @@ async function openLineageHost(ctx: Context): Promise<LineageHost> {
     writeBridge,
   }
   observeQuoteForks(ctx, registry, () => refreshBridge())
-  // The translation projection folds engine events live: the engine session's log stays the only
-  // durable record, and the files under .better-quotes/translations/ are what it projects onto. The
-  // observer belongs to this fiber, so unloading the plugin stops folding; a store created here holds
-  // no cross-reload state beyond what the next engine events rebuild.
-  const translationStore = createTranslationProjectionStore({
-    fs: ctx.fs,
-    workspaceRegistry: ctx.workspaceRegistry,
-    logger: ctx.logger,
-    // The projection writes under the same session policy the bridge writes under: a workspace root
-    // the sandbox fences for that session is skipped exactly like a fenced bridge write.
-    sandboxPolicy: () => policyOf(ctx, activeSession),
-  })
-  // Observing starts immediately. A restarted Host adopts a translation's on-disk index the first time
-  // it sees that engine's next unit envelope, so no eager scan of every session log is needed.
-  observeTranslations(ctx, translationStore)
   registerLineageAnalysis(ctx, registry)
   // A session entering the store makes its own workspace root writable, so the bridge is written for
   // that workspace before any quote-fork exists. The listener's disposer belongs to this plugin's

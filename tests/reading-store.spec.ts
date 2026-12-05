@@ -73,7 +73,6 @@ describe('createReadingStore', () => {
       'location',
       'question',
       'selection',
-      'variant',
     ])
     expect(Object.keys(handle.spec.actions).sort()).toEqual([
       'beginLoad',
@@ -82,8 +81,6 @@ describe('createReadingStore', () => {
       'commitDocument',
       'failLoad',
       'focusFragment',
-      'openOriginal',
-      'openTranslation',
       'setLocation',
       'setQuestion',
       'setSelection',

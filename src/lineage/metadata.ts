@@ -14,7 +14,6 @@ import { documentRootId } from './anchor.ts'
 import {
   isLineageAnchor,
   isLineageSource,
-  isTranslationQuote,
   RootDocumentId,
   type LineageMetadata,
   type LineageSource,
@@ -33,8 +32,7 @@ export const PREAMBLE = 'The user quote-forked the following fragment into this 
 
 /**
  * Serialize lineage metadata as one envelope.
- * @param metadata - source identity, anchor, parent chain, quoted fragment, and the translation a
- *   translated fragment came from.
+ * @param metadata - source identity, anchor, parent chain, and quoted fragment.
  * @returns the `<quote_fork_source version="1">` envelope.
  */
 export function formatLineageMetadata(metadata: LineageMetadata): string {
@@ -43,7 +41,6 @@ export function formatLineageMetadata(metadata: LineageMetadata): string {
     anchor: metadata.anchor,
     parentChain: metadata.parentChain,
     quote: metadata.quote,
-    ...(metadata.translation === undefined ? {} : { translation: metadata.translation }),
   }).replace(/</gu, '\\u003c')
   return `<quote_fork_source version="${ENVELOPE_VERSION}">${body}</quote_fork_source>`
 }
@@ -66,19 +63,12 @@ export function parseLineageMetadata(text: string): LineageMetadata | undefined 
   }
   if (typeof parsed !== 'object' || parsed === null) return undefined
   const candidate = parsed as Record<string, unknown>
-  const { source, anchor, parentChain, quote, translation } = candidate
+  const { source, anchor, parentChain, quote } = candidate
   if (!isLineageSource(source) || !isLineageAnchor(anchor)) return undefined
   if (typeof quote !== 'string') return undefined
-  if (translation !== undefined && !isTranslationQuote(translation)) return undefined
   const chain = parentChainRefs(parentChain)
   if (chain === undefined) return undefined
-  return {
-    source,
-    anchor,
-    parentChain: chain,
-    quote,
-    ...(translation === undefined ? {} : { translation }),
-  }
+  return { source, anchor, parentChain: chain, quote }
 }
 
 /**

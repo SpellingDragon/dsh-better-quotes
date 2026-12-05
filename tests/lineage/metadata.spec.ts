@@ -84,35 +84,6 @@ describe('lineage metadata', () => {
     expect(parseLineageMetadata(text)?.quote).toBe(quote)
   })
 
-  it('round-trips a translation marker beside source, anchor, and quote', () => {
-    const translated: LineageMetadata = {
-      ...METADATA,
-      source: { kind: 'session', sessionId: 'engine-1', messageId: 'message-3', seq: 3 },
-      anchor: { messageId: 'message-3', seq: 3, exact: '第一段', offsetHint: 1 },
-      quote: '第一段',
-      translation: { translationId: 'tr-abcd1234', unitId: 'block-1', unitTextHash: 'body-hash' },
-    }
-
-    const envelope = formatLineageMetadata(translated)
-    expect(parseLineageMetadata(envelope)).toEqual(translated)
-
-    // A quote of an original document states no marker at all, rather than an empty one.
-    expect(formatLineageMetadata(METADATA)).not.toContain('translation')
-    expect(parseLineageMetadata(formatLineageMetadata(METADATA))).toEqual(METADATA)
-
-    // A marker naming a translation without its unit, or with a non-string hash, is not this metadata.
-    const missingUnit = formatLineageMetadata({
-      ...translated,
-      translation: { translationId: 'tr-abcd1234', unitTextHash: 'body-hash' } as never,
-    })
-    expect(parseLineageMetadata(missingUnit)).toBeUndefined()
-    const numericHash = formatLineageMetadata({
-      ...translated,
-      translation: { translationId: 'tr-abcd1234', unitId: 'block-1', unitTextHash: 7 } as never,
-    })
-    expect(parseLineageMetadata(numericHash)).toBeUndefined()
-  })
-
   it('builds parent chain from document root and session parent', () => {
     const fromDocument = buildParentChain({
       source: { kind: 'document', documentPath: '/docs//notes.md', contentHash: 'abc' },

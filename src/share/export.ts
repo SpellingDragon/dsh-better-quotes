@@ -185,7 +185,15 @@ export async function buildSharePackageEntries(
     signal?.throwIfAborted()
     const entryPath = shareSessionLogPath(id)
     await flushLiveSessionLog(host, SessionId(id), signal)
-    const text = await readSessionLogText(host.sessionPersistence, SessionId(id), signal)
+    let text: string | undefined
+    try {
+      text = await readSessionLogText(host.sessionPersistence, SessionId(id), signal)
+    } catch (error) {
+      // The persistence backend runs in the Host's module graph, so its not-found error is an instance of
+      // that copy's class; the error's name is what both copies agree on.
+      if (!(error instanceof Error) || error.name !== 'SessionPersistenceNotFoundError') throw error
+      text = undefined
+    }
     if (text === undefined) {
       sessions.push({ id, log: entryPath, status: 'missing' })
       continue

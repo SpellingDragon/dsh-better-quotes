@@ -44,9 +44,8 @@ const CSS = `
   container-type: inline-size;
 }
 
-/* The title keeps a row of its own: back, title, layer switch, and the one overflow menu. Every control
-   the document or the translation adds goes below, so a narrow column never squeezes the title into a
-   single ellipsis. */
+/* The title keeps a row of its own: back, title, and the one overflow menu. Every control the document
+   adds goes below, so a narrow column never squeezes the title into a single ellipsis. */
 .bq-reading-title-row {
   display: flex;
   align-items: center;
@@ -54,8 +53,8 @@ const CSS = `
   min-height: 46px;
 }
 
-/* The tool row holds the document's own controls and, on the translation layer, its model, activity,
-   progress, and pause entries: one row that wraps inside itself rather than a second header. */
+/* The tool row holds the document's own controls: one row that wraps inside itself rather than a second
+   header. */
 .bq-reading-tools {
   display: flex;
   flex-wrap: wrap;
@@ -66,43 +65,8 @@ const CSS = `
 
 /* A header with a tool row keeps a little air under it; without one the title row's own height is all
    the header needs. */
-.bq-reading-header-pdf,
-.bq-reading-header-variant {
+.bq-reading-header-pdf {
   padding-bottom: 6px;
-}
-
-/* The layer switch is the only mode control: two halves of one segmented control, the layer on screen
-   pressed. It sits where the document is named, so switching never means finding another header. */
-.bq-layer-switch {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  padding: 2px;
-  border-radius: var(--dsw-radius-sm);
-  background: color-mix(in oklab, var(--dsw-alias-bg-subtle) 70%, transparent);
-}
-
-.bq-layer-switch-button {
-  padding: 2px 9px;
-  border: 0;
-  border-radius: var(--dsw-radius-sm);
-  background: transparent;
-  color: var(--dsw-alias-label-secondary);
-  font: inherit;
-  font-size: 11.5px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.bq-layer-switch-button[aria-pressed='true'] {
-  background: var(--dsw-alias-bg-elevated, var(--dsw-alias-bg-base));
-  color: var(--dsw-alias-label-primary);
-  font-weight: 600;
-}
-
-.bq-layer-switch-button:focus-visible {
-  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
-  outline-offset: 1px;
 }
 
 .bq-reading-pdf-controls {
@@ -114,20 +78,6 @@ const CSS = `
 }
 
 .bq-reading-pdf-controls > .bq-reading-button {
-  flex: none;
-  white-space: nowrap;
-}
-
-.bq-reading-variant-controls {
-  display: flex;
-  flex: 0 1 auto;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-
-/* Buttons in the variant controls keep their label on one line, so "继续" never splits into two rows. */
-.bq-reading-variant-controls > .bq-reading-button {
   flex: none;
   white-space: nowrap;
 }
@@ -189,224 +139,6 @@ const CSS = `
   margin-left: 2px;
   font-size: 11px;
   color: inherit;
-}
-
-.bq-reading-variant-sub {
-  color: var(--dsw-alias-label-secondary);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.bq-header-model {
-  flex: none;
-  max-width: 160px;
-  height: 22px;
-  padding: 0 2px;
-  border: none;
-  border-radius: 5px;
-  background: transparent;
-  color: var(--dsw-alias-label-secondary);
-  font: inherit;
-  font-size: 11px;
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .bq-header-model:hover {
-    background: var(--dsw-alias-interactive-bg-hover);
-  }
-}
-
-/* The standing is the translation's, so it sits at the far edge of the tool row on both layers: the
-   controls the reader acts on stay next to the document, the report reads as a report. */
-.bq-reading-progress-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  margin-left: auto;
-  padding: 0 9px;
-  border: 0.5px solid var(--dsw-alias-border-l4);
-  border-radius: 999px;
-  color: var(--dsw-alias-label-secondary);
-  font-size: 10.5px;
-  white-space: nowrap;
-  flex: none;
-}
-
-/* On the original layer the chip is the way into the translation it reports, so it is a control: the same
-   pill, with the pointer and the hover a reader expects from one. */
-.bq-reading-progress-chip-switch {
-  background: transparent;
-  font: inherit;
-  font-size: 10.5px;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .bq-reading-progress-chip-switch:hover {
-    background: var(--dsw-alias-interactive-bg-hover);
-    color: var(--dsw-alias-label-primary);
-  }
-}
-
-/* The waiting report shares the progress chip's row: flat, small, and quiet, so the title keeps the
-   reader's attention. The reader decides on a translation from this text, so it is never shortened: a
-   narrow tool row wraps instead. */
-.bq-reading-activity {
-  flex: 0 0 auto;
-  color: var(--dsw-alias-label-tertiary);
-  font-size: 10.5px;
-  white-space: nowrap;
-}
-
-/* The failure count is the sentence the reader must not lose to truncation; it keeps its width and
-   carries the warning color, and the retry entry sits beside it. */
-.bq-reading-activity-failed {
-  flex: none;
-  max-width: none;
-  color: var(--dsw-alias-state-warn-primary);
-}
-
-/* A failure the reader has to answer for: a banner in the warning tone, not a passing line of text. */
-.bq-reading-alert {
-  margin: 6px 16px 0;
-  padding: 6px 10px;
-  border: 1px solid color-mix(in oklab, var(--dsw-alias-border-l4) 55%, var(--dsw-alias-state-warn-primary) 45%);
-  border-radius: var(--dsw-radius-sm, 6px);
-  background: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 12%, var(--dsw-alias-bg-base));
-}
-
-.bq-reading-retry {
-  flex: none;
-  font-size: 10.5px;
-  white-space: nowrap;
-}
-
-.bq-translation-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: transparent;
-}
-
-.bq-translation-dialog {
-  display: flex;
-  width: 100%;
-  max-width: 560px;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px 14px;
-  border: 0.5px solid var(--dsw-alias-border-l4);
-  border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-bg-elevated, var(--dsw-alias-bg-base));
-  box-shadow: var(--dsw-shadow-popover, 0 8px 24px rgb(0 0 0 / 18%));
-}
-
-.bq-translation-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
-}
-
-.bq-translation-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--dsw-alias-label-secondary);
-  font-size: 11px;
-}
-
-.bq-translation-field select {
-  height: 30px;
-  padding: 0 8px;
-  border: 0.5px solid var(--dsw-alias-border-l4);
-  border-radius: var(--dsw-radius-sm);
-  background: var(--dsw-alias-bg-base);
-  color: var(--dsw-alias-label-primary);
-  font: inherit;
-}
-
-.bq-translation-failure {
-  color: var(--dsw-alias-state-error-primary);
-  font-size: 11px;
-}
-
-.bq-translation-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
-.bq-translation-start {
-  border-color: var(--dsw-alias-label-primary);
-  background: var(--dsw-alias-label-primary);
-  color: var(--dsw-alias-bg-base);
-  font-weight: 600;
-}
-
-.bq-translation-start:hover:not(:disabled) {
-  background: var(--dsw-alias-label-primary);
-  color: var(--dsw-alias-bg-base);
-}
-
-/* A translated text document is one column of paragraphs: it has no page geometry to draw over, and a
-   page document draws its translation in place on its own cards. */
-.bq-translation-flow {
-  width: 100%;
-  overflow-anchor: auto;
-}
-
-.bq-translation-paragraph {
-  margin: 0 0 1.15em;
-  color: var(--dsw-alias-label-primary);
-  font-size: 13.5px;
-  line-height: 1.95;
-  white-space: pre-wrap;
-}
-
-/* A unit whose translation has not landed shows its own source passage where the translation will go,
-   in the body's own size, line height, and paragraph spacing, so the reader never loses the text they
-   were reading (D12). The mark saying it is waiting is generated content in the margin: no text node,
-   no border, no card. A paragraph without source metadata keeps its line so the column still shows
-   where the missing text is. */
-.bq-translation-pending {
-  position: relative;
-  margin: 0 0 1.15em;
-  padding-left: 10px;
-  border-left: 1px solid var(--dsw-alias-border-l4);
-  color: var(--dsw-alias-label-secondary);
-  font-size: 13.5px;
-  line-height: 1.95;
-  white-space: pre-wrap;
-}
-
-.bq-translation-pending[data-bq-status='failed'] {
-  border-left-color: var(--dsw-alias-state-warn-primary);
-}
-
-.bq-translation-pending:empty {
-  min-height: 1.95em;
-}
-
-/* The mark opens a run of waiting paragraphs and reads inline, so a narrow column never clips it. */
-.bq-translation-pending[data-bq-pending-mark]::before {
-  content: attr(data-bq-pending-mark);
-  display: inline;
-  margin-right: 6px;
-  color: var(--dsw-alias-label-tertiary);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.bq-translation-pending[data-bq-status='failed'][data-bq-pending-mark]::before {
-  color: var(--dsw-alias-state-warn-primary);
 }
 
 .bq-sr-only {
@@ -530,9 +262,8 @@ const CSS = `
   min-height: 0;
   padding: 12px 40px 32px 16px;
   overflow: auto;
-  /* Page geometry the two language layers share: the gap between pages, and the width a page takes when
-     nothing measures it. The original layer's page cards and the translated layer's page sheets both read
-     these, so a layer switch keeps one page rhythm (invariant 1). */
+  /* Page geometry the page cards share: the gap between pages, and the width a page takes when
+     nothing measures it. */
   --bq-page-gap: 30px;
   --bq-page-column-width: 820px;
 }
@@ -649,16 +380,6 @@ const CSS = `
 
 /* The layer the fragment came from: a quiet badge above the quote, so the quotation's origin is read
    before its text. */
-.bq-selection-layer {
-  align-self: flex-start;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--dsw-alias-interactive-bg-hover);
-  color: var(--dsw-alias-label-secondary);
-  font-size: 10.5px;
-  white-space: nowrap;
-}
-
 .bq-selection-input {
   box-sizing: border-box;
   width: 100%;
@@ -1159,75 +880,6 @@ const CSS = `
     animation: none;
     opacity: 0.4;
   }
-}
-
-.bq-inplace-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  /* The box spans the page so blocks can sit anywhere in it, but it is shape, not content: a kept
-     paragraph's original words stay selectable under it, and only the drawn translation takes pointers. */
-  pointer-events: none;
-}
-
-/* Source slices share the layer's DOM order so mixed original/translated text keeps one reading order. */
-.bq-inplace-layer .bq-pdf-text-plain {
-  pointer-events: auto;
-}
-
-.bq-inplace-source-slice {
-  position: absolute;
-  left: 0;
-  right: 0;
-}
-
-.bq-inplace-block {
-  position: absolute;
-  margin: 0;
-  z-index: 1;
-}
-
-.bq-inplace-patch {
-  position: absolute;
-  z-index: 0;
-  background: var(--bq-pdf-paper);
-  pointer-events: auto;
-}
-
-.bq-inplace-seam {
-  position: absolute;
-  z-index: 0;
-  pointer-events: auto;
-}
-
-.bq-inplace-text {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  margin: 0;
-  color: var(--dsw-alias-label-primary);
-  pointer-events: none;
-}
-
-/* One translated line, set in the original line's box: its width, height, type size, and font family are
-   the original's, and only the words are the translation's. */
-.bq-inplace-line {
-  position: absolute;
-  white-space: pre;
-  overflow: hidden;
-  pointer-events: auto;
-}
-
-.bq-inplace-waiting {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.bq-inplace-waiting::before {
-  content: attr(data-bq-mark);
-  color: var(--dsw-alias-state-warn-primary);
-  font-size: 10px;
 }
 
 .bq-pdf-failed {

@@ -8,13 +8,6 @@ import type { AttachmentId } from '@deepseek-ai/dsh-attachment'
 import { SessionId } from '@deepseek-ai/dsh-session/types'
 import { captureDocumentAnchor, contentHash } from '../src/lineage/anchor.ts'
 import { parseLineageMetadata } from '../src/lineage/metadata.ts'
-import {
-  TRANSLATION_ENGINE_CLOSE,
-  TRANSLATION_ENGINE_OPEN,
-  parseTranslationBatch,
-  parseTranslationEnvelope,
-  type TranslationEngineManifest,
-} from '../src/lineage/translation.ts'
 import { LINEAGE_BRIDGE_FILE } from '../src/lineage/transport.ts'
 import type { LineageBridge } from '../src/lineage/types.ts'
 import { registerInteraction } from '../src/client/interaction.ts'
@@ -25,8 +18,7 @@ import { INTERACTION_NS, interactionZh } from '../src/client/locales.interaction
 import { QUOTE_FORK_RULE_ID } from '../src/client/quote-fork-rule.ts'
 import { AttachmentEntry, type AttachmentEntryInjected } from '../src/client/reading/AttachmentEntry.tsx'
 import { READING_PANEL_ID, ReadingView, type ReadingViewInjected, type ReadingViewProps } from '../src/client/reading/ReadingView.tsx'
-import { planTextUnits, type TranslationOpenRequest } from '../src/client/reading/translation.ts'
-import { DISCUSSION_SLOT, EmbeddedDiscussion, TRANSLATION_SELECTION_SLOT } from '../src/client/reading/DiscussionPane.tsx'
+import { DISCUSSION_SLOT, EmbeddedDiscussion } from '../src/client/reading/DiscussionPane.tsx'
 import type { LineagePanelInjected } from '../src/client/panel/LineagePanel.tsx'
 import { LineageTab, type LineageTabInjected, type LineageTabProps } from '../src/client/panel/LineageTab.tsx'
 import type { DocumentEntryInjected } from '../src/client/reading/DocumentEntry.tsx'
@@ -128,44 +120,6 @@ function start(options: Parameters<typeof createStubRuntime>[0] = {}): StubRunti
 /** The fragment the reading view submits: the anchor is captured over the rendered projection. */
 const projected = 'Alpha beta gamma'
 const fragment = { start: 6, end: 10 }
-
-/** Seat the remote session face the fixture omits; the translation engine selects its model through it. */
-function seatRemoteSession(runtime: StubRuntime): { readonly selectModel: ReturnType<typeof vi.fn> } {
-  const selectModel = vi.fn(async () => ({ ok: true as const }))
-  ;(runtime.ctx as unknown as { remote: { session: unknown } }).remote.session = { selectModel }
-  return { selectModel }
-}
-
-/** The engine keys' storage, seated for a case: jsdom as vitest loads it exposes no localStorage. */
-const engineStore = new Map<string, string>()
-
-/** Seat a localStorage the production storage helpers can read and write. */
-function seatLocalStorage(): void {
-  Object.assign(globalThis, {
-    localStorage: {
-      getItem: (key: string): string | null => engineStore.get(key) ?? null,
-      setItem: (key: string, value: string): void => { engineStore.set(key, value) },
-      removeItem: (key: string): void => { engineStore.delete(key) },
-    },
-  })
-}
-
-/** The translation the engine cases ask to open: a two-block document keyed as one translation id. */
-function translationRequest(): TranslationOpenRequest {
-  return {
-    documentPath: '/notes.md',
-    rootDocumentId: '/notes.md',
-    contentHash: 'a'.repeat(64),
-    translationId: 'tr-1',
-    language: 'zh',
-    languageLabel: '中文',
-    provider: 'zai',
-    model: 'glm-5.3',
-    modelName: 'GLM-5.3',
-    units: planTextUnits('# Title\n\nbody'),
-    firstUnitId: 'block-1',
-  }
-}
 
 /**
  * One bridge whose document quotes the same fragment three times: two live children and, as the newest
@@ -664,167 +618,6 @@ describe('interaction registration', () => {
     expect(runtime.opened).toEqual([])
   })
 
-  it('records a translation quote under the document root and keeps the reader on the translation', async () => {
-    const runtime = start({ pages: [page(projected)] })
-    const face = runtime.face<ReadingViewInjected>('main')
-
-    const result = await face.confirmTranslationQuoteFork({
-      translationId: 'tr-1',
-      unitId: 'block-2',
-      unitTextHash: 'body-hash',
-      engineSessionId: 'engine-1',
-      messageId: 'assistant-3',
-      seq: 3,
-      rootDocumentId: '/notes.md',
-      quote: '译文片段',
-      start: 1,
-      end: 5,
-      question: '为什么这样译？',
-    })
-
-    const prompt = runtime.sessions.prompts[0]?.text ?? ''
-    const metadata = parseLineageMetadata(prompt)
-    expect(result).toEqual({ childSessionId: 'child-1' })
-    // The source is the engine answer the translated unit came from, and the marker names the unit with the
-    // body hash the quote was measured against.
-    expect(metadata?.source).toEqual({ kind: 'session', sessionId: 'engine-1', messageId: 'assistant-3', seq: 3 })
-    expect(metadata?.anchor).toEqual({ messageId: 'assistant-3', seq: 3, exact: '译文片段', offsetHint: 1 })
-    expect(metadata?.translation).toEqual({ translationId: 'tr-1', unitId: 'block-2', unitTextHash: 'body-hash' })
-    // The parent chain starts at the document root: the quote hangs under the translation, never under the
-    // engine session that produced it.
-    expect(metadata?.parentChain).toEqual([{ kind: 'document', id: '/notes.md' }])
-    expect(prompt).toContain('为什么这样译？')
-    // Creating the child does not leave the translation: no session is opened and no lineage tab is raised.
-    expect(runtime.opened).toEqual([])
-    expect(runtime.tabsOpened).toEqual([])
-  })
-
-  it('asks the reader to reread the translation index while the variant is open', async () => {
-    vi.useFakeTimers()
-    try {
-      // The engine writes the index after it answers; a watch on a path that does not exist yet never
-      // sees it appear, so the reader is told to read again on a beat until the variant closes.
-      const runtime = start()
-      const onChange = vi.fn()
-      const stop = runtime.face<ReadingViewInjected>('main').watchTranslation('tr-1', onChange)
-
-      await vi.advanceTimersByTimeAsync(3000)
-      expect(onChange).toHaveBeenCalledTimes(1)
-      await vi.advanceTimersByTimeAsync(6000)
-      expect(onChange).toHaveBeenCalledTimes(3)
-
-      stop()
-      await vi.advanceTimersByTimeAsync(9000)
-      expect(onChange).toHaveBeenCalledTimes(3)
-    } finally {
-      vi.useRealTimers()
-    }
-  })
-
-  it('creates one engine session and selects the chosen model', async () => {
-    const runtime = start()
-    const { selectModel } = seatRemoteSession(runtime)
-    seatLocalStorage()
-    engineStore.clear()
-    const request = translationRequest()
-
-    const result = await runtime.face<ReadingViewInjected>('main').openTranslation(request)
-
-    expect(result).toEqual({ childSessionId: 'child-1' })
-    expect(runtime.sessions.create).toHaveBeenCalledOnce()
-    // The engine is a session of its own, never a child of the document: the lineage tree lists
-    // quotations, so the session that translates has no row under the document.
-    expect(runtime.sessions.create).toHaveBeenCalledWith({})
-    expect(selectModel).toHaveBeenCalledWith({ sessionId: 'child-1', provider: 'zai', model: 'glm-5.3' })
-    expect(runtime.sessions.renames).toEqual([{ sessionId: 'child-1', title: '译文引擎 · 中文 · GLM-5.3' }])
-    // The first message opens with the engine manifest and closes with the first unit's prompt.
-    const prompt = runtime.sessions.prompts[0]?.text ?? ''
-    expect(prompt.startsWith(TRANSLATION_ENGINE_OPEN)).toBe(true)
-    const manifest = parseTranslationEnvelope(TRANSLATION_ENGINE_OPEN, TRANSLATION_ENGINE_CLOSE, prompt) as TranslationEngineManifest
-    expect(manifest).toMatchObject({
-      translationId: 'tr-1',
-      documentPath: '/notes.md',
-      rootDocumentId: '/notes.md',
-      contentHash: 'a'.repeat(64),
-      language: 'zh',
-      languageLabel: '中文',
-      provider: 'zai',
-      model: 'glm-5.3',
-      modelName: 'GLM-5.3',
-    })
-    // The manifest carries the whole plan; the unit texts stay out of it.
-    expect(manifest.units).toEqual(request.units.map(({ sourceText: _text, ...entry }) => entry))
-    // The first message closes with one single-unit batch over the first unit's source text.
-    expect(parseTranslationBatch(prompt)).toEqual({ translationId: 'tr-1', unitIds: ['block-1'] })
-    expect(prompt).toContain('{"units":[{"id":"<unit id>","translation":"<translation>"}]}')
-    expect(prompt).toContain('翻译成中文')
-    expect(prompt).toContain('\n# Title\n</translation_unit>')
-  })
-
-  it('does not create a second engine for the same translation id', async () => {
-    const runtime = start()
-    const { selectModel } = seatRemoteSession(runtime)
-    seatLocalStorage()
-    engineStore.clear()
-    const face = runtime.face<ReadingViewInjected>('main')
-    await face.openTranslation(translationRequest())
-
-    const second = await face.openTranslation({ ...translationRequest(), firstUnitId: 'block-2' })
-
-    expect(second).toEqual({ childSessionId: 'child-1' })
-    expect(runtime.sessions.create).toHaveBeenCalledOnce()
-    expect(selectModel).toHaveBeenCalledOnce()
-    expect(runtime.sessions.renames).toEqual([{ sessionId: 'child-1', title: '译文引擎 · 中文 · GLM-5.3' }])
-    // Reopening a translation sends no prompt at all: the projection index tells the reading queue
-    // which units are still missing, so the engine is never asked to redo a ready page.
-    expect(runtime.sessions.prompts).toHaveLength(1)
-  })
-
-  it('sends one batch message for the units an existing engine session is asked to translate', async () => {
-    const runtime = start()
-    seatRemoteSession(runtime)
-    seatLocalStorage()
-    engineStore.clear()
-    const face = runtime.face<ReadingViewInjected>('main')
-    await face.openTranslation(translationRequest())
-
-    await face.translateBatch({
-      sessionId: 'child-1',
-      translationId: 'tr-1',
-      units: planTextUnits('# Title\n\nbody').slice(1),
-      languageLabel: '中文',
-    })
-
-    const prompt = runtime.sessions.prompts[1]?.text ?? ''
-    expect(prompt).toContain('{"units":[{"id":"<unit id>","translation":"<translation>"}]}')
-    expect(parseTranslationBatch(prompt)).toEqual({ translationId: 'tr-1', unitIds: ['block-2'] })
-    expect(prompt).toContain('\nbody\n</translation_unit>')
-  })
-
-  it('switches the model of an engine session through the registered face', async () => {
-    const runtime = start()
-    const { selectModel } = seatRemoteSession(runtime)
-    const face = runtime.face<ReadingViewInjected>('main')
-
-    await face.selectTranslationModel({ sessionId: 'child-1', provider: 'zai', model: 'glm-4.6' })
-
-    // The route is the session's own property: no second session, no rename, no prompt.
-    expect(selectModel).toHaveBeenCalledWith({ sessionId: 'child-1', provider: 'zai', model: 'glm-4.6' })
-    expect(runtime.sessions.create).not.toHaveBeenCalled()
-    expect(runtime.sessions.renames).toEqual([])
-    expect(runtime.sessions.prompts).toEqual([])
-  })
-
-  it('reports a refused model switch instead of resolving it', async () => {
-    const runtime = start()
-    const { selectModel } = seatRemoteSession(runtime)
-    selectModel.mockResolvedValueOnce({ ok: false, error: { code: 'model/unknown', message: 'no such model' } })
-
-    await expect(runtime.face<ReadingViewInjected>('main')
-      .selectTranslationModel({ sessionId: 'child-1', provider: 'zai', model: 'nope' }))
-      .rejects.toThrow('model/unknown: no such model')
-  })
-
   it('opens the lineage tab for the forked child after it becomes active', async () => {
     const runtime = start()
 
@@ -1163,12 +956,10 @@ describe('interaction registration', () => {
   it('seats the session provider discussion child under the reading main panel', () => {
     const runtime = start()
 
-    // The declared session-scoped children are what make the renderer hand this root-scoped panel a
-    // `SessionProvider` seat: the embedded discussion and the translation selection observer are bound
-    // through it, never built here.
+    // The declared session-scoped child is what makes the renderer hand this root-scoped panel a
+    // `SessionProvider` seat: the embedded discussion is bound through it, never built here.
     expect(runtime.registration('main')?.children).toEqual({
       [DISCUSSION_SLOT]: { kind: 'single', scope: 'session' },
-      [TRANSLATION_SELECTION_SLOT]: { kind: 'single', scope: 'session' },
     })
     expect(runtime.registration(DISCUSSION_SLOT)?.component).toBe(EmbeddedDiscussion)
   })

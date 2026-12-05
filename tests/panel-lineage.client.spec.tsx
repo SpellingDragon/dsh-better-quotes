@@ -15,25 +15,21 @@ const nodes: readonly LineageTreeNode[] = [
     id: NodeId('/notes.md'), kind: 'document', title: '/notes.md', quote: undefined, depth: 0,
     current: false, stale: false, tombstone: false, openable: true, locatable: false, discussable: false,
     hasChildren: true, defaultCollapsed: false,
-    translationBadge: undefined,
   },
   {
     id: NodeId('child-1'), kind: 'session', title: 'First child', quote: 'first fragment', depth: 1,
     current: true, stale: false, tombstone: false, openable: true, locatable: true, discussable: true,
     hasChildren: false, defaultCollapsed: true,
-    translationBadge: undefined,
   },
   {
     id: NodeId('child-2'), kind: 'session', title: 'Second child', quote: 'second fragment', depth: 1,
     current: false, stale: true, tombstone: false, openable: true, locatable: false, discussable: false,
     hasChildren: false, defaultCollapsed: true,
-    translationBadge: undefined,
   },
   {
     id: NodeId('child-3'), kind: 'session', title: 'Deleted child', quote: 'deleted fragment', depth: 1,
     current: false, stale: false, tombstone: true, openable: false, locatable: false, discussable: false,
     hasChildren: false, defaultCollapsed: true,
-    translationBadge: undefined,
   },
 ]
 

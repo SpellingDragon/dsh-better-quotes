@@ -88,7 +88,6 @@ export function deriveForkEdge(metadata: LineageMetadata, specifics: ForkEdgeSpe
       parentNode: { kind: parent.kind, id: NodeId(parent.id) },
       quote: metadata.quote,
       anchor: metadata.anchor,
-      ...(metadata.translation === undefined ? {} : { translation: metadata.translation }),
       ...(specifics.stale === true ? { stale: true } : {}),
       createdAt: specifics.createdAt,
     },

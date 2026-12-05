@@ -1,9 +1,0 @@
---- a/src/client/reading/translation.ts
-+++ b/src/client/reading/translation.ts
-@@ -272,5 +272,5 @@
-     byPage.set(page.pageNumber, plan)
-     excludes.set(page.pageNumber, pageMarginRanges(read))
-   }
--  return planPdfUnits(pages, pageNumber => byPage.get(pageNumber), pageNumber => excludes.get(pageNumber))
-+  return planPdfUnits(pages, pageNumber => byPage.get(pageNumber))
- }

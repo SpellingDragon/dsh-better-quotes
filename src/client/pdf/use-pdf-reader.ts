@@ -81,11 +81,10 @@ interface Registration {
 
 /**
  * Width one page takes in the reading column, in CSS pixels: the column width the reader measured for a
- * page, times the zoom step. Both language layers read their page width from here — the original layer's
- * page cards and the translated layer's page sheets — so a layer switch keeps one page geometry.
+ * page, times the zoom step.
  * @param reader - reader state of the open document.
- * @returns the width every page of the layer takes, or undefined when nothing measured the column yet (no
- * pages, or pages that are not rasterized), where a page falls back to its own size.
+ * @returns the width every page takes, or undefined when nothing measured the column yet (no pages, or
+ * pages that are not rasterized), where a page falls back to its own size.
  */
 export function pageDisplayWidth(reader: Pick<PdfReader, 'fitWidth' | 'zoom'>): number | undefined {
   return reader.fitWidth > 0 ? reader.fitWidth * reader.zoom : undefined
@@ -184,6 +183,31 @@ export function usePdfReader(options: {
     if (next !== undefined) setCurrentPage(previous => (previous === next ? previous : next))
   }, [bodyRef])
 
+  /**
+   * Activate the cards around the viewport from their measured boxes.
+   *
+   * An IntersectionObserver only reports on the frames it observes: a root laid out after the observer
+   * was created (a panel shown again, a split that re-lays the column) can leave every card unobserved
+   * until the next scroll, and a hidden panel's zero-size root never delivers one. The boxes decide
+   * here, so a reader who reopens the view or jumps a page always finds the new pages rendered.
+   */
+  const refreshActive = useCallback((): void => {
+    const body = bodyRef.current
+    if (body === null || body.clientHeight === 0) return
+    const bodyBox = body.getBoundingClientRect()
+    const margin = bodyBox.height * 1.2
+    for (const [pageNumber, registration] of registrations.current) {
+      const rect = registration.element.getBoundingClientRect()
+      const active = rect.bottom > bodyBox.top - margin && rect.top < bodyBox.bottom + margin
+      const held = near.current.has(pageNumber)
+      if (active === held) continue
+      if (active) near.current.add(pageNumber)
+      else near.current.delete(pageNumber)
+      registration.onActive(active)
+    }
+    track()
+  }, [bodyRef, track])
+
   useLayoutEffect(() => {
     const body = bodyRef.current
     if (body === null || mode !== 'live') return
@@ -201,22 +225,28 @@ export function usePdfReader(options: {
     }, { root: body, rootMargin: ACTIVE_MARGIN })
     observer.current = io
     for (const { element } of registrations.current.values()) io.observe(element)
-    const scroll = (): void => {
+    const refresh = (): void => {
       if (frame.current !== 0) return
       frame.current = requestAnimationFrame(() => {
         frame.current = 0
-        track()
+        refreshActive()
       })
     }
-    body.addEventListener('scroll', scroll, { passive: true })
+    body.addEventListener('scroll', refresh, { passive: true })
+    window.addEventListener('resize', refresh)
+    globalThis.document.addEventListener('visibilitychange', refresh)
+    // A root laid out after the observer was created never reports on its own; the boxes answer now.
+    refresh()
     return () => {
-      body.removeEventListener('scroll', scroll)
+      body.removeEventListener('scroll', refresh)
+      window.removeEventListener('resize', refresh)
+      globalThis.document.removeEventListener('visibilitychange', refresh)
       if (frame.current !== 0) cancelAnimationFrame(frame.current)
       frame.current = 0
       io.disconnect()
       observer.current = null
     }
-  }, [bodyRef, mode, track])
+  }, [bodyRef, mode, track, refreshActive])
 
   const observePage = useCallback((element: HTMLElement, pageNumber: number, onActive: (active: boolean) => void): () => void => {
     registrations.current.set(pageNumber, { element, onActive })

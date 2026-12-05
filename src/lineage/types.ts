@@ -100,19 +100,6 @@ export interface ParentNodeRef {
   readonly id: string
 }
 
-/**
- * The translated unit a quote was drawn from.
- *
- * A translation is keyed by the document, its content hash, and the language, so the unit id only names
- * the fragment inside that node. The hash covers the translated body the fragment was measured against:
- * a re-translation leaves the quote where it is and marks it stale instead of sliding it onto new text.
- */
-export interface TranslationQuote {
-  readonly translationId: string
-  readonly unitId: string
-  readonly unitTextHash: string
-}
-
 /** The source link carried in a quote-fork child's first message. Logged and model-visible. */
 export interface LineageMetadata {
   readonly source: LineageSource
@@ -121,12 +108,6 @@ export interface LineageMetadata {
   readonly parentChain: ParentNodeRef[]
   /** The quoted fragment text. */
   readonly quote: string
-  /**
-   * The translated unit the fragment came from; absent on a quote of an original document. Written without
-   * an explicit `undefined`: the transcript rule publishes this metadata as a JSON payload, whose property
-   * types carry no `undefined` under `exactOptionalPropertyTypes`.
-   */
-  readonly translation?: TranslationQuote
 }
 
 /** One vertex of a lineage tree. */
@@ -154,8 +135,6 @@ export interface LineageEdge {
   readonly parentNode: { readonly kind: NodeKind; readonly id: NodeId }
   readonly quote: string
   readonly anchor: LineageAnchor
-  /** The translated unit the fragment came from; the tree hangs such a child under its translation. */
-  readonly translation?: TranslationQuote | undefined
   /** Set when the anchor can no longer be located; the relationship survives. */
   readonly stale?: boolean | undefined
   /** ISO 8601 capture instant. */
@@ -183,8 +162,6 @@ export interface LineageDocumentEdge {
   readonly to: string
   readonly quote: string
   readonly anchor: LineageAnchor
-  /** The translated unit the fragment came from; omitted on a quote of an original document. */
-  readonly translation?: TranslationQuote | undefined
   readonly stale?: boolean | undefined
 }
 
@@ -238,18 +215,6 @@ export function isLineageAnchor(value: unknown): value is LineageAnchor {
   if (typeof value.exact !== 'string' || !isOffset(value.offsetHint)) return false
   if (typeof value.messageId === 'string') return isCount(value.seq)
   return typeof value.prefix === 'string' && typeof value.suffix === 'string'
-}
-
-/**
- * Narrow a parsed value to a translation quote marker.
- * @param value - candidate read from a parsed envelope or a bridge edge.
- * @returns whether the value names a translation, one of its units, and that unit's body hash.
- */
-export function isTranslationQuote(value: unknown): value is TranslationQuote {
-  if (!isRecord(value)) return false
-  return typeof value.translationId === 'string'
-    && typeof value.unitId === 'string'
-    && typeof value.unitTextHash === 'string'
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

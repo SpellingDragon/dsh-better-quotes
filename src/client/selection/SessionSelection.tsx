@@ -54,7 +54,7 @@ export interface SessionSelectionInjected {
   confirmSessionFork(request: SessionQuoteForkRequest): Promise<void>
 }
 
-/** Props supplied by the session-scoped composer overlay or the reading split's translation seat. */
+/** Props supplied by the session-scoped composer overlay. */
 export type SessionSelectionProps =
   & {
     /** Session whose rendered messages the selection is read in. */

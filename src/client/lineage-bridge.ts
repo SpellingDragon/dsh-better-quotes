@@ -14,7 +14,6 @@ import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import { LINEAGE_BRIDGE_FILE } from '../lineage/transport.ts'
 import {
   isLineageAnchor,
-  isTranslationQuote,
   NodeId,
   RootDocumentId,
   type LineageBridge,
@@ -415,10 +414,6 @@ function documentEdge(value: unknown): LineageDocumentEdge {
     throw unreadable('a bridge edge has no string from, to, or quote')
   }
   if (!isLineageAnchor(value.anchor)) throw unreadable('a bridge edge carries no readable anchor')
-  const translation = value.translation
-  if (translation !== undefined && !isTranslationQuote(translation)) {
-    throw unreadable('a bridge edge carries an unreadable translation marker')
-  }
   if (value.stale !== undefined && typeof value.stale !== 'boolean') {
     throw unreadable('a bridge edge has a non-boolean stale')
   }
@@ -427,7 +422,6 @@ function documentEdge(value: unknown): LineageDocumentEdge {
     to: value.to,
     quote: value.quote,
     anchor: value.anchor,
-    ...(translation === undefined ? {} : { translation }),
     ...(value.stale === undefined ? {} : { stale: value.stale }),
   }
 }
@@ -453,7 +447,6 @@ function bridgeTree(tree: LineageDocumentTree): LineageBridgeTree {
       parentNode: { kind: parentKind(tree, edge.from), id: NodeId(edge.from) },
       quote: edge.quote,
       anchor: edge.anchor,
-      ...(edge.translation === undefined ? {} : { translation: edge.translation }),
       ...(edge.stale === undefined ? {} : { stale: edge.stale }),
     })),
   }

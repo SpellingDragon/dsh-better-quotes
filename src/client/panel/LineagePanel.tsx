@@ -152,11 +152,11 @@ export function LineagePanel({
   nodes, unavailable, backAvailable, focusedQuote, onJump, onLocate, onDiscuss, onBack,
   onSummonMindmap, failure, placeholder, t,
 }: LineagePanelProps): ReactNode {
-  // A document root, and a translation variant whose only ancestor is that root, are the top of what this
-  // panel shows: there is no parent to go back to, so the reading split hides the control instead of
-  // showing a permanently disabled one. A chainless session still says why.
+  // A document root is the top of what this panel shows: there is no parent to go back to, so the
+  // reading split hides the control instead of showing a permanently disabled one. A chainless session
+  // still says why.
   const idle = placeholder !== undefined
-  const currentAtTop = nodes.some(node => node.current && (node.kind === 'document' || node.kind === 'translation'))
+  const currentAtTop = nodes.some(node => node.current && node.kind === 'document')
   const showBack = !idle && (backAvailable || !currentAtTop)
   return (
     <section className="bq-lineage" aria-label={t('lineage.title')}>

@@ -119,9 +119,6 @@ function mount() {
     backToParent: vi.fn(),
     discussChild,
     focusFragment,
-    translationCatalog: vi.fn(async () => undefined),
-    translationIndex: vi.fn(async () => { throw new Error('no translation fixture') }),
-    translationUnitBody: vi.fn(async () => undefined),
     // The banner above the transcript reads this; these cases have no quote-fork edge to pin.
     sourcePin: () => undefined,
     locateSource: vi.fn(),

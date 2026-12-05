@@ -121,6 +121,19 @@ describe('share package export', () => {
     expect(header['agentPreset']).toBe(SOURCE_HEADER.agentPreset)
   })
 
+  it('share package reads a not-found error from another package copy by name', async () => {
+    // The Host's persistence can come from a second copy of the package, so its not-found class is not the
+    // class this side imports; the export still reports the log missing instead of failing the package.
+    const { package: unpacked } = await exportFixture({ foreignMissingSessions: [SECOND_SESSION] })
+    const manifest = parseShareManifest(JSON.parse(unpacked.text(SHARE_MANIFEST_FILENAME)))
+
+    expect(manifest.sessions).toEqual([
+      { id: FIRST_SESSION, log: `sessions/${FIRST_SESSION}/session.v4.jsonl`, status: 'included' },
+      { id: SECOND_SESSION, log: `sessions/${SECOND_SESSION}/session.v4.jsonl`, status: 'missing' },
+    ])
+    expect(unpacked.has(`sessions/${SECOND_SESSION}/session.v4.jsonl`)).toBe(false)
+  })
+
   it('share package reports a missing session log instead of dropping the node', async () => {
     const { package: unpacked } = await exportFixture({ missingSessions: [SECOND_SESSION] })
     const manifest = parseShareManifest(JSON.parse(unpacked.text(SHARE_MANIFEST_FILENAME)))

@@ -33,19 +33,10 @@ import type { ReadingDiscussion } from './discussion.ts'
 /** Session-scoped child slot the reading panel declares for its embedded discussion. */
 export const DISCUSSION_SLOT = 'better-quotes.reading.discussion'
 
-/**
- * Session-scoped seat for the fragment selection observer beside an embedded translation. The embedded
- * Conversation does not render the composer's overlay list, so the translation page carries the same
- * observer here; it measures selections against the bound translation session and creates its fork.
- */
-export const TRANSLATION_SELECTION_SLOT = 'better-quotes.reading.translation-selection'
-
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface SlotMap {
     /** One embedded child discussion inside the reading view's right split. */
     'better-quotes.reading.discussion': { kind: 'single'; scope: 'session' }
-    /** The fragment selection observer for an embedded translation. */
-    'better-quotes.reading.translation-selection': { kind: 'single'; scope: 'session' }
   }
 }
 
@@ -68,8 +59,6 @@ export type DiscussionPaneProps = PropsLocale<typeof INTERACTION_NS> & {
   readonly focusedQuote?: string | undefined
   /** The embedded discussion; absent while no fragment or child is focused. */
   readonly discussion: ReadingDiscussion | undefined
-  /** Whether the embedded discussion is the translation node, so its page is named as a translation. */
-  readonly translationActive?: boolean | undefined
   /** The source pin's read model and gestures, rendered above the embedded transcript. */
   readonly pin: SourcePinInjected
   readonly onJump: (node: LineageTreeNode) => void
@@ -81,8 +70,6 @@ export type DiscussionPaneProps = PropsLocale<typeof INTERACTION_NS> & {
   readonly SessionProvider: SessionProviderComponent
   /** Framework dispatch of the declared child slot. */
   readonly renderSlot: PropsRenderSlots<typeof DISCUSSION_SLOT>['renderSlot']
-  /** Framework dispatch of the translation selection seat. */
-  readonly renderSelection: PropsRenderSlots<typeof TRANSLATION_SELECTION_SLOT>['renderSlot']
 }
 
 /**
@@ -92,8 +79,8 @@ export type DiscussionPaneProps = PropsLocale<typeof INTERACTION_NS> & {
  * focused.
  */
 export function DiscussionPane({
-  nodes, unavailable, backAvailable, failure, placeholder, focusedQuote, discussion, translationActive, pin, onJump,
-  onLocate, onBack, onDiscuss, onSummonMindmap, SessionProvider, renderSlot, renderSelection, t,
+  nodes, unavailable, backAvailable, failure, placeholder, focusedQuote, discussion, pin, onJump,
+  onLocate, onBack, onDiscuss, onSummonMindmap, SessionProvider, renderSlot, t,
 }: DiscussionPaneProps): ReactNode {
   const [tab, setTab] = useState<DetailTab>('tree')
   const lastDiscussion = useRef<string | undefined>(undefined)
@@ -134,7 +121,7 @@ export function DiscussionPane({
           aria-controls={discussionPanelId}
           onClick={() => { setTab('discussion') }}
         >
-          {t(translationActive === true ? 'translation.tab' : 'lineage.discussionTab')}
+          {t('lineage.discussionTab')}
         </button>
       </div>
       {/* The tree stays mounted while the discussion page shows: a reader's expand state survives the
@@ -176,7 +163,6 @@ export function DiscussionPane({
               <SessionProvider session={discussion.reference}>
                 <SourcePin variant="banner" sessionId={discussion.childSessionId} {...pin} t={t} />
                 {renderSlot(DISCUSSION_SLOT, {})}
-                {translationActive === true && renderSelection(TRANSLATION_SELECTION_SLOT, {})}
               </SessionProvider>
             )}
         </section>

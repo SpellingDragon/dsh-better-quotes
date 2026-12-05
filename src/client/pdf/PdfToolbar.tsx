@@ -26,8 +26,6 @@ export type PdfToolbarLabelKey =
 /** Props of the PDF toolbar. */
 export interface PdfToolbarProps {
   readonly reader: PdfReader
-  /** Whether the reader may switch the selectable text layer; a translation layer hides the control. */
-  readonly showTextLayer?: boolean
   readonly t: Translate<PdfToolbarLabelKey>
 }
 
@@ -36,7 +34,7 @@ export interface PdfToolbarProps {
  * @param props - the shared reader state and copy.
  * @returns the toolbar; navigation and zoom act on the pages immediately.
  */
-export function PdfToolbar({ reader, showTextLayer = true, t }: PdfToolbarProps): ReactNode {
+export function PdfToolbar({ reader, t }: PdfToolbarProps): ReactNode {
   const { currentPage, pageCount, zoomIndex, zoom, textLayer } = reader
   const [draft, setDraft] = useState(String(currentPage))
 
@@ -132,21 +130,19 @@ export function PdfToolbar({ reader, showTextLayer = true, t }: PdfToolbarProps)
           </svg>
         </button>
       </div>
-      {showTextLayer && (
-        <button
-          type="button"
-          className="bq-pdf-tool bq-pdf-text-toggle"
-          onClick={() => { reader.setTextLayer(!textLayer) }}
-          aria-pressed={textLayer}
-          aria-label={t('reading.textLayer')}
-          title={t('reading.textLayer')}
-        >
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 4.5V3h10v1.5M8 3v10M6 13h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span className="bq-pdf-text-toggle-label">{t('reading.textLayer')}</span>
-        </button>
-      )}
+      <button
+        type="button"
+        className="bq-pdf-tool bq-pdf-text-toggle"
+        onClick={() => { reader.setTextLayer(!textLayer) }}
+        aria-pressed={textLayer}
+        aria-label={t('reading.textLayer')}
+        title={t('reading.textLayer')}
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 4.5V3h10v1.5M8 3v10M6 13h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="bq-pdf-text-toggle-label">{t('reading.textLayer')}</span>
+      </button>
     </div>
   )
 }

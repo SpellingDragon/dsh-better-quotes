@@ -69,27 +69,11 @@ export interface ReadingSelectionDraft {
 }
 
 /**
- * Where the reader is in the document, shared by the language layers: a PDF names its page, a text
- * document the unit the reader is looking at and the offset into it.
- *
- * One location is what lets a layer switch land where the other layer was read, instead of at the top
- * of the document: the layer being left records it, and the layer being opened opens at it.
+ * Where the reader is in the document: the page of a PDF the reader is looking at.
  */
 export interface ReadingLocation {
-  /** 1-based page of a PDF, or the page a translated unit belongs to. */
+  /** 1-based page of a PDF. */
   readonly page?: number | undefined
-  /** Translation unit the reader is looking at, for a document whose position is a paragraph. */
-  readonly unitId?: string | undefined
-  /** Character offset into that unit, for a position inside one paragraph. */
-  readonly offset?: number | undefined
-}
-
-/**
- * Which projection the reading body shows: the original document, or one translation node.
- */
-export interface ReadingVariant {
-  /** Translation node identity whose unit plan the body renders. */
-  readonly translationId: string
 }
 
 /**
@@ -120,9 +104,7 @@ export interface ReadingState {
   question: string
   /** Fragment the reader focused; its discussion is the one embedded beside the document. */
   focusedFragment: ReadingFragmentFocus | undefined
-  /** Translation node whose projection the body shows; undefined renders the original document. */
-  variant: ReadingVariant | undefined
-  /** Where the reader is in the document; both language layers read and write this one position. */
+  /** Where the reader is in the document. */
   location: ReadingLocation | undefined
 }
 
@@ -141,7 +123,6 @@ export function createReadingStore() {
       selection: undefined,
       question: '',
       focusedFragment: undefined,
-      variant: undefined,
       location: undefined,
     }),
     actions: {
@@ -150,8 +131,8 @@ export function createReadingStore() {
        * visible under it. Drafts belong to the document they were drawn on: a selection, question, or
        * focused fragment from the previous document must not survive into the new projection, where its
        * offsets would quote the wrong text. The reading location belongs to the document it was measured
-       * in: a page or a unit of another document addresses nothing here, so it goes with the drafts when
-       * the document changes, and the same document loading again keeps it.
+       * in: a page of another document addresses nothing here, so it goes with the drafts when the
+       * document changes, and the same document loading again keeps it.
        * @param draft - store draft.
        * @param address - document being loaded.
        */
@@ -162,44 +143,11 @@ export function createReadingStore() {
         draft.selection = undefined
         draft.question = ''
         draft.focusedFragment = undefined
-        draft.variant = undefined
       },
       /**
-       * Show one translation node's projection in the reading body.
-       *
-       * The variant is a view over the committed document, so opening one neither loads anything nor
-       * touches the address; drafts belong to the projection they were drawn on, so a selection,
-       * question, or focused fragment from the other projection is dropped rather than re-anchored.
+       * Record the reader's position in the document.
        * @param draft - store draft.
-       * @param variant - translation node to render.
-       * @param location - position the reader is leaving the layer they were on at; the translation
-       * opens there. Omitted, the recorded position is kept.
-       */
-      openTranslation(draft, variant: ReadingVariant, location?: ReadingLocation): void {
-        draft.variant = variant
-        if (location !== undefined) draft.location = location
-        draft.selection = undefined
-        draft.question = ''
-        draft.focusedFragment = undefined
-      },
-      /**
-       * Return the reading body to the original document projection.
-       *
-       * The reading location survives the return: it is where the translation was read, so it is the
-       * page the original layer opens at and the place a later return to the translation lands.
-       * @param draft - store draft.
-       */
-      openOriginal(draft): void {
-        draft.variant = undefined
-        draft.selection = undefined
-        draft.question = ''
-        draft.focusedFragment = undefined
-      },
-      /**
-       * Record the reader's position in the document. Both language layers write this one position, so
-       * whichever layer opens next opens where the reader left off.
-       * @param draft - store draft.
-       * @param location - the page, unit, or offset the reader moved to.
+       * @param location - the page the reader moved to.
        */
       setLocation(draft, location: ReadingLocation): void {
         draft.location = location
@@ -219,7 +167,6 @@ export function createReadingStore() {
         draft.selection = undefined
         draft.question = ''
         draft.focusedFragment = undefined
-        draft.variant = undefined
         draft.location = undefined
       },
       /**
@@ -277,7 +224,6 @@ export function createReadingStore() {
        */
       clearFragmentFocus(draft): void {
         draft.focusedFragment = undefined
-        draft.variant = undefined
       },
     },
   })

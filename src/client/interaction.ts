@@ -36,7 +36,6 @@ import type {} from '@deepseek-ai/dsh-api-session-controller/client'
 import type {} from '@deepseek-ai/dsh-api-session-controller/remote'
 import type { SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
 import type {} from '@deepseek-ai/dsh-api-workspace-files/client'
-import type { WorkspaceFileRange, WorkspaceFileText } from '@deepseek-ai/dsh-api-workspace-files/types'
 import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import { SessionId as sessionIdOf } from '@deepseek-ai/dsh-session/types'
@@ -57,14 +56,7 @@ import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client
 import { captureDocumentAnchor, resolveDocumentSource } from '../lineage/anchor.ts'
 import { buildParentChain, formatQuoteForkMessage } from '../lineage/metadata.ts'
 import { LINEAGE_BRIDGE_FILE } from '../lineage/transport.ts'
-import { translationIndexPath } from '../lineage/translation.ts'
-import { RootDocumentId, type LineageMetadata, type SessionAnchor, type SessionSource } from '../lineage/types.ts'
-import {
-  TRANSLATION_ENGINE_CLOSE,
-  TRANSLATION_ENGINE_OPEN,
-  formatTranslationEnvelope,
-  type TranslationEngineManifest,
-} from '../lineage/translation.ts'
+import { RootDocumentId, type LineageMetadata, type SessionSource } from '../lineage/types.ts'
 import {
   createLineageBridgeSource,
   type LineageBridgeEdge,
@@ -83,7 +75,7 @@ import { QuoteForkSource, type QuoteForkSourceInjected } from './QuoteForkSource
 import { AttachmentEntry, type AttachmentEntryInjected } from './reading/AttachmentEntry.tsx'
 import { DocumentEntry, type DocumentEntryInjected } from './reading/DocumentEntry.tsx'
 import { createDocumentPicker, hostPathBridge } from './reading/document-picker.ts'
-import { DISCUSSION_SLOT, EmbeddedDiscussion, TRANSLATION_SELECTION_SLOT } from './reading/DiscussionPane.tsx'
+import { DISCUSSION_SLOT, EmbeddedDiscussion } from './reading/DiscussionPane.tsx'
 import { createReadingDiscussionSource, type ReadingDiscussion } from './reading/discussion.ts'
 import type {} from '@deepseek-ai/dsh-api-workspace-files/remote'
 import { parseContentAddress, type ContentAddress } from './content-source/content-address.ts'
@@ -91,20 +83,8 @@ import { createLocalFileContentSource, sourceFor, type ContentSource } from './c
 import { DocumentReadError, type DocumentPageRead } from './reading/load-document.ts'
 import type { DocumentByteRead } from './reading/load-content.ts'
 import { createReadingStore } from './reading/reading-store.ts'
-import {
-  readTranslationCatalog,
-  readTranslationIndex,
-  readTranslationUnit,
-} from './reading/translation-index.ts'
 import { createReadingRequestSource, type DocumentLocateRequest } from './reading/request.ts'
 import { ReadingLauncher } from './reading/ReadingLauncher.tsx'
-import {
-  batchPromptText,
-  translationModelGroups,
-  type TranslationBatchSendRequest,
-  type TranslationModelGroup,
-  type TranslationOpenRequest,
-} from './reading/translation.ts'
 import {
   READING_PANEL_ID,
   ReadingView,
@@ -112,7 +92,6 @@ import {
   type LoadedReadingDocument,
   type QuoteForkRequest,
   type ReadingViewInjected,
-  type TranslationQuoteForkRequest,
 } from './reading/ReadingView.tsx'
 import { createFragmentHighlight } from './selection/highlight.ts'
 import { SourcePinHeader, type SourcePinHeaderInjected, type SourcePinInjected } from './selection/SourcePin.tsx'
@@ -151,28 +130,7 @@ const OPEN_ANY_FILE_COMMAND = brandString<ShortcutCommandId>('betterQuotes.openA
 const OPEN_URL_COMMAND = brandString<ShortcutCommandId>('betterQuotes.openUrl')
 
 /** Where the reading view's left column keeps its rendered projection. */
-/** How often an open translation asks the reader to reread its index while the engine writes it. */
-const TRANSLATION_INDEX_BEAT_MS = 3000
-
 const READING_BODY = '[data-bq-reading-body]'
-
-/** Read one browser-local value; storage may be unavailable in a hardened browser profile. */
-function storageRead(key: string): string | undefined {
-  try {
-    return globalThis.localStorage?.getItem(key) ?? undefined
-  } catch {
-    return undefined
-  }
-}
-
-/** Write one browser-local value; a refused write leaves the translation usable for this visit only. */
-function storageWrite(key: string, value: string): void {
-  try {
-    globalThis.localStorage?.setItem(key, value)
-  } catch {
-    // Storage refusal is not a translation failure: the session log remains the durable record.
-  }
-}
 
 /**
  * Default binding of the reading command, per shipped profile.
@@ -735,52 +693,6 @@ export function registerInteraction(ctx: Context, options: InteractionOptions = 
     }
   }
 
-  /**
-   * Create the child a fragment of the translated body opens under its translation node.
-   *
-   * The fragment is the model's own answer, so the source is the engine session's message that produced
-   * the unit. The parent chain starts at the document root on purpose: the quote hangs under the
-   * translation, never under the engine session, and the tree re-hangs it there from its marker. The
-   * reader stays on the translated page — only the tree and the toast report the new child.
-   * @param request - translation identity, the unit with its body hash, the engine answer, and the fragment.
-   * @returns the created child session.
-   */
-  const confirmTranslationQuoteFork = async (request: TranslationQuoteForkRequest): Promise<{ childSessionId: string }> => {
-    if (documentForkInFlight) throw new Error(t('selection.busy'))
-    documentForkInFlight = true
-    try {
-      const source: SessionSource = {
-        kind: 'session',
-        sessionId: request.engineSessionId,
-        messageId: request.messageId,
-        seq: request.seq,
-      }
-      const anchor: SessionAnchor = {
-        messageId: request.messageId,
-        seq: request.seq,
-        exact: request.quote,
-        offsetHint: request.start,
-      }
-      const childSessionId = await createChild({
-        source,
-        anchor,
-        parentChain: [{ kind: 'document', id: RootDocumentId(request.rootDocumentId) }],
-        quote: request.quote,
-        translation: {
-          translationId: request.translationId,
-          unitId: request.unitId,
-          unitTextHash: request.unitTextHash,
-        },
-      }, request.question)
-      // The Host writes the bridge after the session exists; a read now catches that write when it is
-      // already there, and the file watch catches it otherwise. The reader stays on the translation.
-      void bridge?.source.reload()
-      return { childSessionId }
-    } finally {
-      documentForkInFlight = false
-    }
-  }
-
   const confirmSessionFork = async (request: SessionQuoteForkRequest): Promise<void> => {
     if (sessionForkInFlight) throw new Error(t('selection.busy'))
     sessionForkInFlight = true
@@ -808,108 +720,6 @@ export function registerInteraction(ctx: Context, options: InteractionOptions = 
     }
   }
 
-  /** Workspace identity translation projection files are read under: the reader's own session. */
-  const translationReadTarget = async (): Promise<SessionId> => sessionId() ?? await provisionReadingSession()
-
-  /** Bind the workspace page reader; the target is resolved before each read and passed through. */
-  const translationFileRead = (_target: SessionId) =>
-    (id: SessionId, path: string, range: WorkspaceFileRange, signal?: AbortSignal) =>
-      ctx.remote.workspaceFiles.read(id, path, range, signal)
-
-  const translationModels = async (): Promise<readonly TranslationModelGroup[]> => {
-    const result = await ctx.remote.session.modelCatalog()
-    if (!result.ok) throw new Error(`${result.error.code}: ${result.error.message}`)
-    return translationModelGroups(result.value)
-  }
-
-  const translateBatch = async (request: TranslationBatchSendRequest): Promise<void> => {
-    // The projection index is the queue's only truth: a unit it lists as missing is sent even after an
-    // earlier attempt, so a lost answer or a restarted Host never wedges a page forever.
-    await ctx.sessions.using(sessionIdOf(request.sessionId), { source: 'betterQuotes' }, async (reference) => {
-      const result = await reference.binding.session.prompt(
-        [{ type: 'text', text: batchPromptText(request.translationId, request.units, request.languageLabel) }],
-        'queue',
-      )
-      if (!result.ok) throw new Error(result.error.message)
-    })
-  }
-
-  /**
-   * Switch the model one translation engine session runs.
-   *
-   * The choice is the session's own: the Host records a `model/selection` event, and the translation
-   * projection follows it, so the node keeps its identity and only the route it records moves. No rename
-   * and no second session are involved, and a batch already sent keeps the model it was sent with.
-   * @param request - the engine session and the provider/model route to select.
-   */
-  const selectTranslationModel = async (request: {
-    readonly sessionId: string
-    readonly provider: string
-    readonly model: string
-  }): Promise<void> => {
-    const selected = await ctx.remote.session.selectModel({
-      sessionId: sessionIdOf(request.sessionId),
-      provider: request.provider,
-      model: request.model,
-    })
-    if (!selected.ok) throw new Error(`${selected.error.code}: ${selected.error.message}`)
-  }
-
-  /**
-   * Create the engine session one translation runs in, or reuse the session already recorded for the
-   * same translation id.
-   *
-   * The engine is a plain session, not a quote-fork: no lineage envelope is sent, so the Host records no
-   * edge and the session stays out of the document's tree — only its manifest and unit batches, which
-   * the Host observer projects under `.better-quotes/translations/`.
-   * @param request - document identity, the full unit plan, and the unit the first prompt translates.
-   * @returns the engine session id, keyed for later units by the translation id.
-   */
-  const openTranslation = async (request: TranslationOpenRequest): Promise<{ childSessionId: string }> => {
-    const first = request.units.find(unit => unit.id === request.firstUnitId)
-    if (first === undefined) throw new Error(`translation ${request.translationId} plans no unit ${request.firstUnitId}`)
-    const engineKey = `dsh-better-quotes:translation-engine:${request.translationId}`
-    const existing = storageRead(engineKey)
-    if (existing !== undefined) {
-      // Reopening must not resend a unit blindly: the projection index tells the reading queue which
-      // units are still missing.
-      return { childSessionId: existing }
-    }
-    const root = readingRoot()
-    const engineSessionId = await ctx.sessions.create(root === undefined ? {} : { cwd: root })
-    const selected = await ctx.remote.session.selectModel({
-      sessionId: engineSessionId,
-      provider: request.provider,
-      model: request.model,
-    })
-    if (!selected.ok) throw new Error(`${selected.error.code}: ${selected.error.message}`)
-    const manifest: TranslationEngineManifest = {
-      translationId: request.translationId,
-      documentPath: request.documentPath,
-      rootDocumentId: request.rootDocumentId,
-      contentHash: request.contentHash,
-      language: request.language,
-      languageLabel: request.languageLabel,
-      provider: request.provider,
-      model: request.model,
-      modelName: request.modelName,
-      units: request.units.map(unit => {
-        const { sourceText: _sourceText, ...entry } = unit
-        return entry
-      }),
-    }
-    const text = `${formatTranslationEnvelope(TRANSLATION_ENGINE_OPEN, TRANSLATION_ENGINE_CLOSE, manifest)}\n\n${batchPromptText(request.translationId, [first], request.languageLabel)}`
-    await ctx.sessions.using(engineSessionId, { source: 'betterQuotes' }, async (reference) => {
-      const result = await reference.binding.session.prompt([{ type: 'text', text }], 'queue')
-      if (!result.ok) throw new Error(result.error.message)
-      const renamed = await reference.binding.session.rename(`译文引擎 · ${request.languageLabel} · ${request.modelName}`)
-      if (!renamed.ok) console.error('better-quotes: naming the translation engine failed', renamed.error)
-    })
-    storageWrite(engineKey, String(engineSessionId))
-    void bridge?.source.reload()
-    return { childSessionId: String(engineSessionId) }
-  }
-
   ctx.effect(() => ctx.slots.inject('main', () => ctx.slots.register({
     name: 'main',
     key: READING_PANEL_ID,
@@ -919,7 +729,6 @@ export function registerInteraction(ctx: Context, options: InteractionOptions = 
     // discussion needs one, because the reading panel itself is root-scoped and has no session binding.
     children: {
       [DISCUSSION_SLOT]: { kind: 'single', scope: 'session' },
-      [TRANSLATION_SELECTION_SLOT]: { kind: 'single', scope: 'session' },
     },
     inject: (): ReadingViewInjected => ({
       ...sourcePinFace(),
@@ -928,7 +737,6 @@ export function registerInteraction(ctx: Context, options: InteractionOptions = 
       openDroppedPath,
       pickDocument: () => { pickDocument?.() },
       confirmQuoteFork,
-      confirmTranslationQuoteFork,
       highlightSupported: highlight.supported,
       paintHighlight: (range: Range | null) => { highlight.paint(range) },
       ...reads(),
@@ -938,37 +746,6 @@ export function registerInteraction(ctx: Context, options: InteractionOptions = 
       backToParent,
       discussChild,
       focusFragment,
-      translationModels,
-      openTranslation,
-      translateBatch,
-      selectTranslationModel,
-      translationCatalog: async (rootDocumentId: string) => {
-        const target = await translationReadTarget()
-        return readTranslationCatalog(translationFileRead(target), target, rootDocumentId)
-      },
-      translationIndex: async (translationId: string) => {
-        const target = await translationReadTarget()
-        return readTranslationIndex(translationFileRead(target), target, translationId)
-      },
-      translationUnitBody: async (translationId: string, unitId: string) => {
-        const target = await translationReadTarget()
-        return readTranslationUnit(translationFileRead(target), target, translationId, unitId)
-      },
-      watchTranslation: (_translationId: string, onChange: () => void) => {
-        const controller = new AbortController()
-        void (async () => {
-          // The engine writes the index only after it answers, and a watch on a path that does not exist
-          // yet never sees it appear. The reader is told to read again on a short beat instead, until the
-          // variant closes: one small file is reread, and a paragraph's body is fetched only while its
-          // text is new.
-          while (!controller.signal.aborted) {
-            await new Promise(resolve => setTimeout(resolve, TRANSLATION_INDEX_BEAT_MS))
-            if (controller.signal.aborted) return
-            onChange()
-          }
-        })()
-        return () => { controller.abort() }
-      },
       hooks: { lineage, discussion, request: requests },
     }),
   }, ReadingView)), 'dsh-better-quotes: reading panel')
@@ -976,14 +753,6 @@ export function registerInteraction(ctx: Context, options: InteractionOptions = 
   ctx.effect(() => ctx.slots.inject(DISCUSSION_SLOT, () => ctx.slots.register({
     name: DISCUSSION_SLOT,
   }, EmbeddedDiscussion)), 'dsh-better-quotes: reading discussion')
-
-  // The embedded Conversation has no composer overlay list, so the translation page seats the same
-  // fragment observer directly; it measures against the bound translation session and creates its fork.
-  ctx.effect(() => ctx.slots.inject(TRANSLATION_SELECTION_SLOT, () => ctx.slots.register({
-    name: TRANSLATION_SELECTION_SLOT,
-    locale: INTERACTION_NS,
-    inject: (): SessionSelectionInjected => ({ confirmSessionFork }),
-  }, SessionSelection)), 'dsh-better-quotes: translation fragment selection')
 
   // The sidebar's global panel row: the one entry that reaches the reading view with no session and no
   // address. The list id is the main panel key, so the row addresses this panel and the sidebar's own

@@ -1,8 +1,0 @@
-{
-  "artifactSha256": "3d65b4c754ff78fb1f5ed57165c44b0bf91998cb3864ab3934dc1f23ed432d3e",
-  "zeroWidthSlot": {"command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"zero-width whitespace-only slot\" --reporter=verbose", "exit": 0, "blocks": 0, "patches": 0, "originalText": "Alpha beta"},
-  "checkerboardGraphic": {"command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"multicolor graphic inside the source words\" --reporter=verbose", "exit": 0, "blocks": 0, "patches": 0},
-  "sourceTextColor": {"command": "npx vitest run tests/inplace-pages.client.spec.tsx -t \"source text color\" --reporter=verbose", "exit": 0, "ground": "rgb(20, 20, 20)", "translatedInk": "rgb(255, 255, 255)"},
-  "largeTypeWordSpace": {"command": "npx vitest run tests/translation-model.spec.ts -t \"plan: large-type word space\" --reporter=verbose", "exit": 0, "fontSize": 20, "gap": 5, "units": ["Helloworld"]},
-  "c16Mutation": "restored and killed by claims f"
-}
