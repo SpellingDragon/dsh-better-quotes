@@ -1,5 +1,36 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Lineage data layer: a fragment quote-fork creates an empty child session carrying the quote and its source; a `storageDomain` registry indexes forks and exports a YAML lineage snapshot, a derived `.better-quotes/lineage.json` bridge feeds the browser half, and `/lineage-analyze` opens an analysis session with the snapshot attached and read-only session tools.
+- Document-anchored reading: the reading view keeps the document persistent while the selected fragment's discussion embeds in the right split; marginalia markers beside fragments show child counts; a quote-fork child pins its source fragment with back-to-document; the mindmap is now a summonable overlay (Mod+Shift+M) rather than a separate center mode.
+- Free file access: open any local file via a native file dialog (Mod+Shift+O on desktop) or a path input, not just workspace files; reads accept arbitrary absolute paths. The reading view now has a Browse files button, and an empty Open submit opens the native Finder-style picker instead of doing nothing.
+- PDF support: PDFs are detected by content (magic bytes), text is extracted as selectable pages for fragment quote-fork, and textless pages render as images (scanned/figure fallback); non-text binaries report a clear unsupported-format notice instead of a raw UTF-8 error.
+- PDF reader (render/parse split, after Agentero): pages render as real rasterized paper cards, each showing the page's own printed folio, on a warm desk, lazily rasterized near the viewport through a bounded queue; a toolbar offers page jump, zoom, and a selectable pdf.js text layer that upgrades only when it reproduces the extracted text character for character, so fragment anchoring is unchanged. Without a live document the cards fall back to readable extracted-text pages.
+- Session-fragment nesting: a fragment selected inside one rendered message can create another empty quote-fork child with its session anchor and complete parent chain; the Lineage guide entry opens child navigation and back-to-parent.
+
+- Resizable reading split: the document column and the lineage column share a draggable separator (drag, arrow keys, Home/End, double-click reset).
+
+### Removed
+
+- Reading translation is removed from this plugin. Documents render, select, quote, and fork as before; the reading view, lineage tree, and share package no longer create or mark translation layers, translation nodes, or translation-quoted edges. Earlier translation-quoted records keep their quotes as ordinary document children without the translation marker (their translated text may no longer locate in the document). Translation continues on a separate branch.
+
+### Changed
+
+- Fork child sessions now open with a one-line source row (fragment excerpt, source document, locate) instead of a multi-line source block; the protocol preamble and duplicated fragment are projected away from the transcript, leaving the source card and the user's question. New fork children take the fragment as their durable title, and lineage rows use live session titles with the document's file name. While the right rail is open, the row yields the source label and shortens the document name but keeps 定位片段 visible; the lineage panel no longer repeats the tab title, the current node is marked as a bookmark, and quoted fragments are set in a book serif apart from the UI and the agent's voice.
+
+### Fixed
+
+- Reading view navigation: a toolbar page move made while the recorded page is still being put back is recorded and no longer overridden when the page size lands; a reopened reading view renders the pages scrolled or jumped into view even when the IntersectionObserver stays quiet, and 定位片段 keeps re-aligning the recorded occurrence as the page settles until it sits at the top of the column.
+- Lineage views subscribe to bridge snapshots and file changes, then measure newly committed document DOM, so new children and source pins appear without an extra scroll or reopen.
+- Analysis sessions inherit the invoking session's workspace and current model route, and their YAML snapshot uses a user file message so Chat renders the attachment and its reading action instead of an unknown context block.
+- A quote-fork's document identity hash now covers the source bytes rather than the rendered projection, so an unchanged markdown file no longer reports lineage drift; the anchor still measures the projection.
+- Opening another document clears the previous selection, question, and focus, so a stale draft can no longer quote the wrong text in the new projection; an in-flight fork settles only on the fragment it was confirmed for.
+- Document and session quote-fork confirms no longer share one in-flight guard, so confirming in the embedded discussion while a document fork is pending is no longer silently dropped.
+- Repeated fragments anchor at the occurrence the reader selected (plain, reformatted, and quote-fork messages), and marginalia marks each measured occurrence separately instead of collapsing repeats onto the first.
+
 ## 0.5.0 - 2026-10-26
 
 ### Changed
