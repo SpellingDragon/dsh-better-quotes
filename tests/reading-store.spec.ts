@@ -10,6 +10,21 @@ const address = { sessionId, address: { kind: 'document', path: PATH } as const,
 const document = { text: '# Guide\n\nbody paragraph', version: 'version-1', contentHash: 'hash-1', format: 'markdown' as const }
 
 describe('createReadingStore', () => {
+  it('keeps the reading location for the same document and drops it for another', () => {
+    const store = createReadingStore().create()
+    store.actions.beginLoad(address)
+    store.actions.setLocation({ page: 3 })
+    store.actions.beginLoad(address)
+    expect(store.getSnapshot().location).toEqual({ page: 3 })
+
+    store.actions.beginLoad({
+      sessionId,
+      address: { kind: 'document', path: '/docs/other.md' },
+      rootDocumentId: RootDocumentId('/docs/other.md'),
+    })
+    expect(store.getSnapshot().location).toBeUndefined()
+  })
+
   it('commits a loaded document only at the commit point', () => {
     const store = createReadingStore().create()
     const published: ReadingState[] = []

@@ -47,6 +47,12 @@ export function PdfToolbar({ reader, t }: PdfToolbarProps): ReactNode {
       return
     }
     const target = Math.min(pageCount, Math.max(1, parsed))
+    // A page input that never named another page is not a move: confirming it must not cancel a
+    // put-back of the recorded page that is still waiting for its layout.
+    if (target === currentPage) {
+      setDraft(String(currentPage))
+      return
+    }
     reader.goToPage(target)
     setDraft(String(target))
   }

@@ -61,7 +61,7 @@ import type { ReadingDiscussion } from './discussion.ts'
 import { droppedPath, dropsPath } from './drop-path.ts'
 import { marginaliaMarkers, type MarginaliaMarker } from './marginalia-model.ts'
 import { Marginalia } from './Marginalia.tsx'
-import type { ReadingLoadFailure, ReadingLoadState, ReadingLocation, ReadingStoreHandle } from './reading-store.ts'
+import type { ReadingLoadFailure, ReadingLoadState, ReadingStoreHandle } from './reading-store.ts'
 import type { DocumentRequest } from './request.ts'
 
 /** `main` slot key of the reading view; distinct from every other center-panel owner. */
@@ -397,8 +397,14 @@ export function ReadingView(props: ReadingViewProps): ReactNode {
   // recorded page is still to be put back under the reader. While that put-back is pending, the reader's
   // initial page is not a position the reader chose.
   useEffect(() => {
-    if (restoring.current) return
     if (pdfReader?.mode !== 'live') return
+    if (restoring.current) {
+      // While the recorded page is still being put back, the reader's initial page is not a choice; a
+      // move away from that page, though, is the reader's own — a document that never reports its size
+      // (rasterized image pages, a failed first raster) would otherwise hold this wait forever.
+      if (pdfReader.currentPage === unmeasuredPage.current) return
+      restoring.current = false
+    }
     const page = pdfReader.currentPage
     if (location?.page === page) return
     actions.setLocation({ page })
@@ -833,7 +839,9 @@ function scrollToAnchor(root: HTMLElement, exact: string, offsetHint: number): (
   if (start < 0) return () => {}
   const align = (): boolean => {
     const box = textRange(root, start, start + exact.length)?.getBoundingClientRect()
-    if (box === undefined || box.height <= 0) return true
+    // A page that has not been laid out yet answers with no box (or a zero one); the layout is still
+    // settling, so the next attempt asks again until the budget runs out.
+    if (box === undefined || box.height <= 0) return false
     const offset = box.top - root.getBoundingClientRect().top
     if (Math.abs(offset) <= 1) return true
     root.scrollTop += offset
@@ -845,7 +853,14 @@ function scrollToAnchor(root: HTMLElement, exact: string, offsetHint: number): (
     tries += 1
     if (align() || tries >= 8) window.clearInterval(timer)
   }, 250)
-  return () => { window.clearInterval(timer) }
+  // The reader moving the page themselves ends the reveal: a correction must never drag them back.
+  const stop = (): void => { window.clearInterval(timer) }
+  const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+  for (const type of events) root.addEventListener(type, stop, { passive: true, once: true })
+  return () => {
+    window.clearInterval(timer)
+    for (const type of events) root.removeEventListener(type, stop)
+  }
 }
 
 /**

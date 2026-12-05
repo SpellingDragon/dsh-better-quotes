@@ -117,6 +117,25 @@ function loadedPdf(): LoadedReadingDocument {
   }
 }
 
+/** Rasterized image pages: no page ever reports a page size. */
+const IMAGE_PAGES: readonly PdfContentPage[] = [
+  { kind: 'image', pageNumber: 1, image: 'data:image/png;base64,one' },
+  { kind: 'image', pageNumber: 2, image: 'data:image/png;base64,two' },
+]
+
+/** The same document as rasterized image pages. */
+function loadedImagePdf(): LoadedReadingDocument {
+  return {
+    sessionId: SessionId('session-1'),
+    path: PDF_PATH,
+    text: '',
+    version: 'v1',
+    contentHash: 'a'.repeat(64),
+    format: 'pdf',
+    pages: IMAGE_PAGES,
+  }
+}
+
 /** A viewport double carrying the numbers the page cards read. */
 class SpecViewport {
   constructor(parameters: object) { Object.assign(this, parameters) }
@@ -262,8 +281,7 @@ function stubPageLayout(): void {
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
     if (this.matches('[data-bq-reading-body]')) return rectOf(0, 500)
     const scrollTop = document.querySelector<HTMLElement>('[data-bq-reading-body]')?.scrollTop ?? 0
-    const paragraph = this.hasAttribute('data-bq-unit') || this.hasAttribute('data-bq-pending-units')
-    return rectOf(contentTop(this) - scrollTop, paragraph ? 100 : 500)
+    return rectOf(contentTop(this) - scrollTop, 500)
   })
 }
 
@@ -274,11 +292,8 @@ function rectOf(top: number, height: number): DOMRect {
 
 /** Where one paragraph or page card sits in the stubbed document, before the body's scroll. */
 function contentTop(element: Element): number {
-  const page = Number(element.getAttribute('data-bq-page') ?? element.getAttribute('data-bq-pdf-page') ?? '1')
-  const unit = element.getAttribute('data-bq-unit') ?? element.getAttribute('data-bq-pending-units') ?? ''
-  const block = /-block-(\d+)$/.exec(unit)?.[1]
-  const pageTop = (Number.isFinite(page) ? page - 1 : 0) * 500
-  return block === undefined ? pageTop : pageTop + (Number(block) - 1) * 100
+  const page = Number(element.getAttribute('data-bq-pdf-page') ?? '1')
+  return (Number.isFinite(page) ? page - 1 : 0) * 500
 }
 
 /**
@@ -630,8 +645,13 @@ describe('ReadingView', () => {
     vi.spyOn(Element.prototype, 'clientHeight', 'get').mockImplementation(function (this: Element) {
       return this.matches('[data-bq-reading-body]') ? 100 : 0
     })
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      if (this.matches('[data-bq-reading-body]')) return rectOf(0, 100)
+      const body = document.querySelector<HTMLElement>('[data-bq-reading-body]')
+      const page = Number(this.getAttribute('data-bq-pdf-page') ?? '1')
+      return rectOf((page - 1) * 500 - (body?.scrollTop ?? 0), 500)
+    })
     retainPdfDocument(PDF_PAGES, rasterizingPdfDocument(), new AbortController().signal)
-    stubCardLayout()
     const ui = mount({ documents: { [PDF_PATH]: loadedPdf() } })
     const status = (pageNumber: number): string | null =>
       ui.container.querySelector(`[data-bq-pdf-page="${String(pageNumber)}"]`)?.getAttribute('data-bq-pdf-status') ?? null
@@ -646,6 +666,48 @@ describe('ReadingView', () => {
     body.scrollTop = 500
     fireEvent.scroll(body)
     await waitFor(() => { expect(status(2)).not.toBe('idle') })
+  })
+
+  it('keeps recording the reader page when the document never reports its page size', async () => {
+    vi.stubGlobal('IntersectionObserver', InertIntersectionObserver)
+    vi.spyOn(Element.prototype, 'clientHeight', 'get').mockImplementation(function (this: Element) {
+      return this.matches('[data-bq-reading-body]') ? 100 : 0
+    })
+    retainPdfDocument(IMAGE_PAGES, livePdfDocument(IMAGE_PAGES), new AbortController().signal)
+    stubCardLayout()
+    const first = mount({ documents: { [PDF_PATH]: loadedImagePdf() } })
+    first.open(PDF_PATH)
+    await waitFor(() => { expect(first.getByLabelText(interactionZh['reading.pageInput'])).toBeTruthy() })
+    await waitFor(() => { expect(first.container.querySelector('[data-bq-pdf-pages]')?.getAttribute('data-bq-pdf-mode')).toBe('live') })
+    const firstPager = first.getByLabelText(interactionZh['reading.pageInput'])
+    fireEvent.change(firstPager, { target: { value: '2' } })
+    fireEvent.submit(firstPager.closest('form') as HTMLFormElement)
+    expect(first.state().location).toMatchObject({ page: 2 })
+
+    // Image pages never report a size, so a put-back that waits for one would hold the view in the
+    // restoring state forever. The reopen must still record the reader's own move afterwards.
+    first.unmount()
+    retainPdfDocument(IMAGE_PAGES, livePdfDocument(IMAGE_PAGES), new AbortController().signal)
+    const second = mount({ documents: { [PDF_PATH]: loadedImagePdf() }, store: first.store })
+    await waitFor(() => { expect(second.getByLabelText(interactionZh['reading.pageInput'])).toBeTruthy() })
+    const body = second.container.querySelector('[data-bq-reading-body]') as HTMLElement
+    body.scrollTop = 0
+    fireEvent.scroll(body)
+    await waitFor(() => { expect(second.state().location).toMatchObject({ page: 1 }) })
+  })
+
+  it('cancels a selected fragment on Escape without creating a session', async () => {
+    const ui = mount({ documents: { [FRAGMENT_DOCUMENT]: loaded(FRAGMENT_DOCUMENT, FRAGMENT_SOURCE) } })
+    ui.open(FRAGMENT_DOCUMENT)
+    await waitFor(() => { expect(ui.container.querySelector('.bq-reading-text')?.textContent).toBe(FRAGMENT_SOURCE) })
+    const pre = ui.container.querySelector('.bq-reading-text')
+    if (pre === null) throw new Error('reading body rendered no document')
+    await selectIn(ui, pre, 0, 5)
+    expect(ui.getByLabelText(interactionZh['selection.quote']).textContent).toBe(FRAGMENT_SOURCE.slice(0, 5))
+
+    fireEvent.keyDown(window, { key: 'Escape' })
+    await waitFor(() => { expect(ui.queryByLabelText(interactionZh['selection.quote'])).toBeNull() })
+    expect(ui.confirmQuoteFork).not.toHaveBeenCalled()
   })
 
   it('labels every markdown chrome string from the locale dictionary', async () => {

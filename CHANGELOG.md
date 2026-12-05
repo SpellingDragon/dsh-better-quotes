@@ -11,9 +11,11 @@
 - PDF reader (render/parse split, after Agentero): pages render as real rasterized paper cards, each showing the page's own printed folio, on a warm desk, lazily rasterized near the viewport through a bounded queue; a toolbar offers page jump, zoom, and a selectable pdf.js text layer that upgrades only when it reproduces the extracted text character for character, so fragment anchoring is unchanged. Without a live document the cards fall back to readable extracted-text pages.
 - Session-fragment nesting: a fragment selected inside one rendered message can create another empty quote-fork child with its session anchor and complete parent chain; the Lineage guide entry opens child navigation and back-to-parent.
 
+- Resizable reading split: the document column and the lineage column share a draggable separator (drag, arrow keys, Home/End, double-click reset).
+
 ### Removed
 
-- Reading translation is removed from this plugin. Documents render, select, quote, and fork as before; the reading view, lineage tree, and share package no longer carry translation layers, translation nodes, or translation-quoted edges. Translation continues on a separate branch.
+- Reading translation is removed from this plugin. Documents render, select, quote, and fork as before; the reading view, lineage tree, and share package no longer create or mark translation layers, translation nodes, or translation-quoted edges. Earlier translation-quoted records keep their quotes as ordinary document children without the translation marker (their translated text may no longer locate in the document). Translation continues on a separate branch.
 
 ### Changed
 

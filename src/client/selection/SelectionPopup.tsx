@@ -20,11 +20,6 @@ export type SelectionPopupProps = PropsLocale<typeof INTERACTION_NS> & {
   readonly quote: string
   /** Question drafted with the quote; empty quotes the fragment without a question. */
   readonly question: string
-  /**
-   * Language layer the quoted fragment belongs to, as its reader-facing name. A reading surface names the
-   * layer it quotes from, so a quotation keeps its origin; a surface without layers omits it.
-   */
-  readonly layerLabel?: string | undefined
   /** Whether a quote-fork is being created right now. */
   readonly pending: boolean
   /** Why the last attempt failed; absent while nothing has failed. */
@@ -47,12 +42,12 @@ export type SelectionPopupProps = PropsLocale<typeof INTERACTION_NS> & {
 
 /**
  * Render the fragment-quote popup.
- * @param props - quoted fragment and the layer it came from, drafts, progress, failure, its corner, gestures,
+ * @param props - quoted fragment, drafts, progress, failure, its corner, gestures,
  * and copy.
  * @returns the popup; confirming is unavailable while an attempt is in flight or nothing is quoted.
  */
 export function SelectionPopup({
-  quote, question, layerLabel, pending, failure, position, onQuestion, onConfirm, onCancel, t,
+  quote, question, pending, failure, position, onQuestion, onConfirm, onCancel, t,
 }: SelectionPopupProps): ReactNode {
   const canConfirm = !pending && quote.trim() !== ''
   return (
@@ -62,9 +57,6 @@ export function SelectionPopup({
       aria-label={t('selection.title')}
       style={position === undefined ? undefined : { top: position.top, left: position.left }}
     >
-      {layerLabel !== undefined && (
-        <span className="bq-selection-layer" data-bq-selection-layer="">{layerLabel}</span>
-      )}
       <output className="bq-selection-quote" aria-label={t('selection.quote')}>{quote}</output>
       <label>
         <span className="bq-lineage-hint">{t('selection.questionLabel')}</span>

@@ -73,19 +73,9 @@ export interface PdfDocument {
    * @param pageNumber - 1-based page position.
    * @param scale - viewport scale; omitted, the fixed display scale {@link PDF_PAGE_SCALE}. The reading
    *   view asks for a higher scale so the image stays sharp on a high-density display.
-   * @returns the page image, its text-only mask, and its CSS-pixel size at the scale it was rendered at.
+   * @returns the page image and its CSS-pixel size at the scale it was rendered at.
    */
   renderPage(pageNumber: number, scale?: number): Promise<RenderedPdfPage>
-  /**
-   * Render only visible PDF text into a transparent PNG in the page raster's coordinates.
-   *
-   * Optional for extraction-only runtimes. The browser runtime uses the same viewport scale as the page
-   * image and filters graphics while retaining text inside Form XObjects.
-   * @param pageNumber - 1-based page position.
-   * @param scale - viewport scale matching the page raster.
-   * @returns a transparent PNG data URL, or rejects when a text mask cannot be produced.
-   */
-  renderTextMask?(pageNumber: number, scale?: number): Promise<string>
   /**
    * Read one page's selectable overlay inputs.
    *
@@ -158,46 +148,6 @@ export function browserPdfRuntime(): PdfRuntime {
       try {
         const pdf = await task.promise
         let disposed = false
-        const renderTextMask = async (pageNumber: number, scale = PDF_PAGE_SCALE): Promise<string> => {
-          const page = await pdf.getPage(pageNumber)
-          try {
-            const viewport = page.getViewport({ scale })
-            const operatorList = await page.getOperatorList({ annotationMode: pdfjs.AnnotationMode.DISABLE })
-            const blocked = new Set([
-              pdfjs.OPS.clip, pdfjs.OPS.eoClip, pdfjs.OPS.fill, pdfjs.OPS.eoFill,
-              pdfjs.OPS.fillStroke, pdfjs.OPS.eoFillStroke, pdfjs.OPS.closeFillStroke,
-              pdfjs.OPS.closeEOFillStroke, pdfjs.OPS.stroke, pdfjs.OPS.closeStroke,
-              pdfjs.OPS.shadingFill, pdfjs.OPS.paintImageMaskXObject,
-              pdfjs.OPS.paintImageMaskXObjectGroup, pdfjs.OPS.paintImageMaskXObjectRepeat,
-              pdfjs.OPS.paintImageXObject, pdfjs.OPS.paintImageXObjectRepeat,
-              pdfjs.OPS.paintInlineImageXObject, pdfjs.OPS.paintInlineImageXObjectGroup,
-              pdfjs.OPS.paintSolidColorImageMask, pdfjs.OPS.paintXObject,
-            ])
-            const mask = document.createElement('canvas')
-            mask.width = Math.max(1, Math.floor(viewport.width))
-            mask.height = Math.max(1, Math.floor(viewport.height))
-            const maskContext = mask.getContext('2d', { alpha: true, willReadFrequently: true })
-            if (maskContext === null) throw new Error('PDF text mask canvas is unavailable')
-            if (maskContext.getContextAttributes().alpha !== true) throw new Error('PDF text mask canvas is opaque')
-            await page.render({
-              canvas: null,
-              canvasContext: maskContext,
-              viewport,
-              background: 'transparent',
-              annotationMode: pdfjs.AnnotationMode.DISABLE,
-              operationsFilter: index => {
-                const operation = operatorList.fnArray[index] ?? -1
-                if (operation === pdfjs.OPS.constructPath) {
-                  return !blocked.has(operatorList.argsArray[index]?.[0] ?? -1)
-                }
-                return !blocked.has(operation)
-              },
-            }).promise
-            return mask.toDataURL('image/png')
-          } finally {
-            page.cleanup()
-          }
-        }
         return {
           numPages: pdf.numPages,
           getPage: (pageNumber: number) => pdf.getPage(pageNumber),
@@ -214,7 +164,6 @@ export function browserPdfRuntime(): PdfRuntime {
               page.cleanup()
             }
           },
-          renderTextMask,
           async pageTextLayer(pageNumber) {
             const page = await pdf.getPage(pageNumber)
             // The page is not cleaned up here: the reading view rasterizes the same page before it lays
